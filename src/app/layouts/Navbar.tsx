@@ -178,13 +178,8 @@ const LanguageSwitch = ({
 
 const QuoteButton = ({ label }: { label: string }) => (
   <Link
-<<<<<<< HEAD
     href={REQUEST_QUOTE_HREF}
     className="flex h-[calc(36*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] transition-colors hover:bg-white"
-=======
-    href="#qoute"
-    className="flex h-9 items-center justify-center rounded-[2px] bg-[#fbfbfb] px-3.5 py-2 text-sm leading-4 font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] transition-colors hover:bg-white"
->>>>>>> c6a6bcd (adding a quotation form)
   >
     {label}
   </Link>
