@@ -8,9 +8,11 @@ type LocationSelectProps = {
     id: string;
     value: string | null;
     onChange: (value: string) => void;
+    /** Error message shown under the field (by the parent); turns the border red. */
+    error?: string;
 };
 
-const LocationSelect = ({ id, value, onChange }: LocationSelectProps) => {
+const LocationSelect = ({ id, value, onChange, error }: LocationSelectProps) => {
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
     const rootRef = useRef<HTMLDivElement>(null);
@@ -76,9 +78,14 @@ const LocationSelect = ({ id, value, onChange }: LocationSelectProps) => {
                 aria-expanded={open}
                 aria-controls={listId}
                 aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
+                aria-required="true"
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? `${id}-error` : undefined}
                 onClick={() => (open ? setOpen(false) : openList())}
                 onKeyDown={handleKeyDown}
-                className="flex h-[52px] w-full items-center rounded-[10px] border border-[#D5D7DA] px-4 text-left text-base text-[#181D27] outline-none focus-visible:border-[#2565B3]"
+                className={`flex h-[52px] w-full items-center rounded-[10px] border px-4 text-left text-base text-[#181D27] outline-none ${
+                    error ? "border-[#D92D20]" : "border-[#D5D7DA] focus-visible:border-[#2565B3]"
+                }`}
             >
                 <span className={value ? undefined : "text-[#181D27]/70"}>
                     {value ?? "District, city or address"}
@@ -93,8 +100,9 @@ const LocationSelect = ({ id, value, onChange }: LocationSelectProps) => {
                     id={listId}
                     role="listbox"
                     aria-labelledby={id}
-                    // Mobile: the list opens over the field itself. Desktop: below it, as designed.
-                    className="absolute top-px right-0 left-0 z-10 xl:top-[calc(100%+55.5px)] xl:left-[-1px] overflow-hidden rounded-[10px] border border-[#D5D7DA] bg-white"
+                    // Mobile: the list opens over the field itself, as designed. Desktop: just below
+                    // the field (the design places it 87px lower, which looked detached).
+                    className="absolute top-px right-0 left-0 z-10 xl:top-[calc(100%+4px)] xl:right-[-1px] overflow-hidden rounded-[10px] border border-[#D5D7DA] bg-white"
                 >
                     <li role="presentation" className="flex h-10 items-center bg-[#F5F5F5] px-3 text-sm text-[#181D27]">
                         Select a location

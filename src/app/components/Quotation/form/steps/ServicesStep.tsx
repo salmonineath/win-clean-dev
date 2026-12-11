@@ -1,19 +1,27 @@
 import { CONTRACT_TYPES, DESIRED_STARTS, SERVICES, type QuotationData } from "../data";
 import PillGroup from "../fields/PillGroup";
+import RequiredMark from "../fields/RequiredMark";
 import { CheckIcon } from "../icons";
 import StepHeading from "./StepHeading";
 
 type ServicesStepProps = {
     data: QuotationData;
     onChange: (patch: Partial<QuotationData>) => void;
+    /** True after the user tried to continue with a required answer missing. */
+    showError: boolean;
 };
+
+const SERVICES_ERROR_ID = "required-services-error";
 
 /*
  * The design only shows the unchecked checkbox. The checked state reuses the
  * step 1 selected radio: #2565B3 fill with a white check.
  */
 
-const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
+const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
+    // The error clears as soon as one service is ticked.
+    const hasError = showError && data.services.length === 0;
+
     const toggleService = (value: string) =>
         onChange({
             services: data.services.includes(value)
@@ -25,13 +33,15 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
         <div>
             <StepHeading title="Services" description="Tell us about your Services details" />
 
-            <p id="required-services-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-[22px]">
+            <p id="required-services-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-0">
                 Required services
+                <RequiredMark />
             </p>
             <div
                 role="group"
                 aria-labelledby="required-services-label"
-                className="mt-[6px] grid gap-3 xl:grid-cols-[552fr_560fr] xl:gap-[10px] xl:pr-[6px]"
+                aria-describedby={hasError ? SERVICES_ERROR_ID : undefined}
+                className="mt-[6px] grid gap-3 xl:grid-cols-2 xl:gap-4 xl:pr-2"
             >
                 {SERVICES.map(({ value, label, description }) => {
                     const checked = data.services.includes(value);
@@ -39,10 +49,13 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                     return (
                         <label
                             key={value}
-                            className="flex cursor-pointer gap-4 rounded-2xl border border-[#D5D7DA] bg-white p-6 has-focus-visible:border-[#2565B3]"
+                            className={`flex cursor-pointer gap-4 rounded-2xl border bg-white p-6 ${
+                                hasError ? "border-[#D92D20]" : "border-[#D5D7DA] has-focus-visible:border-[#2565B3]"
+                            }`}
                         >
                             <input
                                 type="checkbox"
+                                name="services"
                                 value={value}
                                 checked={checked}
                                 onChange={() => toggleService(value)}
@@ -50,19 +63,16 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                             />
                             <span
                                 aria-hidden="true"
-                                className={`size-8 shrink-0 rounded-[4px] xl:size-6 xl:rounded-[5.4px] ${
-                                    checked
-                                        ? "bg-[#2565B3] text-white"
-                                        : "border border-[#D5D7DA] bg-white xl:border-[1.35px] xl:border-[#D5D7DA]/70"
+                                className={`size-8 shrink-0 rounded-[4px] xl:size-6 ${
+                                    checked ? "bg-[#2565B3] text-white" : "border border-[#D5D7DA] bg-white"
                                 }`}
                             >
                                 {checked && <CheckIcon className="size-8 xl:size-6" />}
                             </span>
                             <span className="min-w-0">
-                                <span className="block text-xl leading-[30px] text-[#181D27] xl:text-2xl xl:leading-8">
-                                    {label}
-                                </span>
-                                <span className="mt-[2px] line-clamp-2 text-base leading-[30px] text-[#181D27]/70 xl:mt-[7px] xl:text-xl">
+                                <span className="block text-xl leading-[30px] text-[#181D27]">{label}</span>
+                                {/* Mobile: two lines. Desktop: one line, cut off with "...". */}
+                                <span className="mt-[2px] block text-base leading-[30px] text-[#181D27]/70 max-xl:line-clamp-2 xl:mt-[7.5px] xl:truncate xl:leading-5">
                                     {description}
                                 </span>
                             </span>
@@ -70,6 +80,11 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                     );
                 })}
             </div>
+            {hasError && (
+                <p id={SERVICES_ERROR_ID} role="alert" className="mt-1.5 text-sm leading-5 text-[#D92D20]">
+                    Please choose at least one service.
+                </p>
+            )}
 
             <PillGroup
                 className="mt-[18px] xl:mt-[22px]"
@@ -79,6 +94,8 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                 options={CONTRACT_TYPES}
                 value={data.contractType}
                 onChange={(contractType) => onChange({ contractType })}
+                required
+                error={showError && !data.contractType ? "Please choose a contract type." : undefined}
                 pillWidth={268}
                 mobileMaxWidth={320}
             />
@@ -91,7 +108,7 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                 options={DESIRED_STARTS}
                 value={data.desiredStart}
                 onChange={(desiredStart) => onChange({ desiredStart })}
-                pillWidth={267}
+                pillWidth={263}
                 mobileMaxWidth={320}
             />
         </div>

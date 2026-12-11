@@ -130,3 +130,15 @@ export const INITIAL_DATA: QuotationData = {
 /** Label for a stored option value, e.g. "hotel" → "Hotel". */
 export const labelOf = (options: Option[], value: string | null) =>
     options.find((option) => option.value === value)?.label ?? "";
+
+/** Area label and unit, shared by the form, Review step and email. */
+export const AREA_LABEL = "Approximate area (m²)";
+
+/**
+ * Adds "m²" to a plain number ("300" → "300 m²"). Anything else is shown as
+ * typed, so "300 m2" or "1,200 sqft" don't end up with a second unit.
+ */
+export const formatArea = (area: string) => {
+    const value = area.trim().replace(/\.$/, ""); // "200." → "200"
+    return /^[\d\s.,]+$/.test(value) ? `${value} m²` : value;
+};

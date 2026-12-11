@@ -19,23 +19,34 @@ const StepTabs = ({ currentStep, maxReachedStep, onSelect }: StepTabsProps) => {
 
                 return (
                     <li key={number} className="relative">
+                        {/* Desktop: line from this badge to the next one, blue up to the current step. */}
+                        <span
+                            aria-hidden="true"
+                            className={`absolute top-[15.5px] right-0 left-8 hidden h-px xl:block ${
+                                isActive ? "bg-[#2565B3]" : "bg-[#D5D7DA]"
+                            }`}
+                        />
                         <button
                             type="button"
                             onClick={() => onSelect(number)}
                             disabled={number > maxReachedStep}
                             aria-current={number === currentStep ? "step" : undefined}
-                            className={`flex h-full w-full flex-col border-b-2 pb-[23px] disabled:cursor-default xl:items-start xl:pb-6 xl:text-left ${mobileAlign} ${
+                            className={`flex h-full w-full flex-col border-b-2 pb-[23px] disabled:cursor-default xl:items-start xl:border-b-0 xl:pb-0 xl:text-left ${mobileAlign} ${
                                 isActive ? "border-[#1A5192]" : "border-[#D5D7DA]"
                             }`}
                         >
                             <span
                                 className={`flex size-8 items-center justify-center rounded-full text-base ${
-                                    isActive ? "bg-[#1A5192] text-white" : "bg-[#F5F5F5] text-[#2565B3]"
+                                    isActive ? "bg-[#1A5192] text-white" : "bg-[#F5F5F5] text-[#2565B3] xl:text-[#1A5192]"
                                 }`}
                             >
                                 {String(number).padStart(2, "0")}
                             </span>
-                            <span className="mt-[15px] text-xs leading-4 text-[#181D27] xl:mt-4 xl:text-2xl xl:leading-8">
+                            <span
+                                className={`mt-[15px] text-xs leading-4 text-[#181D27] xl:mt-[6.5px] xl:text-lg xl:leading-7 ${
+                                    isActive ? "" : "xl:text-[#181D27]/70"
+                                }`}
+                            >
                                 {label}
                             </span>
                         </button>

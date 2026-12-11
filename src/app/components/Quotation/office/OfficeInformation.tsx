@@ -1,6 +1,4 @@
-import Image from "next/image";
 import type { ComponentType } from "react";
-import officeFront from "../../../../../public/images/office-front.png";
 import {
     ArrowRightIcon,
     EyeIcon,
@@ -101,12 +99,17 @@ const OfficeInformation = () => {
             </div>
 
             <div className="relative h-[689px] w-full overflow-hidden rounded-2xl xl:w-[600px] xl:shrink-0">
-                <Image
-                    src={officeFront}
-                    alt="Win Clean Property Management office entrance"
-                    fill
-                    sizes="(min-width: 1280px) 600px, 100vw"
-                    className="object-cover"
+                {/* Muted + playsInline so it autoplays on phones; the photo shows until the video loads. */}
+                <video
+                    src="/images/office-video.mp4"
+                    poster="/images/office-front.png"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label="Win Clean Property Management office entrance"
+                    className="absolute inset-0 size-full object-cover"
                 />
                 <div className="pointer-events-none absolute inset-4 border-2 border-[#D5D7DA]" />
             </div>

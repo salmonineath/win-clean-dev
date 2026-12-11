@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type InputHTMLAttributes } from "react";
 import { PREFERRED_CONTACTS, type QuotationData } from "../data";
 import PillGroup from "../fields/PillGroup";
+import RequiredMark from "../fields/RequiredMark";
 import { DETAILS_FIELD_IDS, type DetailsErrors, type DetailsField } from "../validation";
 import StepHeading from "./StepHeading";
 
@@ -32,6 +33,7 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
         <div>
             <label htmlFor={id} className="mb-1 block text-sm leading-5 text-[#181D27]">
                 {label}
+                <RequiredMark />
             </label>
             <input
                 id={id}
@@ -69,7 +71,7 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
             <StepHeading title="Your details" description="Tell us about your details" />
 
             {/* Mobile order: Full name, Email, Phone, Company. Desktop: two columns. */}
-            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-[22px] xl:grid-cols-2 xl:gap-x-6">
+            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-0 xl:max-w-[821px] xl:grid-cols-2 xl:gap-x-4">
                 <TextField
                     {...fieldProps("fullName")}
                     label="Full name"
@@ -108,10 +110,10 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
                 options={PREFERRED_CONTACTS}
                 value={data.preferredContact}
                 onChange={(preferredContact) => onChange({ preferredContact })}
-                pillWidth={267}
+                pillWidth={263}
             />
 
-            <div className="mt-[21.5px]">
+            <div className="mt-[21.5px] xl:max-w-[821px]">
                 <label htmlFor="additional-info" className="mb-1 block text-sm leading-5 text-[#181D27]">
                     Additional information (optional)
                 </label>
@@ -120,7 +122,7 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
                     placeholder="Share approximate floor area, location in Phnom Penh, or preferred schedule."
                     value={data.additionalInfo}
                     onChange={(e) => onChange({ additionalInfo: e.target.value })}
-                    className={`block h-[120px] resize-none xl:h-[204px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
+                    className={`block h-[120px] resize-none xl:h-[187px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
                 />
             </div>
         </div>
