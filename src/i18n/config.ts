@@ -3,6 +3,8 @@ import { initReactI18next } from "react-i18next";
 
 import enNavbar from "./locales/en/navbar.json";
 import kmNavbar from "./locales/km/navbar.json";
+import enFooter from "./locales/en/footer.json";
+import kmFooter from "./locales/km/footer.json";
 
 export const SUPPORTED_LANGUAGES = ["en", "km"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
@@ -11,8 +13,8 @@ export const DEFAULT_LANGUAGE: Language = "en";
 export const LANGUAGE_STORAGE_KEY = "winclean-language";
 
 export const resources = {
-  en: { navbar: enNavbar },
-  km: { navbar: kmNavbar },
+  en: { navbar: enNavbar, footer: enFooter },
+  km: { navbar: kmNavbar, footer: kmFooter },
 } as const;
 
 export const isSupportedLanguage = (value: unknown): value is Language =>
@@ -26,13 +28,22 @@ if (!i18n.isInitialized) {
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
-    ns: ["navbar"],
+    ns: ["navbar", "footer"],
     defaultNS: "navbar",
     // Resources are bundled, so initialise synchronously.
     initAsync: false,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
   });
+} else {
+  // i18next is a singleton that survives hot reloads in `next dev`, so the
+  // block above runs only once. Re-register the bundles so new or edited
+  // translation files are picked up without restarting the dev server.
+  for (const [lng, namespaces] of Object.entries(resources)) {
+    for (const [ns, bundle] of Object.entries(namespaces)) {
+      i18n.addResourceBundle(lng, ns, bundle, true, true);
+    }
+  }
 }
 
 export default i18n;

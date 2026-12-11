@@ -12,14 +12,8 @@ import {
   type Language,
 } from "@/i18n/config";
 
-const NAV_LINKS = [
-  { key: "links.about", href: "#about" },
-  { key: "links.services", href: "#services" },
-  { key: "links.industries", href: "#industries" },
-  { key: "links.news", href: "#news" },
-  { key: "links.whyWinClean", href: "#why-win-clean" },
-  { key: "links.contact", href: "#contact" },
-] as const;
+import { NAV_LINKS } from "./navLinks";
+
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation("navbar");
