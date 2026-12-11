@@ -22,6 +22,47 @@ const PHONE_MAX_DIGITS = 15; // longest number allowed internationally (E.164)
 
 export const isValidEmail = (value: string) => EMAIL_PATTERN.test(value.trim());
 
+/*
+ * Number of floors and Approximate area are optional, but if filled in they
+ * must be numbers. Spaces and thousands commas are allowed ("1,200").
+ */
+const withoutSeparators = (value: string) => value.trim().replace(/[\s,]/g, "");
+
+/** Whole number from 1 to 999. */
+export const isValidFloors = (value: string) => /^[1-9]\d{0,2}$/.test(withoutSeparators(value));
+
+/** Number above 0, decimals allowed: "200", "1,200", "85.5". */
+export const isValidArea = (value: string) => {
+    const number = withoutSeparators(value);
+    return /^\d{1,9}(\.\d{1,2})?$/.test(number) && Number(number) > 0;
+};
+
+export type PropertyField = "location" | "floors" | "area";
+export type PropertyErrors = Partial<Record<PropertyField, string>>;
+
+/** Order on screen, and DOM ids, of the step 1 fields that can show an error. */
+export const PROPERTY_FIELDS: PropertyField[] = ["location", "floors", "area"];
+export const PROPERTY_FIELD_IDS: Record<PropertyField, string> = {
+    location: "property-location",
+    floors: "number-of-floors",
+    area: "approximate-area",
+};
+
+/** Step 1 errors (property type is handled by the disabled Next button). */
+export const validateProperty = (data: QuotationData): PropertyErrors => {
+    const errors: PropertyErrors = {};
+
+    if (!data.location) errors.location = "Please choose the property location.";
+
+    if (data.floors.trim() && !isValidFloors(data.floors))
+        errors.floors = "Enter the number of floors as a number, e.g. 3.";
+
+    if (data.area.trim() && !isValidArea(data.area))
+        errors.area = "Enter the area as a number in m², e.g. 200.";
+
+    return errors;
+};
+
 export const isValidPhone = (value: string) => {
     const trimmed = value.trim();
     const digits = trimmed.replace(/\D/g, "").length;

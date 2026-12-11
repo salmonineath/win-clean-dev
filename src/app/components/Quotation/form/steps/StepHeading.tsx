@@ -14,15 +14,15 @@ const HomeIcon = ({ className }: { className?: string }) => (
     </svg>
 );
 
+/** Mobile only: the desktop design no longer shows a heading inside each step. */
 const StepHeading = ({ title, description }: StepHeadingProps) => (
-    <div className="flex items-start gap-3">
-        {/* The icon tile only appears in the mobile design. */}
-        <span className="flex size-[74px] shrink-0 items-center justify-center rounded-2xl bg-[#D9EEF8] xl:hidden">
+    <div className="flex items-start gap-3 xl:hidden">
+        <span className="flex size-[74px] shrink-0 items-center justify-center rounded-2xl bg-[#D9EEF8]">
             <HomeIcon className="size-9 text-[#2565B3]" />
         </span>
         <div>
             <h2 className="text-2xl leading-8 text-[#181D27]">{title}</h2>
-            <p className="mt-3 text-xl leading-[30px] text-[#181D27]/70 xl:mt-[2px] xl:leading-8">{description}</p>
+            <p className="mt-3 text-xl leading-[30px] text-[#181D27]/70">{description}</p>
         </div>
     </div>
 );
