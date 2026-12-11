@@ -1,4 +1,5 @@
 import { HeroSection } from "@/app/components/herosection";
+import { PropertyStrip } from "@/app/components/PropertyStrip";
 import { Footer } from "@/app/layouts/Footer";
 import { Navbar } from "@/app/layouts/Navbar";
 import { SECTION_IDS } from "@/app/layouts/navLinks";
@@ -9,6 +10,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <PropertyStrip />
 
         {/* TODO: placeholder anchors until these sections are built. Keep the ids. */}
         <section id={SECTION_IDS.services} className="min-h-[60vh]" />
