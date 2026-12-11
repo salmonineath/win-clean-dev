@@ -9,18 +9,22 @@ type StepTabsProps = {
 
 const StepTabs = ({ currentStep, maxReachedStep, onSelect }: StepTabsProps) => {
     return (
-        <ol className="grid grid-cols-4">
+        <ol className="relative grid grid-cols-4">
+            {/* Mobile only: thin line running behind the step badges. */}
+            <span aria-hidden="true" className="absolute inset-x-0 top-[13px] h-[0.6px] bg-[#D5D7DA] xl:hidden" />
             {STEPS.map(({ number, label }) => {
                 const isActive = number <= currentStep;
+                // On mobile the first tab is left-aligned and the rest are centred in their column.
+                const mobileAlign = number === 1 ? "items-start text-left" : "items-center text-center";
 
                 return (
-                    <li key={number}>
+                    <li key={number} className="relative">
                         <button
                             type="button"
                             onClick={() => onSelect(number)}
                             disabled={number > maxReachedStep}
                             aria-current={number === currentStep ? "step" : undefined}
-                            className={`flex w-full flex-col items-start border-b-2 pb-6 text-left disabled:cursor-default ${
+                            className={`flex h-full w-full flex-col border-b-2 pb-[23px] disabled:cursor-default xl:items-start xl:pb-6 xl:text-left ${mobileAlign} ${
                                 isActive ? "border-[#1A5192]" : "border-[#D5D7DA]"
                             }`}
                         >
@@ -31,7 +35,9 @@ const StepTabs = ({ currentStep, maxReachedStep, onSelect }: StepTabsProps) => {
                             >
                                 {String(number).padStart(2, "0")}
                             </span>
-                            <span className="mt-4 text-2xl leading-8 text-[#181D27]">{label}</span>
+                            <span className="mt-[15px] text-xs leading-4 text-[#181D27] xl:mt-4 xl:text-2xl xl:leading-8">
+                                {label}
+                            </span>
                         </button>
                     </li>
                 );

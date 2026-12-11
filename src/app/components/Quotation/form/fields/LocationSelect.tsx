@@ -93,7 +93,8 @@ const LocationSelect = ({ id, value, onChange }: LocationSelectProps) => {
                     id={listId}
                     role="listbox"
                     aria-labelledby={id}
-                    className="absolute top-[calc(100%+55.5px)] right-0 left-[-1px] z-10 overflow-hidden rounded-[10px] border border-[#D5D7DA] bg-white"
+                    // Mobile: the list opens over the field itself. Desktop: below it, as designed.
+                    className="absolute top-px right-0 left-0 z-10 xl:top-[calc(100%+55.5px)] xl:left-[-1px] overflow-hidden rounded-[10px] border border-[#D5D7DA] bg-white"
                 >
                     <li role="presentation" className="flex h-10 items-center bg-[#F5F5F5] px-3 text-sm text-[#181D27]">
                         Select a location

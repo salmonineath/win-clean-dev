@@ -48,13 +48,13 @@ const INFO_ITEMS: InfoItem[] = [
 
 const OfficeInformation = () => {
     return (
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-12 xl:flex-row xl:items-center xl:justify-between">
             <div className="px-4">
                 <p className="px-4 text-[11px] leading-4 font-semibold tracking-[0.04em] text-white uppercase">
                     What to expect
                 </p>
 
-                <ul className="mt-[38px] flex flex-col gap-8 px-4">
+                <ul className="mt-[22px] flex flex-col gap-6 px-4 xl:mt-[38px] xl:gap-8">
                     {INFO_ITEMS.map(({ icon: Icon, title, description, link }) => (
                         <li key={title} className="flex gap-4">
                             <Icon className="mt-px size-6 shrink-0 text-white" />
@@ -79,10 +79,10 @@ const OfficeInformation = () => {
                     ))}
                 </ul>
 
-                <div className="mt-[41px] flex flex-wrap gap-4">
+                <div className="mt-6 flex flex-col gap-2 xl:mt-[41px] xl:flex-row xl:flex-wrap xl:gap-4">
                     <a
                         href={REQUEST_QUOTE_HREF}
-                        className="flex h-[52px] w-[166px] items-center gap-2.5 rounded-[2px] bg-white px-[14px] text-sm text-[#2565B3]"
+                        className="flex h-9 w-full items-center justify-center gap-2.5 rounded-[2px] bg-white px-[14px] text-sm text-[#2565B3] xl:h-[52px] xl:w-[166px] xl:justify-start"
                     >
                         <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">
                             Request a quote
@@ -92,7 +92,7 @@ const OfficeInformation = () => {
                     {/* Glass button: the design's #171717 "plus-lighter" fill over the #1A5192 section = #3168A9 */}
                     <a
                         href={PHONE_HREF}
-                        className="flex h-[52px] w-[165px] items-center gap-2 rounded-[2px] bg-[#3168A9] px-[14px] text-sm text-white shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_-1px_0_#3A7EBE,inset_0_0_0_1px_#3376B4,inset_0_0_6px_1px_#2B62A3] backdrop-blur-[6px]"
+                        className="flex h-9 w-full items-center justify-center gap-2 rounded-[2px] bg-[#3168A9] xl:h-[52px] xl:w-[165px] xl:justify-start px-[14px] text-sm text-white shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_-1px_0_#3A7EBE,inset_0_0_0_1px_#3376B4,inset_0_0_6px_1px_#2B62A3] backdrop-blur-[6px]"
                     >
                         <PhoneCallIcon className="size-5" />
                         <span>Call {PHONE_DISPLAY}</span>
@@ -100,12 +100,12 @@ const OfficeInformation = () => {
                 </div>
             </div>
 
-            <div className="relative aspect-[600/689] w-full overflow-hidden rounded-2xl lg:w-[600px] lg:shrink-0">
+            <div className="relative h-[689px] w-full overflow-hidden rounded-2xl xl:w-[600px] xl:shrink-0">
                 <Image
                     src={officeFront}
                     alt="Win Clean Property Management office entrance"
                     fill
-                    sizes="(min-width: 1024px) 600px, 100vw"
+                    sizes="(min-width: 1280px) 600px, 100vw"
                     className="object-cover"
                 />
                 <div className="pointer-events-none absolute inset-4 border-2 border-[#D5D7DA]" />

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Option } from "../data";
 import { CheckIcon } from "../icons";
 
@@ -8,7 +9,10 @@ type PillGroupProps = {
     options: Option[];
     value: string | null;
     onChange: (value: string) => void;
+    /** Desktop: pills sit in one row at this width. */
     pillWidth: number;
+    /** Mobile: pills stack full width, capped at this width when set. */
+    mobileMaxWidth?: number;
     className?: string;
 };
 
@@ -17,7 +21,17 @@ type PillGroupProps = {
  * The design only shows them unselected; the selected state reuses the step 1
  * selected radio: #2565B3 fill with a white check.
  */
-const PillGroup = ({ name, label, labelId, options, value, onChange, pillWidth, className }: PillGroupProps) => (
+const PillGroup = ({
+    name,
+    label,
+    labelId,
+    options,
+    value,
+    onChange,
+    pillWidth,
+    mobileMaxWidth,
+    className,
+}: PillGroupProps) => (
     <div className={className}>
         <p id={labelId} className="text-sm leading-5 text-[#181D27]">
             {label}
@@ -25,8 +39,13 @@ const PillGroup = ({ name, label, labelId, options, value, onChange, pillWidth, 
         <div
             role="radiogroup"
             aria-labelledby={labelId}
-            className="mt-[6px] grid gap-[10px]"
-            style={{ gridTemplateColumns: `repeat(${options.length}, ${pillWidth}px)` }}
+            className="mt-[6px] grid max-w-(--pill-max) gap-[10px] xl:max-w-none xl:grid-cols-(--pill-cols)"
+            style={
+                {
+                    "--pill-cols": `repeat(${options.length}, ${pillWidth}px)`,
+                    "--pill-max": mobileMaxWidth ? `${mobileMaxWidth}px` : "none",
+                } as CSSProperties
+            }
         >
             {options.map((option) => {
                 const checked = value === option.value;

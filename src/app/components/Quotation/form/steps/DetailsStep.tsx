@@ -68,19 +68,22 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
         <div>
             <StepHeading title="Your details" description="Tell us about your details" />
 
-            <div className="mt-[22px] grid grid-cols-2 gap-x-6 gap-y-[21.5px]">
+            {/* Mobile order: Full name, Email, Phone, Company. Desktop: two columns. */}
+            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-[22px] xl:grid-cols-2 xl:gap-x-6">
                 <TextField
                     {...fieldProps("fullName")}
                     label="Full name"
                     autoComplete="name"
                     placeholder="e.g. Mekong Kia"
                 />
-                <TextField
-                    {...fieldProps("company")}
-                    label="Company"
-                    autoComplete="organization"
-                    placeholder="e.g. Mekong Tower Management"
-                />
+                <div className="order-last xl:order-none">
+                    <TextField
+                        {...fieldProps("company")}
+                        label="Company"
+                        autoComplete="organization"
+                        placeholder="e.g. Mekong Tower Management"
+                    />
+                </div>
                 <TextField
                     {...fieldProps("email")}
                     label="Email"
@@ -117,7 +120,7 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
                     placeholder="Share approximate floor area, location in Phnom Penh, or preferred schedule."
                     value={data.additionalInfo}
                     onChange={(e) => onChange({ additionalInfo: e.target.value })}
-                    className={`block h-[204px] resize-none border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
+                    className={`block h-[120px] resize-none xl:h-[204px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
                 />
             </div>
         </div>

@@ -25,13 +25,13 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
         <div>
             <StepHeading title="Services" description="Tell us about your Services details" />
 
-            <p id="required-services-label" className="mt-[22px] text-sm leading-5 text-[#181D27]">
+            <p id="required-services-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-[22px]">
                 Required services
             </p>
             <div
                 role="group"
                 aria-labelledby="required-services-label"
-                className="mt-[6px] grid grid-cols-[552fr_560fr] gap-[10px] pr-[6px]"
+                className="mt-[6px] grid gap-3 xl:grid-cols-[552fr_560fr] xl:gap-[10px] xl:pr-[6px]"
             >
                 {SERVICES.map(({ value, label, description }) => {
                     const checked = data.services.includes(value);
@@ -50,17 +50,19 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                             />
                             <span
                                 aria-hidden="true"
-                                className={`size-6 shrink-0 rounded-[5.4px] ${
+                                className={`size-8 shrink-0 rounded-[4px] xl:size-6 xl:rounded-[5.4px] ${
                                     checked
                                         ? "bg-[#2565B3] text-white"
-                                        : "border-[1.35px] border-[#D5D7DA]/70 bg-white"
+                                        : "border border-[#D5D7DA] bg-white xl:border-[1.35px] xl:border-[#D5D7DA]/70"
                                 }`}
                             >
-                                {checked && <CheckIcon className="size-6" />}
+                                {checked && <CheckIcon className="size-8 xl:size-6" />}
                             </span>
                             <span className="min-w-0">
-                                <span className="block text-2xl leading-8 text-[#181D27]">{label}</span>
-                                <span className="mt-[7px] line-clamp-2 text-xl leading-[30px] text-[#181D27]/70">
+                                <span className="block text-xl leading-[30px] text-[#181D27] xl:text-2xl xl:leading-8">
+                                    {label}
+                                </span>
+                                <span className="mt-[2px] line-clamp-2 text-base leading-[30px] text-[#181D27]/70 xl:mt-[7px] xl:text-xl">
                                     {description}
                                 </span>
                             </span>
@@ -70,7 +72,7 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
             </div>
 
             <PillGroup
-                className="mt-[22px]"
+                className="mt-[18px] xl:mt-[22px]"
                 name="contractType"
                 label="Contract type"
                 labelId="contract-type-label"
@@ -78,6 +80,7 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                 value={data.contractType}
                 onChange={(contractType) => onChange({ contractType })}
                 pillWidth={268}
+                mobileMaxWidth={320}
             />
 
             <PillGroup
@@ -89,6 +92,7 @@ const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
                 value={data.desiredStart}
                 onChange={(desiredStart) => onChange({ desiredStart })}
                 pillWidth={267}
+                mobileMaxWidth={320}
             />
         </div>
     );
