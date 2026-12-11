@@ -50,3 +50,10 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/* Khmer uses Kantumruy Pro, as in the Khmer Figma pages. Components set
+   lang="km" when Khmer is selected. Unlayered, so it wins over Tailwind's
+   font-[...] utilities. */
+:lang(km) {
+  font-family: var(--font-kantumruy), var(--font-inter), sans-serif;
+}

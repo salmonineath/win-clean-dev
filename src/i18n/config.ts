@@ -7,6 +7,8 @@ import enFooter from "./locales/en/footer.json";
 import kmFooter from "./locales/km/footer.json";
 import enHero from "./locales/en/hero.json";
 import kmHero from "./locales/km/hero.json";
+import enPropertyStrip from "./locales/en/propertyStrip.json";
+import kmPropertyStrip from "./locales/km/propertyStrip.json";
 
 export const SUPPORTED_LANGUAGES = ["en", "km"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
@@ -15,8 +17,8 @@ export const DEFAULT_LANGUAGE: Language = "en";
 export const LANGUAGE_STORAGE_KEY = "winclean-language";
 
 export const resources = {
-  en: { navbar: enNavbar, footer: enFooter, hero: enHero },
-  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero },
+  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip },
+  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip },
 } as const;
 
 export const isSupportedLanguage = (value: unknown): value is Language =>
@@ -30,7 +32,7 @@ if (!i18n.isInitialized) {
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
-    ns: ["navbar", "footer", "hero"],
+    ns: ["navbar", "footer", "hero", "propertyStrip"],
     defaultNS: "navbar",
     // Resources are bundled, so initialise synchronously.
     initAsync: false,

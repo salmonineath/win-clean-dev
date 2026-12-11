@@ -1,0 +1,9 @@
+{
+  "title": "What kind of property?",
+  "subtitle": "Choose one to start your quotation.",
+  "options": {
+    "residential": "Condominium or residential building",
+    "office": "Office",
+    "hotel": "Hotel"
+  }
+}
