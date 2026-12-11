@@ -47,7 +47,7 @@ const INFO_ITEMS: InfoItem[] = [
 
 const OfficeInformation = () => {
     return (
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
+        <div id="#contact" className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
             <div className="px-4">
                 <p className="px-4 text-[11px] leading-4 font-semibold tracking-[0.04em] text-white uppercase">
                     What to expect
@@ -80,7 +80,7 @@ const OfficeInformation = () => {
 
                 <div className="mt-[41px] flex flex-wrap gap-4">
                     <a
-                        href="#quotation-form"
+                        href="#qoute"
                         className="flex h-[52px] w-[166px] items-center gap-2.5 rounded-[2px] bg-white px-[14px] text-sm text-[#2565B3]"
                     >
                         <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">

@@ -40,11 +40,75 @@ export const LOCATIONS = [
     "Outside Phnom Penh",
 ] as const;
 
+export type Option = { value: string; label: string };
+
+export type ServiceOption = Option & { description: string };
+
+export const SERVICES: ServiceOption[] = [
+    {
+        value: "cleaning",
+        label: "Cleaning",
+        // The design truncates this one after "car parks an…"; the ending is a placeholder.
+        description:
+            "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and outdoor areas.",
+    },
+    {
+        value: "window-cleaning",
+        label: "Window cleaning",
+        description: "Windows, glass doors and glass walls, inside and out.",
+    },
+    {
+        value: "security",
+        label: "Security and guarding",
+        description: "Trained guards for entrances, lobbies, car parks and patrols.",
+    },
+    {
+        value: "maintenance",
+        label: "Maintenance work",
+        description: "Day-to-day maintenance and small repairs, so that everything keeps working.",
+    },
+    {
+        value: "property-management",
+        label: "Property management",
+        description:
+            "Lobby and reception management, with hostesses, for residential and office buildings.",
+    },
+];
+
+export const CONTRACT_TYPES: Option[] = [
+    { value: "recurring", label: "Recurring contract" },
+    { value: "one-time", label: "One-time job" },
+];
+
+export const DESIRED_STARTS: Option[] = [
+    { value: "asap", label: "As soon as possible" },
+    { value: "within-a-month", label: "Within a month" },
+    { value: "later", label: "Later" },
+];
+
+export const PREFERRED_CONTACTS: Option[] = [
+    { value: "phone", label: "Phone call" },
+    { value: "email", label: "Email" },
+    { value: "telegram", label: "Telegram" },
+];
+
 export type QuotationData = {
+    // Step 1 – Your property
     propertyType: string | null;
     location: string | null;
     floors: string;
     area: string;
+    // Step 2 – Services
+    services: string[];
+    contractType: string | null;
+    desiredStart: string | null;
+    // Step 3 – Your details
+    fullName: string;
+    company: string;
+    email: string;
+    phone: string;
+    preferredContact: string | null;
+    additionalInfo: string;
 };
 
 export const INITIAL_DATA: QuotationData = {
@@ -52,4 +116,17 @@ export const INITIAL_DATA: QuotationData = {
     location: null,
     floors: "",
     area: "",
+    services: [],
+    contractType: null,
+    desiredStart: null,
+    fullName: "",
+    company: "",
+    email: "",
+    phone: "",
+    preferredContact: null,
+    additionalInfo: "",
 };
+
+/** Label for a stored option value, e.g. "hotel" → "Hotel". */
+export const labelOf = (options: Option[], value: string | null) =>
+    options.find((option) => option.value === value)?.label ?? "";

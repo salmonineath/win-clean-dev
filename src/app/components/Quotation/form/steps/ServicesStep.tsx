@@ -1,4 +1,5 @@
-import { CONTRACT_TYPES, DESIRED_STARTS, SERVICES, type Option, type QuotationData } from "../data";
+import { CONTRACT_TYPES, DESIRED_STARTS, SERVICES, type QuotationData } from "../data";
+import PillGroup from "../fields/PillGroup";
 import { CheckIcon } from "../icons";
 import StepHeading from "./StepHeading";
 
@@ -8,64 +9,9 @@ type ServicesStepProps = {
 };
 
 /*
- * The design only shows the unselected checkbox and radio. The checked states reuse
- * the step 1 selected radio: #2565B3 fill with a white check.
+ * The design only shows the unchecked checkbox. The checked state reuses the
+ * step 1 selected radio: #2565B3 fill with a white check.
  */
-
-type PillGroupProps = {
-    name: string;
-    label: string;
-    labelId: string;
-    options: Option[];
-    value: string | null;
-    onChange: (value: string) => void;
-    pillWidth: number;
-    className?: string;
-};
-
-const PillGroup = ({ name, label, labelId, options, value, onChange, pillWidth, className }: PillGroupProps) => (
-    <div className={className}>
-        <p id={labelId} className="text-sm leading-5 text-[#181D27]">
-            {label}
-        </p>
-        <div
-            role="radiogroup"
-            aria-labelledby={labelId}
-            className="mt-[6px] grid gap-[10px]"
-            style={{ gridTemplateColumns: `repeat(${options.length}, ${pillWidth}px)` }}
-        >
-            {options.map((option) => {
-                const checked = value === option.value;
-
-                return (
-                    <label
-                        key={option.value}
-                        className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#D5D7DA] pl-[15px] text-sm text-[#181D27] has-focus-visible:border-[#2565B3]"
-                    >
-                        <input
-                            type="radio"
-                            name={name}
-                            value={option.value}
-                            checked={checked}
-                            onChange={() => onChange(option.value)}
-                            className="sr-only"
-                        />
-                        <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center">
-                            <span
-                                className={`size-5 rounded-full ${
-                                    checked ? "bg-[#2565B3] text-white" : "border-[1.5px] border-[#D5D7DA]"
-                                }`}
-                            >
-                                {checked && <CheckIcon className="size-5" />}
-                            </span>
-                        </span>
-                        {option.label}
-                    </label>
-                );
-            })}
-        </div>
-    </div>
-);
 
 const ServicesStep = ({ data, onChange }: ServicesStepProps) => {
     const toggleService = (value: string) =>
