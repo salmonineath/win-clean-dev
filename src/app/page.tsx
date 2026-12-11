@@ -11,3 +11,12 @@ export default function Home() {
     </div>
   );
 }
+import { ContactSection } from "./components/Quotation/page"
+
+export default function Home() {
+  return (
+    <main>
+      <ContactSection />
+    </main>
+  )
+}
