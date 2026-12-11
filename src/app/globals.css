@@ -24,3 +24,29 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Design scale for the header and hero. The Figma frame is 1440px wide, so
+   one design pixel is var(--u): 1px up to 1440px, then it grows with the
+   window (capped at 1.5px) so wide screens keep the same proportions. */
+:root {
+  --u: 1px;
+  --header-h: calc(88 * var(--u));
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --u: min(calc(100vw / 1440), 1.5px);
+  }
+}
+
+/* In-page anchors: leave room for the sticky navbar, and scroll smoothly
+   unless the user prefers reduced motion. */
+html {
+  scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
