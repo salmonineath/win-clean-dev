@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { PROPERTY_TYPES, type QuotationData } from "../data";
 import LocationSelect from "../fields/LocationSelect";
 import { CheckIcon } from "../icons";
+import StepHeading from "./StepHeading";
 
 type PropertyStepProps = {
     data: QuotationData;
@@ -20,10 +21,7 @@ const inputClass =
 const PropertyStep = ({ data, onChange }: PropertyStepProps) => {
     return (
         <div>
-            <h2 className="text-2xl leading-8 text-[#181D27]">Your property</h2>
-            <p className="mt-[2px] text-xl leading-8 text-[#181D27]/70">
-                Tell us about your property details
-            </p>
+            <StepHeading title="Your property" description="Tell us about your property details" />
 
             <p id="property-type-label" className="mt-[22px] text-sm leading-5 text-[#181D27]">
                 Property type
