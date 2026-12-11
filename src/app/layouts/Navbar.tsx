@@ -12,12 +12,12 @@ import {
   type Language,
 } from "@/i18n/config";
 
-import { NAV_LINKS } from "./navLinks";
-
+import { NAV_LINKS, REQUEST_QUOTE_HREF } from "./navLinks";
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation("navbar");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const language: Language = isSupportedLanguage(i18n.resolvedLanguage)
     ? i18n.resolvedLanguage
@@ -32,6 +32,21 @@ export const Navbar = () => {
     }
   }, [i18n]);
 
+  // At the top of the page the navbar is see-through over the hero photo (as in
+  // Figma). Once the page scrolls, give it a solid background so it stays readable.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Restored scroll position (e.g. after a refresh halfway down the page).
+    const frame = window.requestAnimationFrame(onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const solid = scrolled || menuOpen;
+
   const changeLanguage = (next: Language) => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     void i18n.changeLanguage(next);
@@ -40,8 +55,11 @@ export const Navbar = () => {
   return (
     <header
       lang={language}
-      className="sticky top-0 z-50 w-full bg-white/5 px-6 font-[family-name:var(--font-inter)] backdrop-blur-md lg:px-16">
-      <nav className="mx-auto flex h-[88px] w-full max-w-[1400px] items-center justify-between">
+      className={`sticky top-0 z-50 w-full px-6 font-[family-name:var(--font-inter)] transition-colors duration-300 lg:px-[calc(64*var(--u))] ${
+        solid ? "bg-[#001736]/90 backdrop-blur-md" : "bg-white/5"
+      }`}
+    >
+      <nav className="flex h-[var(--header-h)] w-full items-center justify-between">
         {/* Brand logo */}
         <Link href="/" className="shrink-0" aria-label={t("homeLink")}>
           <Image
@@ -50,17 +68,18 @@ export const Navbar = () => {
             width={176}
             height={53}
             priority
+            className="h-auto lg:w-[calc(176*var(--u))]"
           />
         </Link>
 
         {/* Desktop */}
-        <div className="hidden flex-1 items-center justify-end gap-10 lg:flex">
-          <ul className="flex items-center gap-2">
+        <div className="hidden flex-1 items-center justify-end gap-[calc(40*var(--u))] lg:flex">
+          <ul className="flex items-center gap-[calc(8*var(--u))]">
             {NAV_LINKS.map((link) => (
               <li key={link.key}>
                 <Link
                   href={link.href}
-                  className="px-1 py-0.5 text-sm leading-4 font-medium whitespace-nowrap text-white transition-opacity hover:opacity-80"
+                  className="px-[calc(4*var(--u))] py-[calc(2*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-white transition-opacity hover:opacity-80"
                 >
                   {t(link.key)}
                 </Link>
@@ -68,7 +87,7 @@ export const Navbar = () => {
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-[calc(12*var(--u))]">
             <LanguageSwitch language={language} onChange={changeLanguage} label={t("language")} />
             <QuoteButton label={t("requestQuote")} />
           </div>
@@ -136,13 +155,13 @@ const LanguageSwitch = ({
         const active = option.value === language;
         return (
           <div key={option.value} className="flex items-center gap-1">
-            {index > 0 && <span aria-hidden className="h-2.5 w-[0.5px] bg-[#d5d7da]" />}
+            {index > 0 && <span aria-hidden className="h-[calc(10*var(--u))] w-[0.5px] bg-[#d5d7da]" />}
             <button
               type="button"
               lang={option.value}
               aria-pressed={active}
               onClick={() => onChange(option.value)}
-              className={`flex h-9 items-center justify-center border-b-2 px-1 text-base leading-5 font-medium transition-colors ${
+              className={`flex h-[calc(36*var(--u))] items-center justify-center border-b-2 px-[calc(4*var(--u))] text-[length:calc(16*var(--u))] leading-[calc(20*var(--u))] font-medium transition-colors ${
                 active
                   ? "border-white text-white"
                   : "border-transparent text-white/70 hover:text-white"
@@ -159,8 +178,8 @@ const LanguageSwitch = ({
 
 const QuoteButton = ({ label }: { label: string }) => (
   <Link
-    href="#contact"
-    className="flex h-9 items-center justify-center rounded-[2px] bg-[#fbfbfb] px-3.5 py-2 text-sm leading-4 font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] transition-colors hover:bg-white"
+    href={REQUEST_QUOTE_HREF}
+    className="flex h-[calc(36*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] transition-colors hover:bg-white"
   >
     {label}
   </Link>

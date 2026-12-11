@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { DEFAULT_LANGUAGE, isSupportedLanguage, type Language } from "@/i18n/config";
 
-import { NAV_LINKS } from "./navLinks";
+import { NAV_LINKS, REQUEST_QUOTE_HREF } from "./navLinks";
 
 const PHONE_DISPLAY = "012 217 312";
 const PHONE_HREF = "tel:+85512217312";
@@ -56,7 +56,7 @@ export const Footer = () => {
                 </li>
               ))}
               <li className="flex min-h-8 items-center">
-                <Link href="#contact" className={linkClass}>
+                <Link href={REQUEST_QUOTE_HREF} className={linkClass}>
                   {t("requestQuotation")}
                 </Link>
               </li>
