@@ -1,66 +1,99 @@
-import type { InputHTMLAttributes } from "react";
+import { useState, type ChangeEvent, type InputHTMLAttributes } from "react";
 import { PREFERRED_CONTACTS, type QuotationData } from "../data";
 import PillGroup from "../fields/PillGroup";
+import { DETAILS_FIELD_IDS, type DetailsErrors, type DetailsField } from "../validation";
 import StepHeading from "./StepHeading";
 
 type DetailsStepProps = {
     data: QuotationData;
     onChange: (patch: Partial<QuotationData>) => void;
+    /** Current validation result for the required fields. */
+    errors: DetailsErrors;
+    /** True after the user pressed Next, so every error shows, not just touched fields. */
+    showAllErrors: boolean;
 };
 
 const fieldClass =
-    "w-full rounded-[10px] border border-[#D5D7DA] bg-transparent px-4 text-sm text-[#181D27] outline-none placeholder:text-[#181D27]/40 focus-visible:border-[#2565B3]";
+    "w-full rounded-[10px] border bg-transparent px-4 text-sm text-[#181D27] outline-none placeholder:text-[#181D27]/40";
 
-type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & { id: string; label: string };
+// Error styling is not in the design; red follows the same Untitled UI palette as #181D27 / #D5D7DA.
+const ERROR_COLOR = "#D92D20";
 
-const TextField = ({ id, label, ...inputProps }: TextFieldProps) => (
-    <div>
-        <label htmlFor={id} className="mb-1 block text-sm leading-5 text-[#181D27]">
-            {label}
-        </label>
-        <input id={id} {...inputProps} className={`h-[52px] ${fieldClass}`} />
-    </div>
-);
+type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
+    id: string;
+    label: string;
+    error?: string;
+};
 
-const DetailsStep = ({ data, onChange }: DetailsStepProps) => {
+const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
+    const errorId = `${id}-error`;
+
+    return (
+        <div>
+            <label htmlFor={id} className="mb-1 block text-sm leading-5 text-[#181D27]">
+                {label}
+            </label>
+            <input
+                id={id}
+                required
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? errorId : undefined}
+                {...inputProps}
+                className={`h-[52px] ${fieldClass} ${
+                    error ? "border-[#D92D20]" : "border-[#D5D7DA] focus-visible:border-[#2565B3]"
+                }`}
+            />
+            {error && (
+                <p id={errorId} className="mt-1.5 text-sm leading-5" style={{ color: ERROR_COLOR }}>
+                    {error}
+                </p>
+            )}
+        </div>
+    );
+};
+
+const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps) => {
+    const [touched, setTouched] = useState<Partial<Record<DetailsField, boolean>>>({});
+
+    /** Props shared by the four required inputs: value, change, blur and visible error. */
+    const fieldProps = (field: DetailsField) => ({
+        id: DETAILS_FIELD_IDS[field],
+        value: data[field],
+        onChange: (e: ChangeEvent<HTMLInputElement>) => onChange({ [field]: e.target.value }),
+        onBlur: () => setTouched((prev) => ({ ...prev, [field]: true })),
+        error: showAllErrors || touched[field] ? errors[field] : undefined,
+    });
+
     return (
         <div>
             <StepHeading title="Your details" description="Tell us about your details" />
 
             <div className="mt-[22px] grid grid-cols-2 gap-x-6 gap-y-[21.5px]">
                 <TextField
-                    id="full-name"
+                    {...fieldProps("fullName")}
                     label="Full name"
                     autoComplete="name"
                     placeholder="e.g. Mekong Kia"
-                    value={data.fullName}
-                    onChange={(e) => onChange({ fullName: e.target.value })}
                 />
                 <TextField
-                    id="company"
+                    {...fieldProps("company")}
                     label="Company"
                     autoComplete="organization"
                     placeholder="e.g. Mekong Tower Management"
-                    value={data.company}
-                    onChange={(e) => onChange({ company: e.target.value })}
                 />
                 <TextField
-                    id="email"
+                    {...fieldProps("email")}
                     label="Email"
                     type="email"
                     autoComplete="email"
                     placeholder="name@company.com"
-                    value={data.email}
-                    onChange={(e) => onChange({ email: e.target.value })}
                 />
                 <TextField
-                    id="phone"
+                    {...fieldProps("phone")}
                     label="Phone"
                     type="tel"
                     autoComplete="tel"
                     placeholder="+855 00 000 000"
-                    value={data.phone}
-                    onChange={(e) => onChange({ phone: e.target.value })}
                 />
             </div>
 
@@ -84,7 +117,7 @@ const DetailsStep = ({ data, onChange }: DetailsStepProps) => {
                     placeholder="Share approximate floor area, location in Phnom Penh, or preferred schedule."
                     value={data.additionalInfo}
                     onChange={(e) => onChange({ additionalInfo: e.target.value })}
-                    className={`block h-[204px] resize-none pt-2 leading-5 ${fieldClass}`}
+                    className={`block h-[204px] resize-none border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
                 />
             </div>
         </div>
