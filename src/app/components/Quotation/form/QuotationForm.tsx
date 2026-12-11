@@ -9,6 +9,7 @@ import DetailsStep from "./steps/DetailsStep";
 import PropertyStep from "./steps/PropertyStep";
 import ReviewStep from "./steps/ReviewStep";
 import ServicesStep from "./steps/ServicesStep";
+import { DETAILS_FIELDS, DETAILS_FIELD_IDS, validateDetails } from "./validation";
 
 /*
  * Next button fill, taken from the design's layers: a #2565B3 → #1A5192 gradient
@@ -28,13 +29,44 @@ const QuotationForm = () => {
     const [maxReachedStep, setMaxReachedStep] = useState(1);
     const [data, setData] = useState<QuotationData>(INITIAL_DATA);
 
+    const [showDetailsErrors, setShowDetailsErrors] = useState(false);
+
     const updateData = (patch: Partial<QuotationData>) => setData((prev) => ({ ...prev, ...patch }));
+
+    const detailsErrors = validateDetails(data);
+    const detailsValid = Object.keys(detailsErrors).length === 0;
 
     const canContinue = step === 1 ? data.propertyType !== null : true;
 
     const isReview = step === STEPS.length;
+    const DETAILS_STEP = 3;
+
+    /** Shows every step 3 error and moves focus to the first invalid field. */
+    const revealDetailsErrors = () => {
+        setShowDetailsErrors(true);
+        setStep(DETAILS_STEP);
+        const firstInvalid = DETAILS_FIELDS.find((field) => detailsErrors[field]);
+        if (firstInvalid) {
+            // Wait a frame so step 3 is rendered if we just switched to it.
+            requestAnimationFrame(() => document.getElementById(DETAILS_FIELD_IDS[firstInvalid])?.focus());
+        }
+    };
+
+    /** Moves to a step, but never past "Your details" while those fields are invalid. */
+    const goToStep = (target: number) => {
+        if (target > DETAILS_STEP && !detailsValid) {
+            revealDetailsErrors();
+            return;
+        }
+        setStep(target);
+        setMaxReachedStep((max) => Math.max(max, target));
+    };
 
     const sendRequest = () => {
+        if (!detailsValid) {
+            revealDetailsErrors();
+            return;
+        }
         // TODO: no endpoint or success screen is designed yet. Hook up the
         // quotation API here once it exists; `data` holds every answer.
     };
@@ -46,9 +78,7 @@ const QuotationForm = () => {
             sendRequest();
             return;
         }
-        const next = step + 1;
-        setStep(next);
-        setMaxReachedStep((max) => Math.max(max, next));
+        goToStep(step + 1);
     };
 
     const showBack = step > 1;
@@ -64,13 +94,20 @@ const QuotationForm = () => {
             </p>
 
             <div className="mt-[25px]">
-                <StepTabs currentStep={step} maxReachedStep={maxReachedStep} onSelect={setStep} />
+                <StepTabs currentStep={step} maxReachedStep={maxReachedStep} onSelect={goToStep} />
             </div>
 
             <div className="mt-[47px] min-h-[587px] pb-10">
                 {step === 1 && <PropertyStep data={data} onChange={updateData} />}
                 {step === 2 && <ServicesStep data={data} onChange={updateData} />}
-                {step === 3 && <DetailsStep data={data} onChange={updateData} />}
+                {step === 3 && (
+                    <DetailsStep
+                        data={data}
+                        onChange={updateData}
+                        errors={detailsErrors}
+                        showAllErrors={showDetailsErrors}
+                    />
+                )}
                 {step === 4 && <ReviewStep data={data} onEdit={setStep} />}
             </div>
 
