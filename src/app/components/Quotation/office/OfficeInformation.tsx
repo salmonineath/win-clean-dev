@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ComponentType } from "react";
-import officeFront from "../assets/office-front.png";
+import officeFront from "../../../../../public/images/office-front.png";
 import {
     ArrowRightIcon,
     EyeIcon,
