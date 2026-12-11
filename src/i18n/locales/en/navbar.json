@@ -1,0 +1,16 @@
+{
+  "homeLink": "WIN Clean home",
+  "logoAlt": "WIN Clean Property Management",
+  "links": {
+    "about": "About",
+    "services": "Services",
+    "industries": "Industries",
+    "news": "News",
+    "whyWinClean": "Why Win Clean",
+    "contact": "Contact"
+  },
+  "requestQuote": "Request a quote",
+  "language": "Language",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu"
+}
