@@ -1,3 +1,4 @@
+import { useContactText } from "../useContactText";
 import { STEPS } from "./data";
 
 type StepTabsProps = {
@@ -8,11 +9,12 @@ type StepTabsProps = {
 };
 
 const StepTabs = ({ currentStep, maxReachedStep, onSelect }: StepTabsProps) => {
+    const { t } = useContactText();
     return (
         // Columns from the design: step 1 is just its badge (its label overflows to the right),
         // steps 2–4 take the space up to their badge, which sits at the right of the column.
         <ol className="grid grid-cols-[32px_124fr_86.5fr_86.5fr] xl:grid-cols-[32px_399.8fr_348.1fr_348.1fr]">
-            {STEPS.map(({ number, label }) => {
+            {STEPS.map(({ number }) => {
                 const isActive = number <= currentStep;
                 // The line leading to the next step is half blue: the current step is in progress.
                 const isNext = number === currentStep + 1;
@@ -51,7 +53,9 @@ const StepTabs = ({ currentStep, maxReachedStep, onSelect }: StepTabsProps) => {
                                     isActive ? "text-[#1A5192]" : "text-[#181D27]/70"
                                 }`}
                             >
-                                {label}
+                                {/* Mobile uses shorter labels so the Khmer ones fit (as in the Khmer mobile design). */}
+                                <span className="xl:hidden">{t(`form.stepsShort.${number}`)}</span>
+                                <span className="hidden xl:inline">{t(`form.steps.${number}`)}</span>
                             </span>
                         </button>
                     </li>

@@ -1,17 +1,26 @@
+"use client";
+
+import { useContactText } from "./useContactText";
+
 const SectionHeading = () => {
+    const { t, language } = useContactText();
+
     return (
-        <div className="flex flex-col gap-[19px] text-white xl:flex-row xl:items-start xl:justify-between xl:gap-6">
+        <div
+            lang={language}
+            className="flex flex-col gap-[19px] text-white xl:flex-row xl:items-start xl:justify-between xl:gap-6"
+        >
             <div className="flex items-center gap-[27px] xl:items-start xl:gap-[41px]">
                 <span className="text-5xl leading-none xl:text-6xl xl:leading-[72px]">06</span>
-                    <h2
+                <h2
                     id="contact-heading"
                     className="text-2xl leading-8 whitespace-nowrap xl:mt-[6.5px] xl:text-5xl xl:leading-[56px]"
                 >
-                    Contact information
+                    {t("heading.title")}
                 </h2>
             </div>
             <p className="text-lg leading-5 text-white/70 xl:mt-[5px] xl:w-[486px] xl:shrink-0 xl:text-xl xl:leading-[30px]">
-                Our office is on Street 154, in Daun Penh, central Phnom Penh.
+                {t("heading.intro")}
             </p>
         </div>
     );
