@@ -1,8 +1,9 @@
 import { useState, type ChangeEvent, type InputHTMLAttributes } from "react";
+import { useContactText } from "../../useContactText";
 import { PREFERRED_CONTACTS, type QuotationData } from "../data";
 import PillGroup from "../fields/PillGroup";
+import RequiredMark from "../fields/RequiredMark";
 import { DETAILS_FIELD_IDS, type DetailsErrors, type DetailsField } from "../validation";
-import StepHeading from "./StepHeading";
 
 type DetailsStepProps = {
     data: QuotationData;
@@ -14,7 +15,7 @@ type DetailsStepProps = {
 };
 
 const fieldClass =
-    "w-full rounded-[10px] border bg-transparent px-4 text-sm text-[#181D27] outline-none placeholder:text-[#181D27]/40";
+    "w-full rounded-[10px] border bg-transparent px-4 text-sm text-[#181D27] outline-none placeholder:text-[#181D27]/40 xl:rounded-lg";
 
 // Error styling is not in the design; red follows the same Untitled UI palette as #181D27 / #D5D7DA.
 const ERROR_COLOR = "#D92D20";
@@ -32,6 +33,7 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
         <div>
             <label htmlFor={id} className="mb-1 block text-sm leading-5 text-[#181D27]">
                 {label}
+                <RequiredMark />
             </label>
             <input
                 id={id}
@@ -39,7 +41,7 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
                 {...inputProps}
-                className={`h-[52px] ${fieldClass} ${
+                className={`h-10 ${fieldClass} ${
                     error ? "border-[#D92D20]" : "border-[#D5D7DA] focus-visible:border-[#2565B3]"
                 }`}
             />
@@ -53,74 +55,79 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
 };
 
 const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps) => {
+    const { t, tKey } = useContactText();
     const [touched, setTouched] = useState<Partial<Record<DetailsField, boolean>>>({});
 
     /** Props shared by the four required inputs: value, change, blur and visible error. */
-    const fieldProps = (field: DetailsField) => ({
-        id: DETAILS_FIELD_IDS[field],
-        value: data[field],
-        onChange: (e: ChangeEvent<HTMLInputElement>) => onChange({ [field]: e.target.value }),
-        onBlur: () => setTouched((prev) => ({ ...prev, [field]: true })),
-        error: showAllErrors || touched[field] ? errors[field] : undefined,
-    });
+    const fieldProps = (field: DetailsField) => {
+        const error = errors[field];
+        return {
+            id: DETAILS_FIELD_IDS[field],
+            value: data[field],
+            onChange: (e: ChangeEvent<HTMLInputElement>) => onChange({ [field]: e.target.value }),
+            onBlur: () => setTouched((prev) => ({ ...prev, [field]: true })),
+            error: error && (showAllErrors || touched[field]) ? t(`form.errors.${error}`) : undefined,
+        };
+    };
 
     return (
         <div>
-            <StepHeading title="Your details" description="Tell us about your details" />
-
             {/* Mobile order: Full name, Email, Phone, Company. Desktop: two columns. */}
-            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-[22px] xl:grid-cols-2 xl:gap-x-6">
+            <div className="grid gap-y-2.5 xl:grid-cols-2 xl:gap-x-4 xl:gap-y-[21.5px]">
                 <TextField
                     {...fieldProps("fullName")}
-                    label="Full name"
+                    label={t("form.details.fullName")}
                     autoComplete="name"
-                    placeholder="e.g. Mekong Kia"
+                    placeholder={t("form.details.fullNamePlaceholder")}
                 />
                 <div className="order-last xl:order-none">
                     <TextField
                         {...fieldProps("company")}
-                        label="Company"
+                        label={t("form.details.company")}
                         autoComplete="organization"
-                        placeholder="e.g. Mekong Tower Management"
+                        placeholder={t("form.details.companyPlaceholder")}
                     />
                 </div>
                 <TextField
                     {...fieldProps("email")}
-                    label="Email"
+                    label={t("form.details.email")}
                     type="email"
                     autoComplete="email"
-                    placeholder="name@company.com"
+                    placeholder={t("form.details.emailPlaceholder")}
                 />
                 <TextField
                     {...fieldProps("phone")}
-                    label="Phone"
+                    label={t("form.details.phone")}
                     type="tel"
                     autoComplete="tel"
-                    placeholder="+855 00 000 000"
+                    placeholder={t("form.details.phonePlaceholder")}
                 />
             </div>
 
             <PillGroup
                 className="mt-[22px]"
                 name="preferredContact"
-                label="Preferred contact (optional)"
+                label={t("form.details.preferredContact")}
                 labelId="preferred-contact-label"
-                options={PREFERRED_CONTACTS}
+                options={PREFERRED_CONTACTS.map(({ value }) => ({
+                    value,
+                    label: tKey(`options.preferredContact.${value}`),
+                }))}
                 value={data.preferredContact}
                 onChange={(preferredContact) => onChange({ preferredContact })}
-                pillWidth={267}
+                pillWidth={263}
             />
 
             <div className="mt-[21.5px]">
                 <label htmlFor="additional-info" className="mb-1 block text-sm leading-5 text-[#181D27]">
-                    Additional information (optional)
+                    {t("form.details.additionalInfo")}
                 </label>
                 <textarea
                     id="additional-info"
-                    placeholder="Share approximate floor area, location in Phnom Penh, or preferred schedule."
+                    placeholder={t("form.details.additionalInfoPlaceholder")}
                     value={data.additionalInfo}
                     onChange={(e) => onChange({ additionalInfo: e.target.value })}
-                    className={`block h-[120px] resize-none xl:h-[204px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
+                    className={`block h-[120px] resize-none xl:h-[89px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
                 />
             </div>
         </div>
