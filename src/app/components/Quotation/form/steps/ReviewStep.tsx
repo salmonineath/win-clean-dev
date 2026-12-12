@@ -1,15 +1,6 @@
 import type { CSSProperties } from "react";
-import {
-    AREA_LABEL,
-    CONTRACT_TYPES,
-    DESIRED_STARTS,
-    PREFERRED_CONTACTS,
-    PROPERTY_TYPES,
-    SERVICES,
-    formatArea,
-    labelOf,
-    type QuotationData,
-} from "../data";
+import { useContactText } from "../../useContactText";
+import { LOCATION_KEYS, LOCATIONS, SERVICES, formatArea, type QuotationData } from "../data";
 import { PencilIcon } from "../icons";
 
 type ReviewStepProps = {
@@ -39,7 +30,9 @@ type ReviewCardProps = {
     onEdit?: (step: number) => void;
 };
 
-const ReviewCard = ({ title, step, left, right, onEdit }: ReviewCardProps) => (
+const ReviewCard = ({ title, step, left, right, onEdit }: ReviewCardProps) => {
+    const { t } = useContactText();
+    return (
     // Desktop: the answer columns run from the left padding to the card's right edge (no right
     // padding), so they line up with the design; the heading row keeps its 24px.
     <section className="break-inside-avoid rounded-lg border border-[#D5D7DA] px-3 pt-6 pb-3 xl:p-6 xl:pr-0 xl:pb-[10.5px]">
@@ -49,11 +42,11 @@ const ReviewCard = ({ title, step, left, right, onEdit }: ReviewCardProps) => (
                 <button
                     type="button"
                     onClick={() => onEdit(step)}
-                    aria-label={`Edit ${title}`}
+                    aria-label={t("form.review.editLabel", { title })}
                     className="flex items-center gap-2 px-[22px] text-base leading-6 text-[#181D27] xl:text-lg"
                 >
                     <PencilIcon className="size-5" />
-                    Edit
+                    {t("form.review.edit")}
                 </button>
             )}
         </div>
@@ -75,58 +68,71 @@ const ReviewCard = ({ title, step, left, right, onEdit }: ReviewCardProps) => (
             </dl>
         </div>
     </section>
-);
-
-/** The design shows the district only ("Daun Penh"), not "Phnom Penh, Daun Penh". */
-const shortLocation = (location: string | null) => location?.replace(/^Phnom Penh, /, "") ?? "";
+    );
+};
 
 const ReviewStep = ({ data, onEdit }: ReviewStepProps) => {
+    const { t, tKey } = useContactText();
+
+    /** Label of a stored option value in the current language, e.g. "hotel" → "Hotel". */
+    const optionLabel = (group: string, value: string | null) => (value ? tKey(`options.${group}.${value}`) : "");
+
     const services = SERVICES.filter(({ value }) => data.services.includes(value))
-        .map(({ label }) => label)
+        .map(({ value }) => tKey(`options.services.${value}.label`))
         .join(", ");
+
+    // The design shows the district only ("Daun Penh"), not "Phnom Penh, Daun Penh".
+    const location = data.location
+        ? tKey(`locations.${LOCATION_KEYS[data.location as (typeof LOCATIONS)[number]]}`).replace(
+              t("locationPrefix"),
+              "",
+          )
+        : "";
 
     return (
         <div>
             <div className="flex flex-col gap-3">
                 <ReviewCard
-                    title="Your property"
+                    title={t("form.review.propertyTitle")}
                     step={1}
                     onEdit={onEdit}
                     left={[
-                        { label: "Property type", value: labelOf(PROPERTY_TYPES, data.propertyType) },
-                        { label: "Number of floors", value: data.floors },
+                        { label: t("form.review.propertyType"), value: optionLabel("propertyType", data.propertyType) },
+                        { label: t("form.review.floors"), value: data.floors },
                     ]}
                     right={[
-                        { label: "Property location", value: shortLocation(data.location) },
-                        { label: AREA_LABEL, value: formatArea(data.area) },
+                        { label: t("form.review.location"), value: location },
+                        { label: t("form.review.area"), value: formatArea(data.area) },
                     ]}
                 />
                 <ReviewCard
-                    title="Services"
+                    title={t("form.review.servicesTitle")}
                     step={2}
                     onEdit={onEdit}
                     left={[
-                        { label: "Required services", value: services },
-                        { label: "Desired start", value: labelOf(DESIRED_STARTS, data.desiredStart) },
+                        { label: t("form.review.requiredServices"), value: services },
+                        { label: t("form.review.desiredStart"), value: optionLabel("desiredStart", data.desiredStart) },
                     ]}
-                    right={[{ label: "Contract type", value: labelOf(CONTRACT_TYPES, data.contractType) }]}
+                    right={[
+                        { label: t("form.review.contractType"), value: optionLabel("contractType", data.contractType) },
+                    ]}
                 />
                 <ReviewCard
-                    title="Your details"
+                    title={t("form.review.detailsTitle")}
                     step={3}
                     onEdit={onEdit}
                     left={[
-                        { label: "Full name", value: data.fullName },
-                        { label: "Email", value: data.email },
+                        { label: t("form.review.fullName"), value: data.fullName },
+                        { label: t("form.review.email"), value: data.email },
                         {
-                            label: "Preferred contact",
-                            value: labelOf(PREFERRED_CONTACTS, data.preferredContact),
+                            label: t("form.review.preferredContact"),
+                            value: optionLabel("preferredContact", data.preferredContact),
                         },
                     ]}
                     right={[
-                        { label: "Company name", value: data.company },
-                        { label: "Phone number", value: data.phone },
-                        { label: "Additional information", value: data.additionalInfo },
+                        { label: t("form.review.companyName"), value: data.company },
+                        { label: t("form.review.phoneNumber"), value: data.phone },
+                        { label: t("form.review.additionalInfo"), value: data.additionalInfo },
                     ]}
                 />
             </div>

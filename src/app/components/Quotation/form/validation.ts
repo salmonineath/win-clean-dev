@@ -1,7 +1,11 @@
+import type enContact from "@/i18n/locales/en/contact.json";
 import type { QuotationData } from "./data";
 
+/** Errors are keys of "form.errors" in the contact translations, so they show in the current language. */
+export type ErrorKey = keyof (typeof enContact)["form"]["errors"];
+
 export type DetailsField = "fullName" | "company" | "email" | "phone";
-export type DetailsErrors = Partial<Record<DetailsField, string>>;
+export type DetailsErrors = Partial<Record<DetailsField, ErrorKey>>;
 
 /** Order the fields appear on screen; used to focus the first invalid one. */
 export const DETAILS_FIELDS: DetailsField[] = ["fullName", "company", "email", "phone"];
@@ -38,7 +42,7 @@ export const isValidArea = (value: string) => {
 };
 
 export type PropertyField = "location" | "floors" | "area";
-export type PropertyErrors = Partial<Record<PropertyField, string>>;
+export type PropertyErrors = Partial<Record<PropertyField, ErrorKey>>;
 
 /** Order on screen, and DOM ids, of the step 1 fields that can show an error. */
 export const PROPERTY_FIELDS: PropertyField[] = ["location", "floors", "area"];
@@ -52,13 +56,11 @@ export const PROPERTY_FIELD_IDS: Record<PropertyField, string> = {
 export const validateProperty = (data: QuotationData): PropertyErrors => {
     const errors: PropertyErrors = {};
 
-    if (!data.location) errors.location = "Please choose the property location.";
+    if (!data.location) errors.location = "locationRequired";
 
-    if (data.floors.trim() && !isValidFloors(data.floors))
-        errors.floors = "Enter the number of floors as a number, e.g. 3.";
+    if (data.floors.trim() && !isValidFloors(data.floors)) errors.floors = "floorsInvalid";
 
-    if (data.area.trim() && !isValidArea(data.area))
-        errors.area = "Enter the area as a number in m², e.g. 200.";
+    if (data.area.trim() && !isValidArea(data.area)) errors.area = "areaInvalid";
 
     return errors;
 };
@@ -72,15 +74,15 @@ export const isValidPhone = (value: string) => {
 export const validateDetails = (data: QuotationData): DetailsErrors => {
     const errors: DetailsErrors = {};
 
-    if (!data.fullName.trim()) errors.fullName = "Please enter your full name.";
+    if (!data.fullName.trim()) errors.fullName = "fullNameRequired";
 
-    if (!data.company.trim()) errors.company = "Please enter your company name.";
+    if (!data.company.trim()) errors.company = "companyRequired";
 
-    if (!data.email.trim()) errors.email = "Please enter your email address.";
-    else if (!isValidEmail(data.email)) errors.email = "Enter a valid email address, e.g. name@company.com.";
+    if (!data.email.trim()) errors.email = "emailRequired";
+    else if (!isValidEmail(data.email)) errors.email = "emailInvalid";
 
-    if (!data.phone.trim()) errors.phone = "Please enter your phone number.";
-    else if (!isValidPhone(data.phone)) errors.phone = "Enter a valid phone number, e.g. +855 12 345 678.";
+    if (!data.phone.trim()) errors.phone = "phoneRequired";
+    else if (!isValidPhone(data.phone)) errors.phone = "phoneInvalid";
 
     return errors;
 };

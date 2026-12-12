@@ -12,6 +12,7 @@ import {
     PlusIcon,
     PrinterIcon,
 } from "./icons";
+import { useContactText } from "../useContactText";
 import ReviewStep from "./steps/ReviewStep";
 
 export const PHONE_DISPLAY = "012 217 312";
@@ -20,27 +21,25 @@ const PHONE_HREF = "tel:012217312";
 /** Focused when a result screen appears. Only one screen shows at a time. */
 export const RESULT_HEADING_ID = "quote-result-heading";
 
-/** The client's process; sending the form completes the first step. */
-const PROCESS_STEPS = [
-    "Request a quotation, online or by phone",
-    "Site visit by our technical sales team",
-    "Proposal with scope, schedule and price",
-    "Start, with regular quality checks",
-];
+/** The client's process ("result.process" in the translations); sending the form completes step 1. */
+const PROCESS_STEPS = [1, 2, 3, 4] as const;
 
 const SECONDARY_BUTTON =
     "flex h-9 items-center justify-center gap-2 rounded-[2px] bg-white px-6 text-sm text-[#2565B3] shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)] disabled:cursor-not-allowed disabled:opacity-50 xl:h-12 xl:w-[200px] xl:text-base";
 
 /** Mobile: the same dark blue as the form's Next button. Desktop: a lighter blue. As designed. */
-const CallButton = () => (
+const CallButton = () => {
+    const { t } = useContactText();
+    return (
     <a
         href={PHONE_HREF}
         className="flex h-9 items-center justify-center gap-2 rounded-[2px] bg-linear-to-r from-[#2565B3] to-[#1A5192] px-6 text-sm text-white xl:h-12 xl:from-[#4A7AB5] xl:to-[#558ACC] xl:text-base shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] xl:flex-1"
     >
         <PhoneCallIcon className="size-5" />
-        Call {PHONE_DISPLAY}
+        {t("result.call", { phone: PHONE_DISPLAY })}
     </a>
-);
+    );
+};
 
 type ResultLayoutProps = {
     role: "status" | "alert";
@@ -72,18 +71,20 @@ const ResultLayout = ({ role, icon: Icon, iconClassName, title, description, chi
 );
 
 /** Shown on paper only: what the visitor sent, via the browser's print dialog. */
-const PrintSummary = ({ data }: { data: QuotationData }) =>
-    createPortal(
-        <div className="print-area hidden bg-white p-8 text-[#181D27] print:block">
-            <h1 className="text-2xl leading-8">Quotation request summary</h1>
+const PrintSummary = ({ data }: { data: QuotationData }) => {
+    const { t, language } = useContactText();
+    const date = new Date().toLocaleDateString(language === "km" ? "km-KH" : "en-GB", { dateStyle: "long" });
+    return createPortal(
+        <div lang={language} className="print-area hidden bg-white p-8 text-[#181D27] print:block">
+            <h1 className="text-2xl leading-8">{t("result.printTitle")}</h1>
             <p className="mt-2 mb-6 text-sm leading-5 text-[#535862]">
-                Sent on {new Date().toLocaleDateString("en-GB", { dateStyle: "long" })}. Our technical sales team will
-                contact you to arrange a site visit. Questions? Call {PHONE_DISPLAY}.
+                {t("result.printText", { date, phone: PHONE_DISPLAY })}
             </p>
             <ReviewStep data={data} />
         </div>,
         document.body,
     );
+};
 
 type SuccessScreenProps = {
     data: QuotationData;
@@ -91,35 +92,37 @@ type SuccessScreenProps = {
 };
 
 /** Replaces the form once the request is sent. */
-export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => (
+export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => {
+    const { t } = useContactText();
+    return (
     <>
         <ResultLayout
             role="status"
             icon={CheckCircleIcon}
             iconClassName="text-[#2565B3]"
-            title="Thank you."
-            description="Your request has been recorded. A member of our technical sales team will contact you to arrange a site visit."
+            title={t("result.successTitle")}
+            description={t("result.successText")}
             actions={
                 <>
                     <button type="button" onClick={onStartOver} className={SECONDARY_BUTTON}>
                         <PlusIcon className="size-5" />
-                        New request
+                        {t("result.newRequest")}
                     </button>
                     <button type="button" onClick={() => window.print()} className={SECONDARY_BUTTON}>
                         <PrinterIcon className="size-5" />
-                        Print summary
+                        {t("result.printSummary")}
                     </button>
                     <CallButton />
                 </>
             }
         >
             {/* Mobile: 48px rows with a line between them. Desktop: no lines, 28px apart. */}
-            <ol aria-label="What happens next" className="mt-3 flex flex-col xl:mt-10 xl:gap-7 xl:pl-3">
-                {PROCESS_STEPS.map((label, index) => {
-                    const done = index === 0;
+            <ol aria-label={t("result.whatHappensNext")} className="mt-3 flex flex-col xl:mt-10 xl:gap-7 xl:pl-3">
+                {PROCESS_STEPS.map((step) => {
+                    const done = step === 1;
                     return (
                         <li
-                            key={label}
+                            key={step}
                             className="flex h-12 items-center gap-4 border-t border-[#D5D7DA] text-sm leading-5 xl:h-auto xl:border-t-0"
                         >
                             {/* Mobile: 24px empty circles, 20px done circle. Desktop: all 20px. */}
@@ -133,8 +136,8 @@ export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => (
                                 )}
                             </span>
                             <span className={done ? "font-medium text-[#181D27]" : "text-[#535862]"}>
-                                {done && <span className="sr-only">Done: </span>}
-                                {label}
+                                {done && <span className="sr-only">{t("result.done")}</span>}
+                                {t(`result.process.${step}`)}
                             </span>
                         </li>
                     );
@@ -143,7 +146,8 @@ export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => (
         </ResultLayout>
         <PrintSummary data={data} />
     </>
-);
+    );
+};
 
 type ErrorScreenProps = {
     message: string;
@@ -155,27 +159,30 @@ type ErrorScreenProps = {
 };
 
 /** Replaces the form when sending fails. Answers are kept, so "Back to review" loses nothing. */
-export const ErrorScreen = ({ message, canRetry, retrying, onRetry, onBack }: ErrorScreenProps) => (
+export const ErrorScreen = ({ message, canRetry, retrying, onRetry, onBack }: ErrorScreenProps) => {
+    const { t } = useContactText();
+    return (
     <ResultLayout
         role="alert"
         icon={AlertCircleIcon}
         iconClassName="text-[#D92D20]"
-        title="We couldn't send your request."
+        title={t("result.errorTitle")}
         description={message}
         actions={
             <>
                 <button type="button" onClick={onBack} disabled={retrying} className={SECONDARY_BUTTON}>
                     <ArrowLeftIcon className="size-5" />
-                    Back to review
+                    {t("result.backToReview")}
                 </button>
                 {canRetry && (
                     <button type="button" onClick={onRetry} disabled={retrying} className={SECONDARY_BUTTON}>
                         {!retrying && <RepeatIcon className="size-5" />}
-                        {retrying ? "Sending…" : "Try again"}
+                        {retrying ? t("form.sending") : t("result.tryAgain")}
                     </button>
                 )}
                 <CallButton />
             </>
         }
     />
-);
+    );
+};

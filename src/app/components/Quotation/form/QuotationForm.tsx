@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRightIcon } from "../office/icons";
 import { sendQuotationRequest, type SendQuotationResult } from "./actions";
+import { useContactText } from "../useContactText";
 import { INITIAL_DATA, STEPS, type QuotationData } from "./data";
 import { clearDraft, hasAnswers, loadDraft, saveDraft } from "./draft";
 import DraftBanner from "./DraftBanner";
@@ -54,14 +55,8 @@ const CARD_CLASS =
 
 type SendErrorReason = Extract<SendQuotationResult, { ok: false }>["reason"];
 
-/** What the visitor sees when sending fails. Not in the design. */
-const SEND_ERRORS: Record<SendErrorReason, string> = {
-    failed: `Sorry, we couldn't send your request. Please check your internet connection and try again, or call us on ${PHONE_DISPLAY}.`,
-    "rate-limited": `You've sent several requests in a short time. Please wait a few minutes and try again, or call us on ${PHONE_DISPLAY}.`,
-    invalid: "Some answers are missing or not valid. Please check each step and try again.",
-};
-
 const QuotationForm = () => {
+    const { t, language } = useContactText();
     const [step, setStep] = useState(1);
     const [maxReachedStep, setMaxReachedStep] = useState(1);
     const [data, setData] = useState<QuotationData>(INITIAL_DATA);
@@ -233,7 +228,7 @@ const QuotationForm = () => {
 
     if (submitStatus === "sent") {
         return (
-            <div ref={resultRef} className="rounded-2xl bg-[#FAFAFA] px-4 py-6 xl:px-12 xl:py-12">
+            <div ref={resultRef} lang={language} className="rounded-2xl bg-[#FAFAFA] px-4 py-6 xl:px-12 xl:py-12">
                 <SuccessScreen data={data} onStartOver={startOver} />
             </div>
         );
@@ -241,9 +236,10 @@ const QuotationForm = () => {
 
     if (submitError) {
         return (
-            <div ref={resultRef} className="rounded-2xl bg-[#FAFAFA] px-4 py-6 xl:px-12 xl:py-12">
+            <div ref={resultRef} lang={language} className="rounded-2xl bg-[#FAFAFA] px-4 py-6 xl:px-12 xl:py-12">
                 <ErrorScreen
-                    message={SEND_ERRORS[submitError]}
+                    // What the visitor sees when sending fails. Not in the design.
+                    message={t(`result.errors.${submitError}`, { phone: PHONE_DISPLAY })}
                     canRetry={submitError !== "invalid"}
                     retrying={sending}
                     onRetry={sendRequest}
@@ -258,6 +254,7 @@ const QuotationForm = () => {
             onSubmit={handleSubmit}
             noValidate
             aria-busy={sending}
+            lang={language}
             className={CARD_CLASS}
         >
             {/* Honeypot: hidden from people, but bots fill in every field. Leave it empty. */}
@@ -267,7 +264,7 @@ const QuotationForm = () => {
             </div>
 
             <p className="text-xs leading-[13px] font-medium text-[#181D27]">
-                Step {step} of {STEPS.length}
+                {t("form.stepOf", { step, total: STEPS.length })}
             </p>
 
             <div className="mt-[9px] xl:mt-[17px]">
@@ -307,10 +304,10 @@ const QuotationForm = () => {
                         type="button"
                         disabled={sending}
                         onClick={() => setStep((current) => current - 1)}
-                        className="flex h-9 w-[89px] shrink-0 items-center justify-center gap-2 rounded-[2px] bg-white text-sm text-[#2565B3] xl:h-[52px] xl:w-[230px] xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)]"
+                        className="flex h-9 min-w-[89px] shrink-0 items-center justify-center gap-2 px-[15px] whitespace-nowrap xl:px-0 rounded-[2px] bg-white text-sm text-[#2565B3] xl:h-[52px] xl:w-[230px] xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)]"
                     >
                         <ArrowLeftIcon className="size-5" />
-                        <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">Back</span>
+                        <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">{t("form.back")}</span>
                     </button>
                 )}
                 <button
@@ -325,7 +322,7 @@ const QuotationForm = () => {
                     }}
                     className="flex h-9 flex-1 items-center justify-center gap-2 rounded-[2px] text-sm text-white xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] disabled:cursor-not-allowed disabled:opacity-50 max-xl:disabled:bg-[#FBFBFB] max-xl:disabled:bg-none! max-xl:disabled:text-[#2565B3] xl:h-[52px]"
                 >
-                    {isReview ? (sending ? "Sending…" : "Send request") : "Next"}
+                    {isReview ? (sending ? t("form.sending") : t("form.sendRequest")) : t("form.next")}
                     {!sending && <ArrowRightIcon className="size-5" />}
                 </button>
             </div>
