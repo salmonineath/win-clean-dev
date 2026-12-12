@@ -1,0 +1,195 @@
+{
+  "heading": {
+    "title": "Contact information",
+    "intro": "Our office is on Street 154, in Daun Penh, central Phnom Penh."
+  },
+  "office": {
+    "whatToExpect": "What to expect",
+    "preferToTalk": "Prefer to talk?",
+    "address": "Address",
+    "addressValue": "No. 90G, Street 154, Village 10, Sangkat Boeung Raing, Khan Daun Penh, Phnom Penh",
+    "openInMaps": "Open in Google Maps",
+    "email": "Email",
+    "emailValue": "To be confirmed",
+    "siteVisit": "Site visit",
+    "siteVisitValue": "A site visit by our technical sales team.",
+    "contractType": "Contract type",
+    "contractTypeValue": "Recurring contracts, and one-time jobs when needed.",
+    "requestQuote": "Request a quote",
+    "call": "Call {{phone}}",
+    "imageAlt": "Win Clean Property Management office entrance"
+  },
+  "form": {
+    "stepOf": "Step {{step}} of {{total}}",
+    "steps": {
+      "1": "Your property",
+      "2": "Services",
+      "3": "Your details",
+      "4": "Review"
+    },
+    "stepsShort": {
+      "1": "Your property",
+      "2": "Services",
+      "3": "Your details",
+      "4": "Review"
+    },
+    "back": "Back",
+    "next": "Next",
+    "sendRequest": "Send request",
+    "sending": "Sending…",
+    "property": {
+      "type": "Property type",
+      "location": "Property location",
+      "locationPlaceholder": "District, city or address",
+      "selectLocation": "Select a location",
+      "floors": "Number of floors",
+      "floorsPlaceholder": "e.g. 1, 2...",
+      "area": "Approximate area (m²)",
+      "areaPlaceholder": "e.g. 200"
+    },
+    "services": {
+      "required": "Required services",
+      "contractType": "Contract type",
+      "desiredStart": "Desired start (optional)"
+    },
+    "details": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Mekong Kia",
+      "company": "Company",
+      "companyPlaceholder": "e.g. Mekong Tower Management",
+      "email": "Email",
+      "emailPlaceholder": "name@company.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+855 00 000 000",
+      "preferredContact": "Preferred contact (optional)",
+      "additionalInfo": "Additional information (optional)",
+      "additionalInfoPlaceholder": "Share approximate floor area, location in Phnom Penh, or preferred schedule."
+    },
+    "review": {
+      "propertyTitle": "Your property",
+      "servicesTitle": "Services",
+      "detailsTitle": "Your details",
+      "edit": "Edit",
+      "editLabel": "Edit {{title}}",
+      "propertyType": "Property type",
+      "floors": "Number of floors",
+      "location": "Property location",
+      "area": "Approximate area (m²)",
+      "requiredServices": "Required services",
+      "desiredStart": "Desired start",
+      "contractType": "Contract type",
+      "fullName": "Full name",
+      "email": "Email",
+      "preferredContact": "Preferred contact",
+      "companyName": "Company name",
+      "phoneNumber": "Phone number",
+      "additionalInfo": "Additional information"
+    },
+    "errors": {
+      "locationRequired": "Please choose the property location.",
+      "floorsInvalid": "Enter the number of floors as a number, e.g. 3.",
+      "areaInvalid": "Enter the area as a number in m², e.g. 200.",
+      "servicesRequired": "Please choose at least one service.",
+      "contractTypeRequired": "Please choose a contract type.",
+      "fullNameRequired": "Please enter your full name.",
+      "companyRequired": "Please enter your company name.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Enter a valid email address, e.g. name@company.com.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Enter a valid phone number, e.g. +855 12 345 678."
+    },
+    "draft": {
+      "restored": "Your draft was restored.",
+      "clear": "Clear",
+      "dismiss": "Dismiss"
+    }
+  },
+  "options": {
+    "propertyType": {
+      "residential": "Condominium or residential building",
+      "office": "Office",
+      "hotel": "Hotel",
+      "football-stadium": "Football stadium",
+      "other": "Other"
+    },
+    "services": {
+      "cleaning": {
+        "label": "Cleaning",
+        "description": "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and shared areas."
+      },
+      "window-cleaning": {
+        "label": "Window cleaning",
+        "description": "Windows, glass doors and glass walls, inside and out."
+      },
+      "security": {
+        "label": "Security and guarding",
+        "description": "Trained guards for entrances, lobbies, car parks and patrols."
+      },
+      "maintenance": {
+        "label": "Maintenance work",
+        "description": "Day-to-day maintenance and small repairs, so that everything keeps working."
+      },
+      "property-management": {
+        "label": "Property management",
+        "description": "Lobby and reception management, with hostesses, for residential and office buildings."
+      }
+    },
+    "contractType": {
+      "recurring": "Recurring contract",
+      "one-time": "One-time job"
+    },
+    "desiredStart": {
+      "asap": "As soon as possible",
+      "within-a-month": "Within a month",
+      "later": "Later"
+    },
+    "preferredContact": {
+      "phone": "Phone call",
+      "email": "Email",
+      "telegram": "Telegram"
+    }
+  },
+  "locations": {
+    "chamkar-mon": "Phnom Penh, Chamkar Mon",
+    "daun-penh": "Phnom Penh, Daun Penh",
+    "prampir-makara": "Phnom Penh, Prampir Makara",
+    "tuol-kouk": "Phnom Penh, Tuol Kouk",
+    "boeng-keng-kang": "Phnom Penh, Boeng Keng Kang",
+    "chroy-changvar": "Phnom Penh, Chroy Changvar",
+    "sen-sok": "Phnom Penh, Sen Sok",
+    "mean-chey": "Phnom Penh, Mean Chey",
+    "chbar-ampov": "Phnom Penh, Chbar Ampov",
+    "russey-keo": "Phnom Penh, Russey Keo",
+    "por-sen-chey": "Phnom Penh, Por Sen Chey",
+    "dangkao": "Phnom Penh, Dangkao",
+    "prek-pnov": "Phnom Penh, Prek Pnov",
+    "kamboul": "Phnom Penh, Kamboul",
+    "outside": "Outside Phnom Penh"
+  },
+  "locationPrefix": "Phnom Penh, ",
+  "result": {
+    "successTitle": "Thank you.",
+    "successText": "Your request has been recorded. A member of our technical sales team will contact you to arrange a site visit.",
+    "whatHappensNext": "What happens next",
+    "done": "Done: ",
+    "process": {
+      "1": "Request a quotation, online or by phone",
+      "2": "Site visit by our technical sales team",
+      "3": "Proposal with scope, schedule and price",
+      "4": "Start, with regular quality checks"
+    },
+    "newRequest": "New request",
+    "printSummary": "Print summary",
+    "call": "Call {{phone}}",
+    "errorTitle": "We couldn't send your request.",
+    "backToReview": "Back to review",
+    "tryAgain": "Try again",
+    "errors": {
+      "failed": "Sorry, we couldn't send your request. Please check your internet connection and try again, or call us on {{phone}}.",
+      "rate-limited": "You've sent several requests in a short time. Please wait a few minutes and try again, or call us on {{phone}}.",
+      "invalid": "Some answers are missing or not valid. Please check each step and try again."
+    },
+    "printTitle": "Quotation request summary",
+    "printText": "Sent on {{date}}. Our technical sales team will contact you to arrange a site visit. Questions? Call {{phone}}."
+  }
+}

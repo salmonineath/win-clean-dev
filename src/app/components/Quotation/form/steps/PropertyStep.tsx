@@ -1,10 +1,10 @@
 import { useState, type ChangeEvent, type ReactNode } from "react";
-import { AREA_LABEL, PROPERTY_TYPES, type QuotationData } from "../data";
+import { useContactText } from "../../useContactText";
+import { PROPERTY_TYPES, type QuotationData } from "../data";
 import LocationSelect from "../fields/LocationSelect";
 import RequiredMark from "../fields/RequiredMark";
 import { CheckIcon } from "../icons";
 import { PROPERTY_FIELD_IDS, type PropertyErrors, type PropertyField } from "../validation";
-import StepHeading from "./StepHeading";
 
 type PropertyStepProps = {
     data: QuotationData;
@@ -30,14 +30,17 @@ const FieldError = ({ field, message }: { field: PropertyField; message?: string
     ) : null;
 
 const inputClass =
-    "h-[52px] w-full rounded-[10px] border bg-transparent px-4 text-base text-[#181D27] outline-none placeholder:text-[#181D27]/40";
+    "h-10 w-full rounded-lg border bg-transparent px-4 text-xs text-[#181D27] outline-none placeholder:text-[#181D27]/40 xl:text-sm";
 
 const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepProps) => {
+    const { t, tKey } = useContactText();
     const [touched, setTouched] = useState<Partial<Record<PropertyField, boolean>>>({});
 
     /** Errors show once a field is left (or picked), or after Next is pressed. */
-    const visibleError = (field: PropertyField) =>
-        showAllErrors || touched[field] ? errors[field] : undefined;
+    const visibleError = (field: PropertyField) => {
+        const error = errors[field];
+        return error && (showAllErrors || touched[field]) ? t(`form.errors.${error}`) : undefined;
+    };
 
     /** Props shared by the floors and area inputs. */
     const textFieldProps = (field: "floors" | "area") => {
@@ -57,10 +60,8 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
 
     return (
         <div>
-            <StepHeading title="Your property" description="Tell us about your property details" />
-
-            <p id="property-type-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-0">
-                Property type
+            <p id="property-type-label" className="text-sm leading-5 text-[#181D27]">
+                {t("form.property.type")}
                 <RequiredMark />
             </p>
             {/* Mobile: one row per type (icon, label, radio). Desktop: five cards side by side. */}
@@ -70,13 +71,13 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                 aria-required="true"
                 className="mt-[6px] grid gap-2 xl:grid-cols-5 xl:gap-4"
             >
-                {PROPERTY_TYPES.map(({ value, label, icon: Icon }) => {
+                {PROPERTY_TYPES.map(({ value, icon: Icon }) => {
                     const checked = data.propertyType === value;
 
                     return (
                         <label
                             key={value}
-                            className="relative flex min-h-[58px] cursor-pointer items-center gap-4 rounded-2xl border border-[#D5D7DA] py-2 pr-[14px] pl-3 has-focus-visible:border-[#2565B3] xl:block xl:h-[130px] xl:p-6"
+                            className="relative flex min-h-[58px] cursor-pointer items-center gap-4 rounded-lg border border-[#D5D7DA] py-2 pr-[14px] pl-3 has-focus-visible:border-[#2565B3] xl:block xl:h-[90px] xl:p-4 xl:has-checked:border-[#2565B3]"
                         >
                             <input
                                 type="radio"
@@ -86,17 +87,18 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                                 onChange={() => onChange({ propertyType: value })}
                                 className="sr-only"
                             />
-                            <Icon className="size-8 shrink-0 text-[#2565B3] xl:size-[21.33px]" />
-                            <span className="block flex-1 text-xl leading-[30px] text-[#181D27]/70 xl:mt-[18.5px] xl:text-base xl:leading-5">
-                                {label}
+                            <Icon className="size-[21.33px] shrink-0 text-[#2565B3]" />
+                            {/* Mobile: wraps. Desktop: one line, cut off with "..." ("Condominium or resident..."). */}
+                            <span className="block flex-1 text-sm leading-4 text-[#181D27]/70 xl:mt-4 xl:truncate xl:leading-5">
+                                {tKey(`options.propertyType.${value}`)}
                             </span>
-                            {/* Desktop: 24px empty circle; the selected one is a 27px filled circle, as designed. */}
+                            {/* Desktop: 24px empty circle; the selected one is a 27px filled circle on the same centre, as designed. */}
                             <span
                                 aria-hidden="true"
                                 className={`size-[21.5px] shrink-0 rounded-full xl:absolute ${
                                     checked
-                                        ? "bg-[#2565B3] text-white xl:top-[26px] xl:right-[26px] xl:size-[27px]"
-                                        : "border-[1.625px] border-[#D5D7DA] xl:top-6 xl:right-6 xl:size-6 xl:border-2"
+                                        ? "bg-[#2565B3] text-white xl:top-[14.5px] xl:right-[14.5px] xl:size-[27px]"
+                                        : "border-[1.625px] border-[#D5D7DA] xl:top-4 xl:right-4 xl:size-6 xl:border-2"
                                 }`}
                             >
                                 {checked && <CheckIcon className="size-[21.5px] xl:size-[27px]" />}
@@ -106,10 +108,10 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                 })}
             </div>
 
-            <div className="mt-[18px] grid items-start gap-[13.5px] xl:mt-12 xl:grid-cols-[445fr_325.5fr_325.5fr] xl:gap-4">
+            <div className="mt-[9.5px] grid items-start gap-1.5 xl:mt-[22px] xl:grid-cols-[445fr_325.5fr_325.5fr] xl:gap-4">
                 <div>
                     <FieldLabel htmlFor={PROPERTY_FIELD_IDS.location}>
-                        Property location
+                        {t("form.property.location")}
                         <RequiredMark />
                     </FieldLabel>
                     <LocationSelect
@@ -121,18 +123,23 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                     <FieldError field="location" message={visibleError("location")} />
                 </div>
                 <div>
-                    <FieldLabel htmlFor={PROPERTY_FIELD_IDS.floors}>Number of floors</FieldLabel>
+                    <FieldLabel htmlFor={PROPERTY_FIELD_IDS.floors}>{t("form.property.floors")}</FieldLabel>
                     <input
                         {...textFieldProps("floors")}
                         type="text"
                         inputMode="numeric"
-                        placeholder="e.g. 1, 2..."
+                        placeholder={t("form.property.floorsPlaceholder")}
                     />
                     <FieldError field="floors" message={visibleError("floors")} />
                 </div>
                 <div>
-                    <FieldLabel htmlFor={PROPERTY_FIELD_IDS.area}>{AREA_LABEL}</FieldLabel>
-                    <input {...textFieldProps("area")} type="text" inputMode="decimal" placeholder="e.g. 200" />
+                    <FieldLabel htmlFor={PROPERTY_FIELD_IDS.area}>{t("form.property.area")}</FieldLabel>
+                    <input
+                        {...textFieldProps("area")}
+                        type="text"
+                        inputMode="decimal"
+                        placeholder={t("form.property.areaPlaceholder")}
+                    />
                     <FieldError field="area" message={visibleError("area")} />
                 </div>
             </div>

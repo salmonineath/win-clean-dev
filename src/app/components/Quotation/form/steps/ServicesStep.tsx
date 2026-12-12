@@ -1,8 +1,8 @@
+import { useContactText } from "../../useContactText";
 import { CONTRACT_TYPES, DESIRED_STARTS, SERVICES, type QuotationData } from "../data";
 import PillGroup from "../fields/PillGroup";
 import RequiredMark from "../fields/RequiredMark";
 import { CheckIcon } from "../icons";
-import StepHeading from "./StepHeading";
 
 type ServicesStepProps = {
     data: QuotationData;
@@ -19,6 +19,7 @@ const SERVICES_ERROR_ID = "required-services-error";
  */
 
 const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
+    const { t, tKey } = useContactText();
     // The error clears as soon as one service is ticked.
     const hasError = showError && data.services.length === 0;
 
@@ -31,25 +32,23 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
 
     return (
         <div>
-            <StepHeading title="Services" description="Tell us about your Services details" />
-
-            <p id="required-services-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-0">
-                Required services
+            <p id="required-services-label" className="text-sm leading-5 text-[#181D27]">
+                {t("form.services.required")}
                 <RequiredMark />
             </p>
             <div
                 role="group"
                 aria-labelledby="required-services-label"
                 aria-describedby={hasError ? SERVICES_ERROR_ID : undefined}
-                className="mt-[6px] grid gap-3 xl:grid-cols-2 xl:gap-4 xl:pr-2"
+                className="mt-[6px] grid gap-3 xl:grid-cols-3 xl:gap-4"
             >
-                {SERVICES.map(({ value, label, description }) => {
+                {SERVICES.map(({ value }) => {
                     const checked = data.services.includes(value);
 
                     return (
                         <label
                             key={value}
-                            className={`flex cursor-pointer gap-4 rounded-2xl border bg-white p-6 ${
+                            className={`flex cursor-pointer gap-2 rounded-lg border bg-white p-3 xl:gap-4 xl:p-6 ${
                                 hasError ? "border-[#D92D20]" : "border-[#D5D7DA] has-focus-visible:border-[#2565B3]"
                             }`}
                         >
@@ -63,17 +62,19 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                             />
                             <span
                                 aria-hidden="true"
-                                className={`size-8 shrink-0 rounded-[4px] xl:size-6 ${
+                                className={`size-6 shrink-0 rounded-[4px] ${
                                     checked ? "bg-[#2565B3] text-white" : "border border-[#D5D7DA] bg-white"
                                 }`}
                             >
-                                {checked && <CheckIcon className="size-8 xl:size-6" />}
+                                {checked && <CheckIcon className="size-6" />}
                             </span>
                             <span className="min-w-0">
-                                <span className="block text-xl leading-[30px] text-[#181D27]">{label}</span>
-                                {/* Mobile: two lines. Desktop: one line, cut off with "...". */}
-                                <span className="mt-[2px] block text-base leading-[30px] text-[#181D27]/70 max-xl:line-clamp-2 xl:mt-[7.5px] xl:truncate xl:leading-5">
-                                    {description}
+                                <span className="block text-sm leading-4 text-[#181D27] xl:text-base xl:leading-5">
+                                    {tKey(`options.services.${value}.label`)}
+                                </span>
+                                {/* Mobile: two lines, cut off with "...". Desktop: the full description. */}
+                                <span className="mt-2 block text-sm leading-4 text-[#181D27]/70 max-xl:line-clamp-2">
+                                    {tKey(`options.services.${value}.description`)}
                                 </span>
                             </span>
                         </label>
@@ -82,20 +83,20 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
             </div>
             {hasError && (
                 <p id={SERVICES_ERROR_ID} role="alert" className="mt-1.5 text-sm leading-5 text-[#D92D20]">
-                    Please choose at least one service.
+                    {t("form.errors.servicesRequired")}
                 </p>
             )}
 
             <PillGroup
-                className="mt-[18px] xl:mt-[22px]"
+                className="mt-2.5 xl:mt-[22px]"
                 name="contractType"
-                label="Contract type"
+                label={t("form.services.contractType")}
                 labelId="contract-type-label"
-                options={CONTRACT_TYPES}
+                options={CONTRACT_TYPES.map(({ value }) => ({ value, label: tKey(`options.contractType.${value}`) }))}
                 value={data.contractType}
                 onChange={(contractType) => onChange({ contractType })}
                 required
-                error={showError && !data.contractType ? "Please choose a contract type." : undefined}
+                error={showError && !data.contractType ? t("form.errors.contractTypeRequired") : undefined}
                 pillWidth={268}
                 mobileMaxWidth={320}
             />
@@ -103,9 +104,9 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
             <PillGroup
                 className="mt-[21.5px]"
                 name="desiredStart"
-                label="Desired start (optional)"
+                label={t("form.services.desiredStart")}
                 labelId="desired-start-label"
-                options={DESIRED_STARTS}
+                options={DESIRED_STARTS.map(({ value }) => ({ value, label: tKey(`options.desiredStart.${value}`) }))}
                 value={data.desiredStart}
                 onChange={(desiredStart) => onChange({ desiredStart })}
                 pillWidth={263}

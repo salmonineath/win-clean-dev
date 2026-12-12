@@ -1,12 +1,8 @@
 import type { ComponentType } from "react";
 import { BuildingIcon, HotelIcon, OfficeIcon, OtherIcon, StadiumIcon } from "./icons";
 
-export const STEPS = [
-    { number: 1, label: "Your property" },
-    { number: 2, label: "Services" },
-    { number: 3, label: "Your details" },
-    { number: 4, label: "Review" },
-] as const;
+/** Step labels are in the contact translations ("form.steps"). */
+export const STEPS = [{ number: 1 }, { number: 2 }, { number: 3 }, { number: 4 }] as const;
 
 export type PropertyType = {
     value: string;
@@ -40,6 +36,28 @@ export const LOCATIONS = [
     "Outside Phnom Penh",
 ] as const;
 
+/**
+ * Key of each location in the "locations" translations. The English place name
+ * stays the stored value (it is what the request email shows).
+ */
+export const LOCATION_KEYS: Record<(typeof LOCATIONS)[number], string> = {
+    "Phnom Penh, Chamkar Mon": "chamkar-mon",
+    "Phnom Penh, Daun Penh": "daun-penh",
+    "Phnom Penh, Prampir Makara": "prampir-makara",
+    "Phnom Penh, Tuol Kouk": "tuol-kouk",
+    "Phnom Penh, Boeng Keng Kang": "boeng-keng-kang",
+    "Phnom Penh, Chroy Changvar": "chroy-changvar",
+    "Phnom Penh, Sen Sok": "sen-sok",
+    "Phnom Penh, Mean Chey": "mean-chey",
+    "Phnom Penh, Chbar Ampov": "chbar-ampov",
+    "Phnom Penh, Russey Keo": "russey-keo",
+    "Phnom Penh, Por Sen Chey": "por-sen-chey",
+    "Phnom Penh, Dangkao": "dangkao",
+    "Phnom Penh, Prek Pnov": "prek-pnov",
+    "Phnom Penh, Kamboul": "kamboul",
+    "Outside Phnom Penh": "outside",
+};
+
 export type Option = { value: string; label: string };
 
 export type ServiceOption = Option & { description: string };
@@ -48,9 +66,8 @@ export const SERVICES: ServiceOption[] = [
     {
         value: "cleaning",
         label: "Cleaning",
-        // The design truncates this one after "car parks an…"; the ending is a placeholder.
         description:
-            "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and outdoor areas.",
+            "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and shared areas.",
     },
     {
         value: "window-cleaning",
