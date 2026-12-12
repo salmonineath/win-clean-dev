@@ -53,11 +53,11 @@ const OfficeInformation = () => {
                     What to expect
                 </p>
 
-                <ul className="mt-[22px] flex flex-col gap-6 px-4 xl:mt-[37px] xl:gap-[30px]">
+                <ul className="mt-6 flex flex-col gap-3 px-4 xl:mt-[37px] xl:gap-[30px]">
                     {INFO_ITEMS.map(({ icon: Icon, title, description, link }) => (
                         <li key={title} className="flex gap-4">
-                            <Icon className="mt-px size-6 shrink-0 text-white xl:mt-0.5" />
-                            <div className="max-w-[480px] text-xl leading-[30px] xl:max-w-[640px] xl:text-lg">
+                            <Icon className="size-6 shrink-0 text-white xl:mt-0.5" />
+                            <div className="max-w-[480px] text-base leading-5 xl:max-w-[640px] xl:text-lg">
                                 <p className="font-medium text-white xl:leading-7">{title}</p>
                                 <p className="text-white/70 xl:mt-[11px] xl:leading-[22px]">{description}</p>
                                 {link && (
@@ -65,7 +65,7 @@ const OfficeInformation = () => {
                                         href={link.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-4 mb-[6px] flex w-fit items-center gap-[9px] text-lg leading-6 text-white xl:gap-3 xl:text-base"
+                                        className="mt-4 mb-[6px] flex w-fit items-center gap-3 text-lg leading-6 text-white xl:text-base"
                                     >
                                         <span className="underline decoration-[1.2px] underline-offset-4 xl:no-underline">
                                             {link.label}

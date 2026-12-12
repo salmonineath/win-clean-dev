@@ -4,7 +4,6 @@ import LocationSelect from "../fields/LocationSelect";
 import RequiredMark from "../fields/RequiredMark";
 import { CheckIcon } from "../icons";
 import { PROPERTY_FIELD_IDS, type PropertyErrors, type PropertyField } from "../validation";
-import StepHeading from "./StepHeading";
 
 type PropertyStepProps = {
     data: QuotationData;
@@ -30,7 +29,7 @@ const FieldError = ({ field, message }: { field: PropertyField; message?: string
     ) : null;
 
 const inputClass =
-    "h-[52px] w-full rounded-[10px] border bg-transparent px-4 text-base text-[#181D27] outline-none placeholder:text-[#181D27]/40 xl:h-10 xl:rounded-lg xl:text-sm";
+    "h-10 w-full rounded-lg border bg-transparent px-4 text-xs text-[#181D27] outline-none placeholder:text-[#181D27]/40 xl:text-sm";
 
 const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepProps) => {
     const [touched, setTouched] = useState<Partial<Record<PropertyField, boolean>>>({});
@@ -57,9 +56,7 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
 
     return (
         <div>
-            <StepHeading title="Your property" description="Tell us about your property details" />
-
-            <p id="property-type-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-0">
+            <p id="property-type-label" className="text-sm leading-5 text-[#181D27]">
                 Property type
                 <RequiredMark />
             </p>
@@ -76,7 +73,7 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                     return (
                         <label
                             key={value}
-                            className="relative flex min-h-[58px] cursor-pointer items-center gap-4 rounded-2xl border border-[#D5D7DA] py-2 pr-[14px] pl-3 has-focus-visible:border-[#2565B3] xl:block xl:h-[90px] xl:rounded-lg xl:p-4 xl:has-checked:border-[#2565B3]"
+                            className="relative flex min-h-[58px] cursor-pointer items-center gap-4 rounded-lg border border-[#D5D7DA] py-2 pr-[14px] pl-3 has-focus-visible:border-[#2565B3] xl:block xl:h-[90px] xl:p-4 xl:has-checked:border-[#2565B3]"
                         >
                             <input
                                 type="radio"
@@ -86,9 +83,9 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                                 onChange={() => onChange({ propertyType: value })}
                                 className="sr-only"
                             />
-                            <Icon className="size-8 shrink-0 text-[#2565B3] xl:size-[21.33px]" />
-                            {/* Desktop: one line, cut off with "..." ("Condominium or resident..."). */}
-                            <span className="block flex-1 text-xl leading-[30px] text-[#181D27]/70 xl:mt-4 xl:truncate xl:text-sm xl:leading-5">
+                            <Icon className="size-[21.33px] shrink-0 text-[#2565B3]" />
+                            {/* Mobile: wraps. Desktop: one line, cut off with "..." ("Condominium or resident..."). */}
+                            <span className="block flex-1 text-sm leading-4 text-[#181D27]/70 xl:mt-4 xl:truncate xl:leading-5">
                                 {label}
                             </span>
                             {/* Desktop: 24px empty circle; the selected one is a 27px filled circle on the same centre, as designed. */}
@@ -107,7 +104,7 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
                 })}
             </div>
 
-            <div className="mt-[18px] grid items-start gap-[13.5px] xl:mt-[22px] xl:grid-cols-[445fr_325.5fr_325.5fr] xl:gap-4">
+            <div className="mt-[9.5px] grid items-start gap-1.5 xl:mt-[22px] xl:grid-cols-[445fr_325.5fr_325.5fr] xl:gap-4">
                 <div>
                     <FieldLabel htmlFor={PROPERTY_FIELD_IDS.location}>
                         Property location

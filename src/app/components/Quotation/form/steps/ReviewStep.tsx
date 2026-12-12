@@ -11,11 +11,10 @@ import {
     type QuotationData,
 } from "../data";
 import { PencilIcon } from "../icons";
-import StepHeading from "./StepHeading";
 
 type ReviewStepProps = {
     data: QuotationData;
-    /** Leave out for a read-only summary (no heading, no Edit buttons), e.g. the printed copy. */
+    /** Leave out for a read-only summary (no Edit buttons), e.g. the printed copy. */
     onEdit?: (step: number) => void;
 };
 
@@ -24,10 +23,9 @@ type Field = { label: string; value: string };
 const EMPTY_VALUE = "—";
 
 const ReviewField = ({ label, value }: Field) => (
-    <div className="min-w-0 pb-[7px] xl:pr-3 xl:pb-0">
-        <dt className="text-base leading-6 text-[#181D27]/70">{label}</dt>
-        {/* Mobile shows each answer on one line, cut off with "..." when too long. */}
-        <dd className="mt-[7px] truncate text-xl leading-[30px] text-[#181D27] xl:mt-1 xl:overflow-visible xl:text-base xl:leading-6 xl:break-words xl:whitespace-normal print:overflow-visible print:break-words print:whitespace-normal">
+    <div className="min-w-0 xl:pr-3">
+        <dt className="text-sm leading-4 text-[#181D27]/70 xl:text-base xl:leading-6">{label}</dt>
+        <dd className="text-sm leading-4 break-words text-[#181D27] xl:mt-1 xl:text-base xl:leading-6">
             {value || EMPTY_VALUE}
         </dd>
     </div>
@@ -44,34 +42,33 @@ type ReviewCardProps = {
 const ReviewCard = ({ title, step, left, right, onEdit }: ReviewCardProps) => (
     // Desktop: the answer columns run from the left padding to the card's right edge (no right
     // padding), so they line up with the design; the heading row keeps its 24px.
-    <section className="break-inside-avoid rounded-2xl border border-[#D5D7DA] p-6 pb-[17px] xl:rounded-lg xl:pr-0 xl:pb-[10.5px]">
+    <section className="break-inside-avoid rounded-lg border border-[#D5D7DA] px-3 pt-6 pb-3 xl:p-6 xl:pr-0 xl:pb-[10.5px]">
         <div className="flex items-center justify-between xl:pr-6">
-            <h3 className="text-2xl leading-8 text-[#181D27] xl:text-xl xl:leading-6">{title}</h3>
-            {/* Mobile: blue pencil icon only. Desktop: pencil + "Edit". */}
+            <h3 className="text-base leading-6 text-[#181D27] xl:text-xl">{title}</h3>
             {onEdit && (
                 <button
                     type="button"
                     onClick={() => onEdit(step)}
                     aria-label={`Edit ${title}`}
-                    className="flex items-center gap-2 text-lg text-[#2565B3] xl:px-[22px] xl:leading-6 xl:text-[#181D27]"
+                    className="flex items-center gap-2 px-[22px] text-base leading-6 text-[#181D27] xl:text-lg"
                 >
-                    <PencilIcon className="size-6 xl:size-5" />
-                    <span className="hidden xl:inline">Edit</span>
+                    <PencilIcon className="size-5" />
+                    Edit
                 </button>
             )}
         </div>
 
-        {/* Mobile: two groups, one under the other. Desktop: every answer in one row of equal columns. */}
+        {/* Mobile: one answer under the other. Desktop: every answer in one row of equal columns. */}
         <div
-            className="mt-[22px] grid xl:mt-[9.5px] xl:grid-cols-(--review-cols)"
+            className="mt-3 grid gap-2 xl:mt-[9.5px] xl:grid-cols-(--review-cols) xl:gap-0"
             style={{ "--review-cols": `repeat(${left.length + right.length}, minmax(0, 1fr))` } as CSSProperties}
         >
-            <dl className="min-w-0 xl:contents">
+            <dl className="flex min-w-0 flex-col gap-2 xl:contents">
                 {left.map((field) => (
                     <ReviewField key={field.label} {...field} />
                 ))}
             </dl>
-            <dl className="mt-4 min-w-0 xl:contents">
+            <dl className="flex min-w-0 flex-col gap-2 xl:contents">
                 {right.map((field) => (
                     <ReviewField key={field.label} {...field} />
                 ))}
@@ -90,11 +87,7 @@ const ReviewStep = ({ data, onEdit }: ReviewStepProps) => {
 
     return (
         <div>
-            {onEdit && (
-                <StepHeading title="Review" description="Check your answers before you send your request." />
-            )}
-
-            <div className={`flex flex-col gap-4 xl:gap-3 ${onEdit ? "mt-5 xl:mt-0" : ""}`}>
+            <div className="flex flex-col gap-3">
                 <ReviewCard
                     title="Your property"
                     step={1}

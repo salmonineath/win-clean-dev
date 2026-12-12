@@ -37,15 +37,15 @@ const NEXT_DISABLED_BG =
     "linear-gradient(351deg, rgb(50.8 98.8 157.3) -9.2px, rgb(42.5 83.8 132.5) 228.1px)";
 
 /*
- * Desktop spacing from the design: gap above the step content, and the button
- * row's top margin and gap. The Review step sits a little lower and its buttons
- * further apart. (Desktop has no divider above the buttons.)
+ * Spacing from the design: gap above the step content, and the button row's
+ * top margin and gap. The Review step sits a little lower and, on desktop, its
+ * buttons are further apart.
  */
-const DESKTOP_SPACING: Record<number, { body: string; buttons: string }> = {
-    1: { body: "xl:mt-7", buttons: "xl:mt-6 xl:gap-4" },
-    2: { body: "xl:mt-7", buttons: "xl:mt-6 xl:gap-4" },
-    3: { body: "xl:mt-7", buttons: "xl:mt-6 xl:gap-4" },
-    4: { body: "xl:mt-[37.5px]", buttons: "xl:mt-8 xl:gap-6" },
+const SPACING: Record<number, { body: string; buttons: string }> = {
+    1: { body: "mt-[9px] xl:mt-7", buttons: "mt-3 xl:mt-6 xl:gap-4" },
+    2: { body: "mt-[9px] xl:mt-7", buttons: "mt-3 xl:mt-6 xl:gap-4" },
+    3: { body: "mt-[9px] xl:mt-7", buttons: "mt-3 xl:mt-6 xl:gap-4" },
+    4: { body: "mt-[11px] xl:mt-[37.5px]", buttons: "mt-3 xl:mt-8 xl:gap-6" },
 };
 
 /** Card around the form; desktop colour and shadow from the design. */
@@ -270,11 +270,11 @@ const QuotationForm = () => {
                 Step {step} of {STEPS.length}
             </p>
 
-            <div className="mt-[25px] xl:mt-[17px]">
+            <div className="mt-[9px] xl:mt-[17px]">
                 <StepTabs currentStep={step} maxReachedStep={maxReachedStep} onSelect={goToStep} />
             </div>
 
-            <div className={`mt-6 pb-6 xl:pb-0 ${DESKTOP_SPACING[step].body}`}>
+            <div className={SPACING[step].body}>
                 {/* The design shows the banner on the question steps, not on Review. */}
                 {draftRestored && !isReview && (
                     <DraftBanner onClear={startOver} onDismiss={() => setDraftRestored(false)} />
@@ -301,15 +301,13 @@ const QuotationForm = () => {
                 {step === 4 && <ReviewStep data={data} onEdit={setStep} />}
             </div>
 
-            <hr className="h-px border-0 bg-[#D5D7DA] xl:hidden" />
-
-            <div className={`mt-6 flex gap-2 ${DESKTOP_SPACING[step].buttons}`}>
+            <div className={`flex gap-2 ${SPACING[step].buttons}`}>
                 {showBack && (
                     <button
                         type="button"
                         disabled={sending}
                         onClick={() => setStep((current) => current - 1)}
-                        className="flex h-14 w-[113px] shrink-0 xl:h-[52px] xl:w-[230px] items-center justify-center gap-2 rounded-[2px] bg-white text-lg text-[#2565B3] shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)]"
+                        className="flex h-9 w-[89px] shrink-0 items-center justify-center gap-2 rounded-[2px] bg-white text-sm text-[#2565B3] xl:h-[52px] xl:w-[230px] xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)]"
                     >
                         <ArrowLeftIcon className="size-5" />
                         <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">Back</span>
@@ -325,7 +323,7 @@ const QuotationForm = () => {
                               ? NEXT_ENABLED_BG_WITH_BACK
                               : NEXT_ENABLED_BG,
                     }}
-                    className="flex h-14 flex-1 items-center justify-center gap-2 rounded-[2px] text-lg text-white shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] disabled:cursor-not-allowed disabled:opacity-50 max-xl:disabled:bg-[#FBFBFB] max-xl:disabled:bg-none! max-xl:disabled:text-[#2565B3] xl:h-[52px]"
+                    className="flex h-9 flex-1 items-center justify-center gap-2 rounded-[2px] text-sm text-white xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] disabled:cursor-not-allowed disabled:opacity-50 max-xl:disabled:bg-[#FBFBFB] max-xl:disabled:bg-none! max-xl:disabled:text-[#2565B3] xl:h-[52px]"
                 >
                     {isReview ? (sending ? "Sending…" : "Send request") : "Next"}
                     {!sending && <ArrowRightIcon className="size-5" />}
