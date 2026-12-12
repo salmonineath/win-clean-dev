@@ -83,11 +83,11 @@ const LocationSelect = ({ id, value, onChange, error }: LocationSelectProps) => 
                 aria-describedby={error ? `${id}-error` : undefined}
                 onClick={() => (open ? setOpen(false) : openList())}
                 onKeyDown={handleKeyDown}
-                className={`flex h-[52px] w-full items-center rounded-[10px] border px-4 text-left text-base text-[#181D27] outline-none ${
+                className={`flex h-[52px] w-full items-center rounded-[10px] border px-4 text-left text-base text-[#181D27] outline-none xl:h-10 xl:rounded-lg xl:text-sm ${
                     error ? "border-[#D92D20]" : "border-[#D5D7DA] focus-visible:border-[#2565B3]"
                 }`}
             >
-                <span className={value ? undefined : "text-[#181D27]/70"}>
+                <span className={value ? undefined : "text-[#181D27]/70 xl:text-[#181D27]"}>
                     {value ?? "District, city or address"}
                 </span>
                 <ChevronDownIcon
@@ -100,9 +100,9 @@ const LocationSelect = ({ id, value, onChange, error }: LocationSelectProps) => 
                     id={listId}
                     role="listbox"
                     aria-labelledby={id}
-                    // Mobile: the list opens over the field itself, as designed. Desktop: just below
-                    // the field (the design places it 87px lower, which looked detached).
-                    className="absolute top-px right-0 left-0 z-10 xl:top-[calc(100%+4px)] xl:right-[-1px] overflow-hidden rounded-[10px] border border-[#D5D7DA] bg-white"
+                    // Mobile: the list opens over the field itself. Desktop: it opens over the
+                    // field and its label, 1px wider on the left, as designed.
+                    className="absolute top-px right-0 left-0 z-10 overflow-hidden rounded-[10px] border border-[#D5D7DA] bg-white xl:top-[-29px] xl:left-[-1px]"
                 >
                     <li role="presentation" className="flex h-10 items-center bg-[#F5F5F5] px-3 text-sm text-[#181D27]">
                         Select a location

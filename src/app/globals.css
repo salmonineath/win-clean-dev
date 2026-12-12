@@ -56,4 +56,10 @@ html {
    font-[...] utilities. */
 :lang(km) {
   font-family: var(--font-kantumruy), var(--font-inter), sans-serif;
+/* "Print summary" on the quotation success screen: print only the summary
+   (rendered straight into <body> with .print-area), not the whole page. */
+@media print {
+  body:has(> .print-area) > :not(.print-area) {
+    display: none !important;
+  }
 }
