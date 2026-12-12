@@ -48,9 +48,8 @@ export const SERVICES: ServiceOption[] = [
     {
         value: "cleaning",
         label: "Cleaning",
-        // The design truncates this one after "car parks an…"; the ending is a placeholder.
         description:
-            "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and outdoor areas.",
+            "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and shared areas.",
     },
     {
         value: "window-cleaning",

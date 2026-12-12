@@ -14,10 +14,10 @@ export function ContactSection() {
         >
             <div className="mx-auto max-w-[1240px]">
                 <SectionHeading />
-                <div id={SECTION_IDS.requestQuote} className="mt-6 xl:mt-[72px]">
+                <div id={SECTION_IDS.requestQuote} className="mt-6 xl:mt-14">
                     <QuotationForm />
                 </div>
-                <div id={SECTION_IDS.contact} className="mt-[47px] xl:mt-[148px]">
+                <div id={SECTION_IDS.contact} className="mt-[47px] xl:mt-32">
                     <OfficeInformation />
                 </div>
             </div>

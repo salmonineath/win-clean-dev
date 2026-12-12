@@ -15,7 +15,7 @@ type DetailsStepProps = {
 };
 
 const fieldClass =
-    "w-full rounded-[10px] border bg-transparent px-4 text-sm text-[#181D27] outline-none placeholder:text-[#181D27]/40";
+    "w-full rounded-[10px] border bg-transparent px-4 text-sm text-[#181D27] outline-none placeholder:text-[#181D27]/40 xl:rounded-lg";
 
 // Error styling is not in the design; red follows the same Untitled UI palette as #181D27 / #D5D7DA.
 const ERROR_COLOR = "#D92D20";
@@ -41,7 +41,7 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
                 {...inputProps}
-                className={`h-[52px] ${fieldClass} ${
+                className={`h-[52px] xl:h-10 ${fieldClass} ${
                     error ? "border-[#D92D20]" : "border-[#D5D7DA] focus-visible:border-[#2565B3]"
                 }`}
             />
@@ -71,7 +71,7 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
             <StepHeading title="Your details" description="Tell us about your details" />
 
             {/* Mobile order: Full name, Email, Phone, Company. Desktop: two columns. */}
-            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-0 xl:max-w-[821px] xl:grid-cols-2 xl:gap-x-4">
+            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-0 xl:grid-cols-2 xl:gap-x-4">
                 <TextField
                     {...fieldProps("fullName")}
                     label="Full name"
@@ -113,7 +113,7 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
                 pillWidth={263}
             />
 
-            <div className="mt-[21.5px] xl:max-w-[821px]">
+            <div className="mt-[21.5px]">
                 <label htmlFor="additional-info" className="mb-1 block text-sm leading-5 text-[#181D27]">
                     Additional information (optional)
                 </label>
@@ -122,7 +122,7 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
                     placeholder="Share approximate floor area, location in Phnom Penh, or preferred schedule."
                     value={data.additionalInfo}
                     onChange={(e) => onChange({ additionalInfo: e.target.value })}
-                    className={`block h-[120px] resize-none xl:h-[187px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
+                    className={`block h-[120px] resize-none xl:h-[89px] border-[#D5D7DA] pt-2 leading-5 focus-visible:border-[#2565B3] ${fieldClass}`}
                 />
             </div>
         </div>

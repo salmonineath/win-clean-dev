@@ -46,27 +46,28 @@ const INFO_ITEMS: InfoItem[] = [
 
 const OfficeInformation = () => {
     return (
-        <div className="flex flex-col gap-12 xl:flex-row xl:items-center xl:justify-between">
-            <div className="px-4">
+        // Desktop: the text column starts level with the photo (24px down), as designed.
+        <div className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
+            <div className="px-4 xl:px-0 xl:pt-[23px]">
                 <p className="px-4 text-[11px] leading-4 font-semibold tracking-[0.04em] text-white uppercase">
                     What to expect
                 </p>
 
-                <ul className="mt-[22px] flex flex-col gap-6 px-4 xl:mt-[38px] xl:gap-8">
+                <ul className="mt-[22px] flex flex-col gap-6 px-4 xl:mt-[37px] xl:gap-[30px]">
                     {INFO_ITEMS.map(({ icon: Icon, title, description, link }) => (
                         <li key={title} className="flex gap-4">
-                            <Icon className="mt-px size-6 shrink-0 text-white" />
-                            <div className="max-w-[480px] text-xl leading-[30px]">
-                                <p className="font-medium text-white">{title}</p>
-                                <p className="text-white/70">{description}</p>
+                            <Icon className="mt-px size-6 shrink-0 text-white xl:mt-0.5" />
+                            <div className="max-w-[480px] text-xl leading-[30px] xl:max-w-[640px] xl:text-lg">
+                                <p className="font-medium text-white xl:leading-7">{title}</p>
+                                <p className="text-white/70 xl:mt-[11px] xl:leading-[22px]">{description}</p>
                                 {link && (
                                     <a
                                         href={link.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-4 mb-[6px] flex w-fit items-center gap-[9px] text-lg leading-6 text-white"
+                                        className="mt-4 mb-[6px] flex w-fit items-center gap-[9px] text-lg leading-6 text-white xl:gap-3 xl:text-base"
                                     >
-                                        <span className="underline decoration-[1.2px] underline-offset-4">
+                                        <span className="underline decoration-[1.2px] underline-offset-4 xl:no-underline">
                                             {link.label}
                                         </span>
                                         <ExternalLinkIcon className="size-5 opacity-80" />
@@ -77,7 +78,7 @@ const OfficeInformation = () => {
                     ))}
                 </ul>
 
-                <div className="mt-6 flex flex-col gap-2 xl:mt-[41px] xl:flex-row xl:flex-wrap xl:gap-4">
+                <div className="mt-6 flex flex-col gap-2 xl:mt-10 xl:flex-row xl:flex-wrap xl:gap-4">
                     <a
                         href={REQUEST_QUOTE_HREF}
                         className="flex h-9 w-full items-center justify-center gap-2.5 rounded-[2px] bg-white px-[14px] text-sm text-[#2565B3] xl:h-[52px] xl:w-[166px] xl:justify-start"
@@ -98,7 +99,7 @@ const OfficeInformation = () => {
                 </div>
             </div>
 
-            <div className="relative h-[689px] w-full overflow-hidden rounded-2xl xl:w-[600px] xl:shrink-0">
+            <div className="relative h-[689px] w-full overflow-hidden rounded-2xl xl:h-[728px] xl:w-[485px] xl:shrink-0">
                 {/* Muted + playsInline so it autoplays on phones; the photo shows until the video loads. */}
                 <video
                     src="/images/office-video.mp4"

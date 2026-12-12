@@ -41,7 +41,7 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                 role="group"
                 aria-labelledby="required-services-label"
                 aria-describedby={hasError ? SERVICES_ERROR_ID : undefined}
-                className="mt-[6px] grid gap-3 xl:grid-cols-2 xl:gap-4 xl:pr-2"
+                className="mt-[6px] grid gap-3 xl:grid-cols-3 xl:gap-4"
             >
                 {SERVICES.map(({ value, label, description }) => {
                     const checked = data.services.includes(value);
@@ -49,7 +49,7 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                     return (
                         <label
                             key={value}
-                            className={`flex cursor-pointer gap-4 rounded-2xl border bg-white p-6 ${
+                            className={`flex cursor-pointer gap-4 rounded-2xl border bg-white p-6 xl:rounded-lg ${
                                 hasError ? "border-[#D92D20]" : "border-[#D5D7DA] has-focus-visible:border-[#2565B3]"
                             }`}
                         >
@@ -70,9 +70,11 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                                 {checked && <CheckIcon className="size-8 xl:size-6" />}
                             </span>
                             <span className="min-w-0">
-                                <span className="block text-xl leading-[30px] text-[#181D27]">{label}</span>
-                                {/* Mobile: two lines. Desktop: one line, cut off with "...". */}
-                                <span className="mt-[2px] block text-base leading-[30px] text-[#181D27]/70 max-xl:line-clamp-2 xl:mt-[7.5px] xl:truncate xl:leading-5">
+                                <span className="block text-xl leading-[30px] text-[#181D27] xl:text-base xl:leading-5">
+                                    {label}
+                                </span>
+                                {/* Mobile: two lines. Desktop: the full description. */}
+                                <span className="mt-[2px] block text-base leading-[30px] text-[#181D27]/70 max-xl:line-clamp-2 xl:mt-2 xl:text-sm xl:leading-4">
                                     {description}
                                 </span>
                             </span>

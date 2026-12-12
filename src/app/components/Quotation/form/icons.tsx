@@ -51,7 +51,46 @@ export const CheckIcon = ({ className }: IconProps) => (
     </svg>
 );
 
-export const ArrowLeftIcon = ({ className }: IconProps) => (
+/** 40px outlined circle with a check: the "request sent" mark. */
+export const CheckCircleIcon = ({ className }: IconProps) => (
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true" className={className}>
+        <circle cx="20" cy="20" r="19.25" />
+        <path d="M14.5 20.5L18.25 24.25L25.5 16.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+/** Same outlined circle with "!": the "couldn't send" mark. */
+export const AlertCircleIcon = ({ className }: IconProps) => (
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true" className={className}>
+        <circle cx="20" cy="20" r="19.25" />
+        <path d="M20 13V22" strokeLinecap="round" />
+        <circle cx="20" cy="26.5" r="0.6" fill="currentColor" />
+    </svg>
+);
+
+/** 24px box with a 13.6px cross, as in the draft banner. */
+export const CloseIcon = ({ className }: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true" className={className}>
+        <path d="M5.2 5.2L18.8 18.8M18.8 5.2L5.2 18.8" strokeLinecap="round" />
+    </svg>
+);
+
+export const PlusIcon =({ className }: IconProps) => (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.25} aria-hidden="true" className={className}>
+        <path d="M10 4V16M4 10H16" strokeLinecap="round" />
+    </svg>
+);
+
+export const PrinterIcon = ({ className }: IconProps) => (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.25} aria-hidden="true" className={className}>
+        <path
+            d="M5.833 7.5V3.333C5.833 2.873 6.206 2.5 6.667 2.5H13.333C13.794 2.5 14.167 2.873 14.167 3.333V7.5M5.833 14.167H4.167C3.246 14.167 2.5 13.42 2.5 12.5V9.167C2.5 8.246 3.246 7.5 4.167 7.5H15.833C16.754 7.5 17.5 8.246 17.5 9.167V12.5C17.5 13.42 16.754 14.167 15.833 14.167H14.167M5.833 11.667H14.167V16.667C14.167 17.127 13.794 17.5 13.333 17.5H6.667C6.206 17.5 5.833 17.127 5.833 16.667V11.667Z"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
+export const ArrowLeftIcon =({ className }: IconProps) => (
     <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" overflow="visible" className={className}>
         <path d="M18.125 10C18.125 10.35 17.845 10.63 17.5 10.63H4.009L8.776 15.39C9.02 15.64 9.02 16.03 8.776 16.28C8.654 16.4 8.494 16.46 8.334 16.46C8.174 16.46 8.014 16.4 7.893 16.28L2.059 10.44C2.002 10.39 1.956 10.32 1.924 10.24C1.861 10.09 1.861 9.91 1.924 9.76C1.956 9.69 2.002 9.62 2.059 9.56L7.893 3.73C8.137 3.48 8.533 3.48 8.777 3.73C9.021 3.97 9.021 4.37 8.777 4.61L4.01 9.38H17.5C17.845 9.38 18.125 9.66 18.125 10Z" />
     </svg>
