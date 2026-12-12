@@ -29,13 +29,13 @@ const PROCESS_STEPS = [
 ];
 
 const SECONDARY_BUTTON =
-    "flex h-12 items-center justify-center gap-2 rounded-[2px] bg-white px-6 text-base text-[#2565B3] shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)] disabled:cursor-not-allowed disabled:opacity-50 xl:w-[200px]";
+    "flex h-9 items-center justify-center gap-2 rounded-[2px] bg-white px-6 text-sm text-[#2565B3] shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)] disabled:cursor-not-allowed disabled:opacity-50 xl:h-12 xl:w-[200px] xl:text-base";
 
-/** Lighter blue than the form's Next button, as in the design. */
+/** Mobile: the same dark blue as the form's Next button. Desktop: a lighter blue. As designed. */
 const CallButton = () => (
     <a
         href={PHONE_HREF}
-        className="flex h-12 items-center justify-center gap-2 rounded-[2px] bg-linear-to-r from-[#4A7AB5] to-[#558ACC] px-6 text-base text-white shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] xl:flex-1"
+        className="flex h-9 items-center justify-center gap-2 rounded-[2px] bg-linear-to-r from-[#2565B3] to-[#1A5192] px-6 text-sm text-white xl:h-12 xl:from-[#4A7AB5] xl:to-[#558ACC] xl:text-base shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] xl:flex-1"
     >
         <PhoneCallIcon className="size-5" />
         Call {PHONE_DISPLAY}
@@ -54,17 +54,20 @@ type ResultLayoutProps = {
 
 const ResultLayout = ({ role, icon: Icon, iconClassName, title, description, children, actions }: ResultLayoutProps) => (
     <div role={role} className="print:hidden">
-        <Icon className={`size-10 ${iconClassName}`} />
+        <Icon className={`size-12 xl:size-10 ${iconClassName}`} />
         <h3
             id={RESULT_HEADING_ID}
             tabIndex={-1}
-            className="mt-7 text-[28px] leading-9 text-[#181D27] outline-none"
+            className="mt-3.5 text-[28px] leading-9 text-[#181D27] outline-none xl:mt-7"
         >
             {title}
         </h3>
-        <p className="mt-3 text-sm leading-5 text-[#535862]">{description}</p>
+        <p className="mt-3 text-base leading-5 text-[#535862] xl:text-sm">{description}</p>
         {children}
-        <div className="mt-8 flex flex-col gap-3 xl:flex-row xl:gap-3.5">{actions}</div>
+        {/* Mobile: full-width buttons, one under the other. Desktop: one row. */}
+        <div className={`${children ? "mt-3" : "mt-6"} flex flex-col gap-2 xl:mt-8 xl:flex-row xl:gap-3.5`}>
+            {actions}
+        </div>
     </div>
 );
 
@@ -110,18 +113,25 @@ export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => (
                 </>
             }
         >
-            <ol aria-label="What happens next" className="mt-10 flex flex-col gap-7 xl:pl-3">
+            {/* Mobile: 48px rows with a line between them. Desktop: no lines, 28px apart. */}
+            <ol aria-label="What happens next" className="mt-3 flex flex-col xl:mt-10 xl:gap-7 xl:pl-3">
                 {PROCESS_STEPS.map((label, index) => {
                     const done = index === 0;
                     return (
-                        <li key={label} className="flex items-center gap-4 text-sm leading-5">
-                            {done ? (
-                                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#2565B3] text-white">
-                                    <CheckIcon className="size-5" />
-                                </span>
-                            ) : (
-                                <span className="size-5 shrink-0 rounded-full border border-[#D5D7DA] bg-white" />
-                            )}
+                        <li
+                            key={label}
+                            className="flex h-12 items-center gap-4 border-t border-[#D5D7DA] text-sm leading-5 xl:h-auto xl:border-t-0"
+                        >
+                            {/* Mobile: 24px empty circles, 20px done circle. Desktop: all 20px. */}
+                            <span className="flex size-6 shrink-0 items-center justify-center xl:size-5">
+                                {done ? (
+                                    <span className="flex size-5 items-center justify-center rounded-full bg-[#2565B3] text-white">
+                                        <CheckIcon className="size-5" />
+                                    </span>
+                                ) : (
+                                    <span className="size-6 rounded-full border border-[#D5D7DA] bg-white xl:size-5" />
+                                )}
+                            </span>
                             <span className={done ? "font-medium text-[#181D27]" : "text-[#535862]"}>
                                 {done && <span className="sr-only">Done: </span>}
                                 {label}

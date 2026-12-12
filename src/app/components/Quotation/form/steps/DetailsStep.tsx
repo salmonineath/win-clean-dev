@@ -3,7 +3,6 @@ import { PREFERRED_CONTACTS, type QuotationData } from "../data";
 import PillGroup from "../fields/PillGroup";
 import RequiredMark from "../fields/RequiredMark";
 import { DETAILS_FIELD_IDS, type DetailsErrors, type DetailsField } from "../validation";
-import StepHeading from "./StepHeading";
 
 type DetailsStepProps = {
     data: QuotationData;
@@ -41,7 +40,7 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
                 {...inputProps}
-                className={`h-[52px] xl:h-10 ${fieldClass} ${
+                className={`h-10 ${fieldClass} ${
                     error ? "border-[#D92D20]" : "border-[#D5D7DA] focus-visible:border-[#2565B3]"
                 }`}
             />
@@ -68,10 +67,8 @@ const DetailsStep = ({ data, onChange, errors, showAllErrors }: DetailsStepProps
 
     return (
         <div>
-            <StepHeading title="Your details" description="Tell us about your details" />
-
             {/* Mobile order: Full name, Email, Phone, Company. Desktop: two columns. */}
-            <div className="mt-[18px] grid gap-y-[21.5px] xl:mt-0 xl:grid-cols-2 xl:gap-x-4">
+            <div className="grid gap-y-2.5 xl:grid-cols-2 xl:gap-x-4 xl:gap-y-[21.5px]">
                 <TextField
                     {...fieldProps("fullName")}
                     label="Full name"

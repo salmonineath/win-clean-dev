@@ -2,7 +2,6 @@ import { CONTRACT_TYPES, DESIRED_STARTS, SERVICES, type QuotationData } from "..
 import PillGroup from "../fields/PillGroup";
 import RequiredMark from "../fields/RequiredMark";
 import { CheckIcon } from "../icons";
-import StepHeading from "./StepHeading";
 
 type ServicesStepProps = {
     data: QuotationData;
@@ -31,9 +30,7 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
 
     return (
         <div>
-            <StepHeading title="Services" description="Tell us about your Services details" />
-
-            <p id="required-services-label" className="mt-[18px] text-sm leading-5 text-[#181D27] xl:mt-0">
+            <p id="required-services-label" className="text-sm leading-5 text-[#181D27]">
                 Required services
                 <RequiredMark />
             </p>
@@ -49,7 +46,7 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                     return (
                         <label
                             key={value}
-                            className={`flex cursor-pointer gap-4 rounded-2xl border bg-white p-6 xl:rounded-lg ${
+                            className={`flex cursor-pointer gap-2 rounded-lg border bg-white p-3 xl:gap-4 xl:p-6 ${
                                 hasError ? "border-[#D92D20]" : "border-[#D5D7DA] has-focus-visible:border-[#2565B3]"
                             }`}
                         >
@@ -63,18 +60,18 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                             />
                             <span
                                 aria-hidden="true"
-                                className={`size-8 shrink-0 rounded-[4px] xl:size-6 ${
+                                className={`size-6 shrink-0 rounded-[4px] ${
                                     checked ? "bg-[#2565B3] text-white" : "border border-[#D5D7DA] bg-white"
                                 }`}
                             >
-                                {checked && <CheckIcon className="size-8 xl:size-6" />}
+                                {checked && <CheckIcon className="size-6" />}
                             </span>
                             <span className="min-w-0">
-                                <span className="block text-xl leading-[30px] text-[#181D27] xl:text-base xl:leading-5">
+                                <span className="block text-sm leading-4 text-[#181D27] xl:text-base xl:leading-5">
                                     {label}
                                 </span>
-                                {/* Mobile: two lines. Desktop: the full description. */}
-                                <span className="mt-[2px] block text-base leading-[30px] text-[#181D27]/70 max-xl:line-clamp-2 xl:mt-2 xl:text-sm xl:leading-4">
+                                {/* Mobile: two lines, cut off with "...". Desktop: the full description. */}
+                                <span className="mt-2 block text-sm leading-4 text-[#181D27]/70 max-xl:line-clamp-2">
                                     {description}
                                 </span>
                             </span>
@@ -89,7 +86,7 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
             )}
 
             <PillGroup
-                className="mt-[18px] xl:mt-[22px]"
+                className="mt-2.5 xl:mt-[22px]"
                 name="contractType"
                 label="Contract type"
                 labelId="contract-type-label"

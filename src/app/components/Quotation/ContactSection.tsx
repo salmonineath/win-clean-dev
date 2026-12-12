@@ -10,7 +10,7 @@ export function ContactSection() {
     return (
         <section
             aria-labelledby="contact-heading"
-            className={`${inter.className} bg-[#1A5192] px-4 pt-[57px] xl:px-[100px] xl:pt-[120px] xl:pb-[84px]`}
+            className={`${inter.className} bg-[#1A5192] px-4 pt-[70px] pb-16 xl:px-[100px] xl:pt-[120px] xl:pb-[84px]`}
         >
             <div className="mx-auto max-w-[1240px]">
                 <SectionHeading />
