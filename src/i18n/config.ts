@@ -19,10 +19,8 @@ export const DEFAULT_LANGUAGE: Language = "en";
 export const LANGUAGE_STORAGE_KEY = "winclean-language";
 
 export const resources = {
-  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip },
-  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip },
-  en: { navbar: enNavbar, footer: enFooter, hero: enHero, contact: enContact },
-  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, contact: kmContact },
+  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip, contact: enContact },
+  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip, contact: kmContact },
 } as const;
 
 export const isSupportedLanguage = (value: unknown): value is Language =>
@@ -36,8 +34,7 @@ if (!i18n.isInitialized) {
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
-    ns: ["navbar", "footer", "hero", "propertyStrip"],
-    ns: ["navbar", "footer", "hero", "contact"],
+    ns: ["navbar", "footer", "hero", "propertyStrip", "contact"],
     defaultNS: "navbar",
     // Resources are bundled, so initialise synchronously.
     initAsync: false,
