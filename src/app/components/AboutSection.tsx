@@ -140,7 +140,7 @@ export const AboutSection = () => {
           </div>
 
           {/* The ::before is the line running through the dots. */}
-          <ol className="relative grid min-w-0 flex-1 gap-6 sm:grid-cols-3 sm:before:absolute sm:before:top-[4.5px] xl:w-[797px] xl:flex-none xl:grid-cols-[repeat(3,246.333px)] sm:before:right-0 sm:before:left-2.5 sm:before:h-px sm:before:bg-[#30445a]">
+          <ol className="relative grid min-w-0 flex-1 gap-6 sm:grid-cols-3 sm:before:absolute sm:before:top-[4.5px] sm:before:right-0 sm:before:left-2.5 sm:before:h-px sm:before:bg-[#30445a]">
             {TIMELINE.map((item) => (
               <li key={item} className="relative flex flex-col gap-4">
                 <Image
