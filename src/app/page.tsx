@@ -1,3 +1,4 @@
+import { AboutSection } from "@/app/components/AboutSection";
 import { HeroSection } from "@/app/components/herosection";
 import { PropertyStrip } from "@/app/components/PropertyStrip";
 import { Footer } from "@/app/layouts/Footer";
@@ -12,6 +13,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <PropertyStrip />
+        <AboutSection />
 
         {/* TODO: replace with the Services section; keep this id so links still work. */}
         <div id={SECTION_IDS.services} />
