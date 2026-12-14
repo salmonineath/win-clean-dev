@@ -1,5 +1,6 @@
 import { AboutSection } from "@/app/components/AboutSection";
 import { HeroSection } from "@/app/components/herosection";
+import { IndustriesSection } from "@/app/components/IndustriesSection";
 import { PropertyStrip } from "@/app/components/PropertyStrip";
 import { QuoteBanner } from "@/app/components/QuoteBanner";
 import { ServicesSection } from "@/app/components/ServicesSection";
@@ -18,6 +19,7 @@ export default function Home() {
 
         <ServicesSection />
         <QuoteBanner />
+        <IndustriesSection />
 
         <ContactSection />
       </main>
