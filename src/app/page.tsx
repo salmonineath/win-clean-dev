@@ -4,6 +4,7 @@ import { IndustriesSection } from "@/app/components/IndustriesSection";
 import { PropertyStrip } from "@/app/components/PropertyStrip";
 import { QuoteBanner } from "@/app/components/QuoteBanner";
 import { ServicesSection } from "@/app/components/ServicesSection";
+import { WhyWinCleanSection } from "@/app/components/WhyWinCleanSection";
 import { Footer } from "@/app/layouts/Footer";
 import { Navbar } from "@/app/layouts/Navbar";
 import { ContactSection } from "./components/Quotation/ContactSection"
@@ -20,6 +21,7 @@ export default function Home() {
         <ServicesSection />
         <QuoteBanner />
         <IndustriesSection />
+        <WhyWinCleanSection />
 
         <ContactSection />
       </main>

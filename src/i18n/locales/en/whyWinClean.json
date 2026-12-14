@@ -1,0 +1,45 @@
+{
+  "number": "04",
+  "title": "Why choose Win Clean",
+  "intro": "The best choice for quality, for understanding and for meeting your expectations.",
+  "imageAlt": "Independence Monument and the Norodom Sihanouk statue in Phnom Penh at sunset",
+  "reasons": {
+    "experience": {
+      "title": "40 years of experience",
+      "description": "From Groupe Gestipro in France to Phnom Penh."
+    },
+    "allInOne": {
+      "title": "All in one",
+      "description": "Cleaning, security, maintenance and property management."
+    },
+    "quality": {
+      "title": "Quality you can check",
+      "description": "Trained and supervised teams, regular quality checks."
+    },
+    "listen": {
+      "title": "We listen",
+      "description": "We understand your needs and meet your expectations."
+    }
+  },
+  "howWeWork": {
+    "eyebrow": "How we work",
+    "steps": {
+      "quote": {
+        "title": "Request a quote",
+        "description": "Tell us about your building and what you need."
+      },
+      "visit": {
+        "title": "Site visit",
+        "description": "We visit your site to understand the areas and your expectations."
+      },
+      "proposal": {
+        "title": "Proposal",
+        "description": "You receive a clear proposal with scope, schedule and price."
+      },
+      "start": {
+        "title": "Start and follow-up",
+        "description": "Our team starts work. Your contact person follows up with you."
+      }
+    }
+  }
+}
