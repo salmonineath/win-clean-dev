@@ -15,6 +15,8 @@ import enAbout from "./locales/en/about.json";
 import kmAbout from "./locales/km/about.json";
 import enServices from "./locales/en/services.json";
 import kmServices from "./locales/km/services.json";
+import enQuoteBanner from "./locales/en/quoteBanner.json";
+import kmQuoteBanner from "./locales/km/quoteBanner.json";
 
 export const SUPPORTED_LANGUAGES = ["en", "km"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
@@ -23,8 +25,8 @@ export const DEFAULT_LANGUAGE: Language = "en";
 export const LANGUAGE_STORAGE_KEY = "winclean-language";
 
 export const resources = {
-  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip, about: enAbout, services: enServices, contact: enContact },
-  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip, about: kmAbout, services: kmServices, contact: kmContact },
+  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip, about: enAbout, services: enServices, quoteBanner: enQuoteBanner, contact: enContact },
+  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip, about: kmAbout, services: kmServices, quoteBanner: kmQuoteBanner, contact: kmContact },
 } as const;
 
 export const isSupportedLanguage = (value: unknown): value is Language =>
@@ -38,7 +40,7 @@ if (!i18n.isInitialized) {
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
-    ns: ["navbar", "footer", "hero", "propertyStrip", "about", "services", "contact"],
+    ns: ["navbar", "footer", "hero", "propertyStrip", "about", "services", "quoteBanner", "contact"],
     defaultNS: "navbar",
     // Resources are bundled, so initialise synchronously.
     initAsync: false,
