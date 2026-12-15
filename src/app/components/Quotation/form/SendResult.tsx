@@ -8,7 +8,6 @@ import {
     AlertCircleIcon,
     ArrowLeftIcon,
     CheckCircleIcon,
-    CheckIcon,
     PlusIcon,
     PrinterIcon,
 } from "./icons";
@@ -20,9 +19,6 @@ const PHONE_HREF = "tel:012217312";
 
 /** Focused when a result screen appears. Only one screen shows at a time. */
 export const RESULT_HEADING_ID = "quote-result-heading";
-
-/** The client's process ("result.process" in the translations); sending the form completes step 1. */
-const PROCESS_STEPS = [1, 2, 3, 4] as const;
 
 const SECONDARY_BUTTON =
     "flex h-9 items-center justify-center gap-2 rounded-[2px] bg-white px-6 text-sm text-[#2565B3] shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)] disabled:cursor-not-allowed disabled:opacity-50 xl:h-12 xl:w-[200px] xl:text-base";
@@ -47,26 +43,27 @@ type ResultLayoutProps = {
     iconClassName: string;
     title: string;
     description: string;
-    children?: ReactNode;
     actions: ReactNode;
 };
 
-const ResultLayout = ({ role, icon: Icon, iconClassName, title, description, children, actions }: ResultLayoutProps) => (
+const ResultLayout = ({ role, icon: Icon, iconClassName, title, description, actions }: ResultLayoutProps) => (
     <div role={role} className="print:hidden">
-        <Icon className={`size-12 xl:size-10 ${iconClassName}`} />
-        <h3
-            id={RESULT_HEADING_ID}
-            tabIndex={-1}
-            className="mt-3.5 text-[28px] leading-9 text-[#181D27] outline-none xl:mt-7"
-        >
-            {title}
-        </h3>
-        <p className="mt-3 text-base leading-5 text-[#535862] xl:text-sm">{description}</p>
-        {children}
-        {/* Mobile: full-width buttons, one under the other. Desktop: one row. */}
-        <div className={`${children ? "mt-3" : "mt-6"} flex flex-col gap-2 xl:mt-8 xl:flex-row xl:gap-3.5`}>
-            {actions}
+        {/* Mobile: icon above the text. Desktop: icon beside the text. */}
+        <div className="flex flex-col gap-3.5 xl:flex-row xl:items-start xl:gap-6">
+            <Icon className={`size-12 shrink-0 xl:size-10 ${iconClassName}`} />
+            <div>
+                <h3
+                    id={RESULT_HEADING_ID}
+                    tabIndex={-1}
+                    className="text-[28px] leading-9 text-[#181D27] outline-none xl:text-2xl xl:leading-8"
+                >
+                    {title}
+                </h3>
+                <p className="mt-3 text-base leading-5 text-[#535862] xl:mt-2 xl:text-sm">{description}</p>
+            </div>
         </div>
+        {/* Mobile: full-width buttons, one under the other. Desktop: one row. */}
+        <div className="mt-6 flex flex-col gap-2 xl:mt-7 xl:flex-row xl:gap-3.5">{actions}</div>
     </div>
 );
 
@@ -99,7 +96,7 @@ export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => {
         <ResultLayout
             role="status"
             icon={CheckCircleIcon}
-            iconClassName="text-[#2565B3]"
+            iconClassName="text-[#17B26A]"
             title={t("result.successTitle")}
             description={t("result.successText")}
             actions={
@@ -115,35 +112,7 @@ export const SuccessScreen = ({ data, onStartOver }: SuccessScreenProps) => {
                     <CallButton />
                 </>
             }
-        >
-            {/* Mobile: 48px rows with a line between them. Desktop: no lines, 28px apart. */}
-            <ol aria-label={t("result.whatHappensNext")} className="mt-3 flex flex-col xl:mt-10 xl:gap-7 xl:pl-3">
-                {PROCESS_STEPS.map((step) => {
-                    const done = step === 1;
-                    return (
-                        <li
-                            key={step}
-                            className="flex h-12 items-center gap-4 border-t border-[#D5D7DA] text-sm leading-5 xl:h-auto xl:border-t-0"
-                        >
-                            {/* Mobile: 24px empty circles, 20px done circle. Desktop: all 20px. */}
-                            <span className="flex size-6 shrink-0 items-center justify-center xl:size-5">
-                                {done ? (
-                                    <span className="flex size-5 items-center justify-center rounded-full bg-[#2565B3] text-white">
-                                        <CheckIcon className="size-5" />
-                                    </span>
-                                ) : (
-                                    <span className="size-6 rounded-full border border-[#D5D7DA] bg-white xl:size-5" />
-                                )}
-                            </span>
-                            <span className={done ? "font-medium text-[#181D27]" : "text-[#535862]"}>
-                                {done && <span className="sr-only">{t("result.done")}</span>}
-                                {t(`result.process.${step}`)}
-                            </span>
-                        </li>
-                    );
-                })}
-            </ol>
-        </ResultLayout>
+        />
         <PrintSummary data={data} />
     </>
     );

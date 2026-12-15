@@ -31,7 +31,7 @@ const isRateLimited = (key: string) => {
 
 let transporter: Transporter | null = null;
 
-/** SMTP connection to Brevo, created once from the SMTP_* values in .env. */
+/** SMTP connection (e.g. Gmail), created once from the SMTP_* values in .env. */
 const getTransporter = () => {
     const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASSWORD } = process.env;
     if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD) {
