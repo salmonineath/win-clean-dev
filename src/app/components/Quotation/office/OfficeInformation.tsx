@@ -49,16 +49,11 @@ const OfficeInformation = () => {
         // Desktop: the text column starts level with the photo (24px down), as designed.
         <div lang={language} className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
             <div className="px-4 xl:px-0 xl:pt-[23px]">
-<<<<<<< HEAD
                 <p
                     data-reveal=""
                     className="px-4 text-[11px] leading-4 font-semibold tracking-[0.04em] text-white uppercase"
                 >
-                    {t("office.whatToExpect")}
-=======
-                <p className="px-4 text-[11px] leading-4 font-semibold tracking-[0.04em] text-white uppercase">
                     {t("office.getInTouch")}
->>>>>>> 328febec1e4c44516e41caeb04c3524b0692408a
                 </p>
 
                 <ul
