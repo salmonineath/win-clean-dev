@@ -8,10 +8,18 @@
   // Cloudflare Images binding: used by next/image to resize photos on the fly.
   "images": { "binding": "IMAGES" },
 
-  // First deployment is reachable on workers.dev only. Preview URLs stay off so there is a
-  // single public address. The custom domain is attached later in the Cloudflare dashboard.
+  // The workers.dev address stays on. Preview URLs stay off so there are no extra public links.
   "workers_dev": true,
   "preview_urls": false,
+
+  // Real domain. Cloudflare creates the DNS records and the HTTPS certificate on deploy.
+  // Before the first deploy with this block, delete the old Squarespace A records and the
+  // "www" CNAME in Cloudflare DNS (a custom domain cannot replace existing records).
+  // Keep every mail record (MX, SPF, DKIM, DMARC): email runs on Titan, not on the Worker.
+  "routes": [
+    { "pattern": "wincleanproperty.com", "custom_domain": true },
+    { "pattern": "www.wincleanproperty.com", "custom_domain": true }
+  ],
 
   // Non-secret settings only. SMTP_PASSWORD is a secret and is never written here:
   //   pnpm exec wrangler secret put SMTP_PASSWORD
