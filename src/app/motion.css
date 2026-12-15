@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Site motion: plain CSS. The only script is
+   src/app/components/motion/MotionRuntime.tsx (scroll reveals, count-up,
+   parallax); the navbar and the quotation form handle their own state.
+
+   How the scroll reveals work
+   - An inline script in the layout's <head> puts the class "js" on <html>.
+     Elements are only hidden before their reveal under .js, so the page is
+     complete when scripts don't run.
+   - MotionRuntime watches the marked elements (data attributes below) and
+     sets data-in once one comes into view, then data-done when its animation
+     is over (the transition rules are dropped then, so hover transitions
+     work as before). Each element animates once.
+   - Failsafe: if MotionRuntime hasn't started 3s after load, the head script
+     adds "motion-off" and everything shows.
+   - Reduced motion: nothing is hidden or moved; everything shows at once.
+
+   Markers (put on any element)
+   data-reveal          fades in and rises 20px.
+   data-reveal-group    a group: its data-reveal-item descendants rise in one
+                        after another, 80ms apart (index set by the script).
+   data-reveal-heading  a heading whose direct children rise up through an
+                        invisible line at the heading's bottom edge (a mask).
+                        Wrap plain text in <span className="block">.
+   data-reveal-photo    a photo box: a plate in the section colour (--plate)
+                        wipes off to the right while the photo settles from
+                        106% to 100%. See PhotoReveal.tsx.
+   data-reveal-draw     lines drawn with CSS that scale by var(--draw) grow
+                        from 0 to full length.
+   data-count           a number that counts up from 0 when it comes in.
+   style --delay        extra wait before an element (or group) plays.
+
+   Only transform, opacity, clip-path and a drawn scale are animated, so
+   nothing changes the layout.
+   ========================================================================== */
+
+:root {
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 0.84, 0.3, 1);
+  /* Slow start, fast middle, soft end: the plate wipe and drawn lines. */
+  --ease-wipe: cubic-bezier(0.55, 0, 0.15, 1);
+  --reveal-time: 0.8s;
+  --rise: 20px;
+  --stagger: 80ms;
+}
+
+/* Lines are fully drawn unless the reveal says otherwise (no script, reduced
+   motion). Registered so it can be transitioned. */
+@property --draw {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Scroll reveal: fade in and rise ------------------------------------ */
+  .js:not(.motion-off) [data-reveal]:not([data-in]),
+  .js:not(.motion-off) [data-reveal-group]:not([data-in]) [data-reveal-item] {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+  .js [data-reveal][data-in]:not([data-done]),
+  .js [data-reveal-group][data-in]:not([data-done]) [data-reveal-item] {
+    transition:
+      opacity var(--reveal-time) var(--ease),
+      transform var(--reveal-time) var(--ease-out);
+    transition-delay: calc(var(--delay, 0s) + var(--i, 0) * var(--stagger));
+  }
+
+  /* 2. Heading reveal: the heading's children rise through its bottom edge.
+     The clip reaches well above and to the sides (Khmer marks above the
+     letters are never cut) and is removed once the heading is done. */
+  .js:not(.motion-off) [data-reveal-heading]:not([data-done]) {
+    clip-path: inset(-0.6em -100vw 0 -100vw);
+  }
+  .js:not(.motion-off) [data-reveal-heading]:not([data-in]) > * {
+    transform: translateY(110%);
+  }
+  .js [data-reveal-heading][data-in]:not([data-done]) > * {
+    transition: transform 1s var(--ease-out) var(--delay, 0s);
+  }
+  .js [data-reveal-heading][data-in]:not([data-done]) > :nth-child(2) {
+    transition-delay: calc(var(--delay, 0s) + var(--stagger));
+  }
+
+  /* 3. Image reveal: plate wipes away, photo settles ------------------------ */
+  .js:not(.motion-off) [data-reveal-photo]:not([data-done])::after {
+    content: "";
+    position: absolute;
+    /* 1px larger than the photo: no sliver shows at rounded edges. */
+    inset: -1px;
+    background: var(--plate, #0c1828);
+    pointer-events: none;
+    /* Fully covering; the transition below needs this start value. */
+    clip-path: inset(0 0 0 0);
+  }
+  .js:not(.motion-off) [data-reveal-photo][data-in]:not([data-done])::after {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 1.05s var(--ease-wipe) var(--delay, 0s);
+  }
+  .js:not(.motion-off) [data-reveal-photo]:not([data-in]) > * {
+    transform: scale(1.06);
+  }
+  .js [data-reveal-photo][data-in]:not([data-done]) > * {
+    transition: transform 1.6s var(--ease) var(--delay, 0s);
+  }
+
+  /* Drawn lines (timelines) ---------------------------------------------- */
+  .js:not(.motion-off) [data-reveal-draw]:not([data-in]) {
+    --draw: 0;
+  }
+  .js [data-reveal-draw][data-in]:not([data-done]) {
+    transition: --draw 1.5s var(--ease-wipe) 0.2s;
+  }
+}
+
+/* 4. Count-up: digits keep one width while counting (the script also fixes
+   the element's width), so nothing next to the number moves. */
+[data-counting] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero entrance -------------------------------------------------------------
+   Plain keyframes, not a scroll reveal: they start with the first paint
+   without waiting for scripts. Eyebrow, title, subtitle and buttons rise one
+   after another (--i is each one's place); the photo settles from 106%
+   (the `scale` property, so the parallax `translate` can work alongside).
+   Fades start at 0.001, not 0: browsers don't count a fully transparent
+   element as painted, which would hold back Largest Contentful Paint. */
+@keyframes hero-rise {
+  from {
+    opacity: 0.001;
+    transform: translateY(var(--rise));
+  }
+}
+@keyframes hero-settle {
+  from {
+    scale: 1.06;
+  }
+}
+@keyframes header-in {
+  from {
+    opacity: 0.001;
+    transform: translateY(-12px);
+  }
+}
+
+/* Mobile menu: the panel drops in, its rows follow. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 10. Quotation form: a step slides in from the side it comes from (Next:
+   from the right, Back: from the left); an error message shakes once. */
+@keyframes step-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes step-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes shake {
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.8s var(--ease-out) backwards;
+    animation-delay: calc(0.15s + var(--i, 0) * var(--stagger));
+  }
+  .hero-settle {
+    animation: hero-settle 1.6s var(--ease) backwards;
+  }
+  .header-in {
+    animation: header-in 0.6s var(--ease-out) backwards;
+  }
+  .menu-in {
+    animation: menu-in 0.4s var(--ease-out) backwards;
+  }
+  .menu-in-item {
+    animation: menu-in 0.4s var(--ease-out) backwards;
+    animation-delay: calc(0.05s + var(--i, 0) * 40ms);
+  }
+  .fade-in {
+    animation: fade-in 0.3s var(--ease) backwards;
+  }
+  [data-step-enter="next"] {
+    animation: step-from-right 0.45s var(--ease-out) backwards;
+  }
+  [data-step-enter="back"] {
+    animation: step-from-left 0.45s var(--ease-out) backwards;
+  }
+  .field-error {
+    animation: shake 0.4s var(--ease);
+  }
+}
+
+/* 9. Hover utilities ---------------------------------------------------------
+   Only on devices with a real hover (no sticky hover after a tap), and the
+   movement is skipped with reduced motion (colours still change). */
+
+/* Buttons and cards lift 2px (cards set --lift: 4px). Replaces the element's
+   transition-colors / transition classes. */
+@utility lift {
+  transition-property: color, background-color, border-color, box-shadow, opacity, translate;
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled) {
+      translate: 0 calc(-1 * var(--lift, 2px));
+    }
+  }
+}
+
+/* An arrow slides 4px forward while its link or button (marked `group`) is
+   hovered. */
+@utility arrow-nudge {
+  transition: translate 0.3s var(--ease);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.group):hover & {
+      translate: 4px 0;
+    }
+  }
+}
+
+/* A photo zooms slightly inside its frame (the frame clips it) while its card
+   (marked `group`) is hovered. */
+@utility photo-zoom {
+  transition: scale 0.7s var(--ease);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.group):hover & {
+      scale: 1.04;
+    }
+  }
+}
+
+/* A 1px underline grows from left to right on hover and keyboard focus. */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}

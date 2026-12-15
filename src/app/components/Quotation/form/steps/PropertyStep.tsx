@@ -24,7 +24,7 @@ const FieldLabel = ({ htmlFor, children }: { htmlFor: string; children: ReactNod
 /** Red message under a field. Error styling is not in the design (same red as step 3). */
 const FieldError = ({ field, message }: { field: PropertyField; message?: string }) =>
     message ? (
-        <p id={`${PROPERTY_FIELD_IDS[field]}-error`} className="mt-1.5 text-sm leading-5 text-[#D92D20]">
+        <p id={`${PROPERTY_FIELD_IDS[field]}-error`} className="field-error mt-1.5 text-sm leading-5 text-[#D92D20]">
             {message}
         </p>
     ) : null;

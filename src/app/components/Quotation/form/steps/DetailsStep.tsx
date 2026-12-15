@@ -46,7 +46,7 @@ const TextField = ({ id, label, error, ...inputProps }: TextFieldProps) => {
                 }`}
             />
             {error && (
-                <p id={errorId} className="mt-1.5 text-sm leading-5" style={{ color: ERROR_COLOR }}>
+                <p id={errorId} className="field-error mt-1.5 text-sm leading-5" style={{ color: ERROR_COLOR }}>
                     {error}
                 </p>
             )}

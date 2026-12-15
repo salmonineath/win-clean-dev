@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -12,12 +19,27 @@ import {
   type Language,
 } from "@/i18n/config";
 
-import { NAV_LINKS, REQUEST_QUOTE_HREF } from "./navLinks";
+import {
+  NAV_LINKS,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  REQUEST_QUOTE_HREF,
+  SECTION_IDS,
+} from "./navLinks";
+
+// The Figma "Button" component used by both mobile menu buttons. The Figma
+// export also lists inner shadows, but they do not show in the design (the
+// quote button is plain white, the call button has only a faint 1px edge), so
+// they are left out. Hover and pressed colours: see usePress and MenuRow.
+const MENU_BUTTON =
+  "relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-[2px] px-[21px] py-[14px] text-[18px] leading-6 font-bold whitespace-nowrap shadow-[0px_0px_2px_0px_#0000001a,0px_1px_8px_0px_#0000001a] transition-colors [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation("navbar");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // The nav link of the section in the middle of the screen (see below).
+  const [activeHref, setActiveHref] = useState<string | null>(null);
 
   const language: Language = isSupportedLanguage(i18n.resolvedLanguage)
     ? i18n.resolvedLanguage
@@ -33,9 +55,10 @@ export const Navbar = () => {
   }, [i18n]);
 
   // At the top of the page the navbar is see-through over the hero photo (as in
-  // Figma). Once the page scrolls, give it a solid background so it stays readable.
+  // Figma). After 40px of scrolling it gets a solid background, so it stays
+  // readable, and becomes a little smaller (see `shrunk`).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 0);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     // Restored scroll position (e.g. after a refresh halfway down the page).
     const frame = window.requestAnimationFrame(onScroll);
@@ -45,30 +68,103 @@ export const Navbar = () => {
     };
   }, []);
 
-  const solid = scrolled || menuOpen;
+  // Active link: the section crossing a line just above the middle of the
+  // screen. The quotation form (#quote) counts as Contact.
+  useEffect(() => {
+    const owners = new Map<Element, string>();
+    for (const link of NAV_LINKS) {
+      const section = document.getElementById(link.href.slice(1));
+      if (section) owners.set(section, link.href);
+    }
+    const contactHref = NAV_LINKS.find((link) => link.href === `#${SECTION_IDS.contact}`)?.href;
+    const quote = document.getElementById(SECTION_IDS.requestQuote);
+    if (quote && contactHref) owners.set(quote, contactHref);
+
+    const crossing = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) crossing.add(entry.target);
+          else crossing.delete(entry.target);
+        }
+        // The last one in page order wins if two touch the line.
+        const current = [...owners.keys()].filter((section) => crossing.has(section)).pop();
+        setActiveHref(current ? (owners.get(current) ?? null) : null);
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    owners.forEach((_, section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   const changeLanguage = (next: Language) => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     void i18n.changeLanguage(next);
   };
 
+  // Smaller after scrolling (not while the menu is open). Only what you see
+  // shrinks: the header keeps its height in the page, so nothing below moves
+  // (the hero sits under it and in-page links leave room for it).
+  const shrunk = scrolled && !menuOpen;
+
+  const background = menuOpen
+    ? "bg-[#101f32]"
+    : scrolled
+      ? "bg-[#001736]/90 backdrop-blur-md"
+      : // Figma mobile navbar: white 20% + 5% layers (about 24%); desktop 5%.
+        "bg-white/[0.24] lg:bg-white/5";
+
   return (
+    // header-in: slides down into place when the page opens (src/app/motion.css).
+    // pointer-events: when shrunk, the strip under the visible bar is
+    // see-through, so clicks there reach the page; links and buttons opt back in.
     <header
       lang={language}
-      className={`sticky top-0 z-50 w-full px-6 font-[family-name:var(--font-inter)] transition-colors duration-300 lg:px-[calc(64*var(--u))] ${
-        solid ? "bg-[#001736]/90 backdrop-blur-md" : "bg-white/5"
-      }`}
+      className="header-in pointer-events-none sticky top-0 z-50 w-full px-[18px] font-[family-name:var(--font-inter)] lg:px-[calc(64*var(--u))]"
     >
-      <nav className="flex h-[var(--header-h)] w-full items-center justify-between">
+      {/* The bar's background, on its own layer so it can shrink from the
+          bottom (scale only: no layout change): 60.784px to 52px on phones,
+          72 to 60 design px on desktop. */}
+      <span
+        aria-hidden
+        className={`absolute inset-0 -z-10 origin-top transition-[background-color,scale] duration-300 ease-(--ease) ${background} ${
+          shrunk ? "scale-y-[0.855] lg:scale-y-[0.8333]" : ""
+        }`}
+      />
+      {/* Mobile: Figma puts the row 4px from the top and 16px from the bottom.
+          Shrunk: the row moves up to stay centred in the smaller bar, and the
+          logo gets a little smaller. */}
+      <nav
+        className={`flex h-[var(--header-h)] w-full items-center justify-between gap-3 pt-1 pb-4 transition-[translate] duration-300 ease-(--ease) lg:py-0 [&_a]:pointer-events-auto [&_button]:pointer-events-auto ${
+          shrunk ? "-translate-y-1 lg:-translate-y-[calc(6*var(--u))]" : ""
+        }`}
+      >
         {/* Brand logo */}
-        <Link href="/" className="shrink-0" aria-label={t("homeLink")}>
+        <Link
+          href="/"
+          className={`shrink-0 origin-left transition-[scale] duration-300 ease-(--ease) ${shrunk ? "scale-[0.88]" : ""}`}
+          aria-label={t("homeLink")}
+          onClick={closeMenu}
+        >
           <Image
             src="/images/brand-logo.png"
             alt={t("logoAlt")}
             width={176}
             height={53}
             priority
-            className="h-auto lg:w-[calc(176*var(--u))]"
+            className="h-auto w-[114.196px] lg:w-[calc(144*var(--u))]"
           />
         </Link>
 
@@ -79,7 +175,10 @@ export const Navbar = () => {
               <li key={link.key}>
                 <Link
                   href={link.href}
-                  className="px-[calc(4*var(--u))] py-[calc(2*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-white transition-opacity hover:opacity-80"
+                  aria-current={activeHref === link.href ? "true" : undefined}
+                  // Hover, and the section in view (aria-current): a 1px
+                  // underline draws in from the left (::after, takes no space).
+                  className="relative px-[calc(4*var(--u))] py-[calc(2*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-white transition-opacity after:absolute after:inset-x-[calc(4*var(--u))] after:-bottom-[calc(3*var(--u))] after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:opacity-80 hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=true]:after:scale-x-100"
                 >
                   {t(link.key)}
                 </Link>
@@ -93,44 +192,190 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="flex size-10 items-center justify-center text-white lg:hidden"
-          aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        {/* Mobile: language switch and menu toggle, 12px apart */}
+        <div className="flex flex-1 items-center justify-end gap-3 lg:hidden">
+          <LanguageSwitch language={language} onChange={changeLanguage} label={t("language")} />
+          <button
+            type="button"
+            // 24px icon as in Figma, with a larger invisible touch area.
+            className="relative flex size-6 shrink-0 items-center justify-center after:absolute after:-inset-2.5"
+            aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Image
+              src={menuOpen ? "/images/navbar/close.svg" : "/images/navbar/menu.svg"}
+              alt=""
+              width={24}
+              height={24}
+            />
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: drops down under the header, over a blurred page. The
+          panel slides in (menu-in) and its links follow one after another;
+          the buttons come with the panel itself (animating them separately
+          would break the call button's blended fill while they move). */}
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-white/10 pb-6 lg:hidden">
-          <ul className="flex flex-col py-2">
-            {NAV_LINKS.map((link) => (
-              <li key={link.key}>
-                <Link
-                  href={link.href}
-                  className="block py-3 text-sm font-medium text-white"
-                  onClick={() => setMenuOpen(false)}
+        <>
+          <div
+            aria-hidden
+            className="fade-in pointer-events-auto fixed inset-x-0 top-[var(--header-h)] bottom-0 bg-[#0c1828]/80 backdrop-blur-[6px] lg:hidden"
+            onClick={closeMenu}
+          />
+          <div
+            id="mobile-menu"
+            className="menu-in pointer-events-auto absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto bg-[#101f32] px-4 pb-[19.216px] lg:hidden"
+          >
+            <ul className="border-t-[0.5px] border-[#30445a]">
+              {NAV_LINKS.map((link, index) => (
+                <li
+                  key={link.key}
+                  className="menu-in-item"
+                  style={{ "--i": index } as CSSProperties}
                 >
-                  {t(link.key)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="flex items-center justify-between gap-3">
-            <LanguageSwitch language={language} onChange={changeLanguage} label={t("language")} />
-            <QuoteButton label={t("requestQuote")} />
+                  <MenuRow
+                    href={link.href}
+                    label={t(link.key)}
+                    current={activeHref === link.href}
+                    onSelect={closeMenu}
+                  />
+                </li>
+              ))}
+            </ul>
+
+            <MenuActions
+              quoteLabel={t("requestQuote")}
+              callLabel={t("call", { phone: PHONE_DISPLAY })}
+              onSelect={closeMenu}
+            />
           </div>
-        </div>
+        </>
       )}
     </header>
+  );
+};
+
+// Hover and pressed state for the mobile menu, tracked with pointer events and
+// exposed as data-hovered / data-pressed for styling. CSS is not enough here:
+// - :active is unreliable on touch screens (Chrome's touch mode and iOS Safari
+//   often never apply it while a finger is held down);
+// - :hover sticks after a tap on phones, and Tailwind's hover: only works on
+//   devices that report a mouse.
+// So hover follows a real mouse or pen only, and press follows any pointer.
+// A long press on a phone does not open the browser's link menu, so the
+// colour stays while the finger is held.
+const usePress = () => {
+  const [hovered, setHovered] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const pointerType = useRef("");
+  return {
+    "data-hovered": hovered ? "" : undefined,
+    "data-pressed": pressed ? "" : undefined,
+    onPointerEnter: (event: PointerEvent<HTMLElement>) => {
+      if (event.pointerType !== "touch") setHovered(true);
+    },
+    onPointerDown: (event: PointerEvent<HTMLElement>) => {
+      pointerType.current = event.pointerType;
+      setPressed(true);
+    },
+    onPointerUp: () => setPressed(false),
+    onPointerCancel: () => setPressed(false),
+    onPointerLeave: () => {
+      setHovered(false);
+      setPressed(false);
+    },
+    onContextMenu: (event: MouseEvent<HTMLElement>) => {
+      if (pointerType.current === "touch") event.preventDefault();
+    },
+  };
+};
+
+// Shared by the rows and buttons: no grey tap flash, no text selection or
+// iOS link preview on a long press.
+const PRESSABLE =
+  "select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]";
+
+// One menu link: 48px row with a › chevron. Hover and press show a rounded
+// highlight inside the row (Figma's "hover highlight"), so the divider stays
+// straight. Hover and press come from usePress.
+const MenuRow = ({
+  href,
+  label,
+  current,
+  onSelect,
+}: {
+  href: string;
+  label: string;
+  // The section in view: a faint highlight.
+  current: boolean;
+  onSelect: () => void;
+}) => {
+  const press = usePress();
+  return (
+    <Link
+      href={href}
+      onClick={onSelect}
+      aria-current={current ? "true" : undefined}
+      {...press}
+      className={`${PRESSABLE} group relative flex h-12 items-center gap-1 border-b-[0.5px] border-[#30445a] py-2.5 pr-2 pl-4 text-sm leading-4 font-bold text-white before:pointer-events-none before:absolute before:inset-0 before:rounded-[4px] before:transition-colors focus-visible:outline-2 focus-visible:outline-white aria-[current=true]:before:bg-white/5 data-hovered:before:bg-white/10 data-pressed:before:bg-white/15`}
+    >
+      <span className="relative min-w-0 flex-1">{label}</span>
+      <Image
+        src="/images/navbar/angle-right-small.svg"
+        alt=""
+        width={20}
+        height={20}
+        className="relative shrink-0 transition-transform group-data-hovered:translate-x-0.5 group-data-pressed:translate-x-0.5"
+      />
+    </Link>
+  );
+};
+
+// "Request a quote" and "Call", under the links.
+const MenuActions = ({
+  quoteLabel,
+  callLabel,
+  onSelect,
+}: {
+  quoteLabel: string;
+  callLabel: string;
+  onSelect: () => void;
+}) => {
+  const quotePress = usePress();
+  const callPress = usePress();
+  return (
+    <div className="mt-6 flex flex-col gap-2.5">
+      <Link
+        href={REQUEST_QUOTE_HREF}
+        onClick={onSelect}
+        {...quotePress}
+        className={`${MENU_BUTTON} ${PRESSABLE} bg-white text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] data-hovered:bg-[#eef4fb] data-pressed:bg-[#d6e4f5]`}
+      >
+        {quoteLabel}
+      </Link>
+      <a href={PHONE_HREF} {...callPress} className={`${MENU_BUTTON} ${PRESSABLE} group text-white`}>
+        {/* Figma's "glass" fill: #171717 added on top (plus-lighter). */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[#171717] mix-blend-plus-lighter transition-colors group-data-hovered:bg-[#2c2c2c] group-data-pressed:bg-[#383838]"
+        />
+        <Image
+          src="/images/navbar/phone.svg"
+          alt=""
+          width={20}
+          height={20}
+          className="relative shrink-0"
+        />
+        <span className="relative">{callLabel}</span>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_#30435c]"
+        />
+      </a>
+    </div>
   );
 };
 
@@ -179,7 +424,7 @@ const LanguageSwitch = ({
 const QuoteButton = ({ label }: { label: string }) => (
   <Link
     href={REQUEST_QUOTE_HREF}
-    className="flex h-[calc(36*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] transition-colors hover:bg-white"
+    className="lift flex h-[calc(36*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-white"
   >
     {label}
   </Link>

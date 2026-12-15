@@ -1,0 +1,29 @@
+{
+  "number": "05",
+  "title": "Latest news",
+  "subtitle": "As reported by Fresh News on 14 November 2026.",
+  "quote": "The first French-style property management company in Phnom Penh.",
+  "quoteSource": "__As described by Fresh News, 14 November 2026",
+  "article": {
+    "date": "11 November 2026",
+    "location": "Koh Pich, Phnom Penh",
+    "title": "Management partner of A-One Residences",
+    "body": "On 11 November 2026, at the official opening of A-One Residences, a 34-storey building on Koh Pich, Win Clean Property Management signed a memorandum of understanding as management partner: building management and maintenance, professional cleaning and security. Fresh News described WCPM as the first French-style property management company in Phnom Penh.",
+    "facts": {
+      "building": { "label": "Building", "value": "A-One Residences, 34 storeys" },
+      "scope": {
+        "label": "Scope",
+        "value": "Building management and maintenance, professional cleaning and security"
+      }
+    },
+    "readMore": "Read the article (Fresh News, in Khmer)"
+  },
+  "caption": "__Official opening of A-One Residences, Koh Pich, 11 November 2026.",
+  "photos": {
+    "ribbon": "Ribbon cutting at the official opening of A-One Residences",
+    "guests": "Guests at the official launch ceremony of A-One Residences"
+  },
+  "previousPhoto": "Previous photo",
+  "nextPhoto": "Next photo",
+  "showPhoto": "Show photo {{number}}"
+}

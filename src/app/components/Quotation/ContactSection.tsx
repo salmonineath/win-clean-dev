@@ -14,7 +14,8 @@ export function ContactSection() {
         >
             <div className="mx-auto max-w-[1240px]">
                 <SectionHeading />
-                <div id={SECTION_IDS.requestQuote} className="mt-6 xl:mt-14">
+                {/* Fades up when scrolled into view (src/app/motion.css). */}
+                <div id={SECTION_IDS.requestQuote} data-reveal="" className="mt-6 xl:mt-14">
                     <QuotationForm />
                 </div>
                 <div id={SECTION_IDS.contact} className="mt-[47px] xl:mt-32">
