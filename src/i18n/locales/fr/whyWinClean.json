@@ -1,0 +1,45 @@
+{
+  "number": "04",
+  "title": "Pourquoi choisir Win Clean ?",
+  "intro": "Le meilleur choix pour la qualité, la compréhension de vos besoins et le respect de vos attentes.",
+  "imageAlt": "Le monument de l'Indépendance et la statue de Norodom Sihanouk à Phnom Penh au coucher du soleil",
+  "reasons": {
+    "experience": {
+      "title": "40 ans d'expérience",
+      "description": "Du Groupe Gestipro en France à Phnom Penh."
+    },
+    "allInOne": {
+      "title": "Tout-en-un",
+      "description": "Nettoyage, sécurité, maintenance et gestion immobilière."
+    },
+    "quality": {
+      "title": "Une qualité que vous pouvez vérifier",
+      "description": "Des équipes formées et encadrées, avec des contrôles qualité réguliers."
+    },
+    "listen": {
+      "title": "À votre écoute",
+      "description": "Nous comprenons vos besoins et répondons à vos attentes."
+    }
+  },
+  "howWeWork": {
+    "eyebrow": "Notre méthode de travail",
+    "steps": {
+      "quote": {
+        "title": "Demander un devis",
+        "description": "Présentez-nous votre bâtiment et vos besoins."
+      },
+      "visit": {
+        "title": "Visite sur site",
+        "description": "Nous visitons votre site pour comprendre les espaces concernés et vos attentes."
+      },
+      "proposal": {
+        "title": "Proposition",
+        "description": "Vous recevez une proposition claire détaillant les prestations, le calendrier et les tarifs."
+      },
+      "start": {
+        "title": "Démarrage et suivi",
+        "description": "Notre équipe commence les prestations. Votre interlocuteur assure le suivi avec vous."
+      }
+    }
+  }
+}

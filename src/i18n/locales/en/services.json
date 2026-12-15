@@ -1,0 +1,38 @@
+{
+  "number": "02",
+  "title": "Our services",
+  "intro": "Five services, all in one company.",
+  "introSecondary": "Recurring contracts, and one-time jobs when needed.",
+  "items": {
+    "cleaning": {
+      "title": "Cleaning",
+      "description": "Daily and periodic cleaning of all surfaces: lobbies, corridors, offices, rooms, car parks and shared areas.",
+      "imageAlt": "A cleaned hotel lobby with marble floors and seating",
+      "tags": ["Lobbies", "Corridors", "Offices and rooms", "Car parks", "Shared areas"]
+    },
+    "windows": {
+      "title": "Window cleaning",
+      "description": "Windows, glass doors and glass walls, inside and out.",
+      "imageAlt": "The glass facade of an office tower against a blue sky",
+      "tags": ["Windows", "Glass doors", "Glass walls", "Inside and out"]
+    },
+    "security": {
+      "title": "Security and guarding",
+      "description": "Trained guards for entrances, lobbies, car parks and patrols.",
+      "imageAlt": "A building entrance hall with a reception desk",
+      "tags": ["Entrances", "Lobbies", "Car parks", "Patrols"]
+    },
+    "maintenance": {
+      "title": "Maintenance work",
+      "description": "Day-to-day maintenance and small repairs, so that everything keeps working.",
+      "imageAlt": "A well-kept lift lobby with marble walls",
+      "tags": ["Day-to-day maintenance", "Small repairs"]
+    },
+    "propertyManagement": {
+      "title": "Property management",
+      "description": "Lobby and reception management, with hostesses, for residential and office buildings.",
+      "imageAlt": "A residential building lounge and reception area",
+      "tags": ["Lobby management", "Reception", "Hostesses"]
+    }
+  }
+}

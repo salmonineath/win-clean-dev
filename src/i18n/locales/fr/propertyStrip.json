@@ -1,0 +1,10 @@
+{
+  "title": "Quel type de bien ?",
+  "subtitle": "Sélectionnez un type de bien pour commencer votre demande de devis.",
+  "options": {
+    "residential": "Copropriété ou immeuble résidentiel",
+    "office": "Bureau",
+    "hotel": "Hôtel",
+    "football-stadium": "Stades de football"
+  }
+}

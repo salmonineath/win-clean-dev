@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Animations and hover effects (plain CSS), see the notes at its top. */
+@import "./motion.css";
 
 :root {
   --background: #ffffff;
@@ -23,4 +25,53 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Design scale for the header and hero. The Figma frame is 1440px wide, so
+   one design pixel is var(--u): 1px up to 1440px, then it grows with the
+   window (capped at 1.5px) so wide screens keep the same proportions. */
+:root {
+  --u: 1px;
+  /* Mobile header from the Figma mobile navbar; desktop is 72 design px. */
+  --header-h: 60.784px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: calc(72 * var(--u));
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --u: min(calc(100vw / 1440), 1.5px);
+  }
+}
+
+/* In-page anchors: leave room for the sticky navbar, and scroll smoothly
+   unless the user prefers reduced motion. */
+html {
+  scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Khmer uses Kantumruy Pro, as in the Khmer Figma pages. Components set
+   lang="km" when Khmer is selected. Unlayered, so it wins over a font-[...]
+   utility on the same element; children inherit it, but a child can still
+   opt back into Inter (e.g. numbers, which Figma keeps in Inter). */
+[lang="km"] {
+  font-family: var(--font-kantumruy), var(--font-inter), sans-serif;
+}
+
+/* "Print summary" on the quotation success screen: print only the summary
+   (rendered straight into <body> with .print-area), not the whole page. */
+@media print {
+  body:has(> .print-area) > :not(.print-area) {
+    display: none !important;
+  }
 }

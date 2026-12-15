@@ -1,0 +1,27 @@
+{
+  "number": "03",
+  "title": "Secteurs et types de bâtiments",
+  "intro": "Nous intervenons dans les copropriétés, les immeubles résidentiels, les bureaux, les hôtels et les stades de Phnom Penh.",
+  "items": {
+    "residential": {
+      "title": "Copropriétés et immeubles résidentiels",
+      "description": "Des halls, couloirs, ascenseurs et espaces communs propres et sécurisés au quotidien.",
+      "imageAlt": "Des tours résidentielles illuminées de nuit au bord du fleuve"
+    },
+    "offices": {
+      "title": "Bureaux",
+      "description": "Des espaces de travail, salles de réunion et espaces d'accueil prêts à recevoir vos équipes chaque matin.",
+      "imageAlt": "Vue aérienne du centre de Phnom Penh et de ses immeubles de bureaux"
+    },
+    "hotels": {
+      "title": "Hôtels",
+      "description": "Des chambres, couloirs et espaces publics entretenus selon les standards de votre hôtel.",
+      "imageAlt": "Une piscine d'hôtel bordée de transats et de parasols au crépuscule"
+    },
+    "stadiums": {
+      "title": "Stades de football",
+      "description": "Sièges, tribunes, couloirs et installations, avant et après chaque match.",
+      "imageAlt": "La façade d'entrée d'un stade de football à Phnom Penh"
+    }
+  }
+}
