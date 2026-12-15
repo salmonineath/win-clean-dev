@@ -9,8 +9,9 @@
     "whyWinClean": "ហេតុអ្វី Win Clean",
     "contact": "ទំនាក់ទំនង"
   },
-  "requestQuote": "ស្នើសុំតម្លៃ",
+  "requestQuote": "សុំតម្លៃសេវាកម្ម",
   "language": "ភាសា",
   "openMenu": "បើកម៉ឺនុយ",
-  "closeMenu": "បិទម៉ឺនុយ"
+  "closeMenu": "បិទម៉ឺនុយ",
+  "call": "ហៅទូរសព្ទ {{phone}}"
 }

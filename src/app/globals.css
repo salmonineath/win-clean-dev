@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Animations and hover effects (plain CSS), see the notes at its top. */
+@import "./motion.css";
 
 :root {
   --background: #ffffff;
@@ -30,7 +32,14 @@ body {
    window (capped at 1.5px) so wide screens keep the same proportions. */
 :root {
   --u: 1px;
-  --header-h: calc(88 * var(--u));
+  /* Mobile header from the Figma mobile navbar; desktop is 72 design px. */
+  --header-h: 60.784px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: calc(72 * var(--u));
+  }
 }
 
 @media (min-width: 1440px) {

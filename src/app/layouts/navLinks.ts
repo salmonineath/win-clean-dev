@@ -22,3 +22,7 @@ export const NAV_LINKS = [
   { key: "links.whyWinClean", href: `#${SECTION_IDS.whyWinClean}` },
   { key: "links.contact", href: `#${SECTION_IDS.contact}` },
 ] as const;
+
+// Company phone, shown in the mobile menu.
+export const PHONE_DISPLAY = "012 217 312";
+export const PHONE_HREF = "tel:+85512217312";

@@ -82,7 +82,7 @@ const ServicesStep = ({ data, onChange, showError }: ServicesStepProps) => {
                 })}
             </div>
             {hasError && (
-                <p id={SERVICES_ERROR_ID} role="alert" className="mt-1.5 text-sm leading-5 text-[#D92D20]">
+                <p id={SERVICES_ERROR_ID} role="alert" className="field-error mt-1.5 text-sm leading-5 text-[#D92D20]">
                     {t("form.errors.servicesRequired")}
                 </p>
             )}

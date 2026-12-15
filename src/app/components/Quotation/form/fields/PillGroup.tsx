@@ -94,7 +94,7 @@ const PillGroup = ({
                 })}
             </div>
             {error && (
-                <p id={errorId} role="alert" className="mt-1.5 text-sm leading-5 text-[#D92D20]">
+                <p id={errorId} role="alert" className="field-error mt-1.5 text-sm leading-5 text-[#D92D20]">
                     {error}
                 </p>
             )}

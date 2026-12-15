@@ -58,6 +58,10 @@ type SendErrorReason = Extract<SendQuotationResult, { ok: false }>["reason"];
 const QuotationForm = () => {
     const { t, language } = useContactText();
     const [step, setStep] = useState(1);
+    // Which way the visitor last moved through the steps: the new step slides
+    // in from that side (data-step-enter in src/app/motion.css). Null until the
+    // first move, so nothing slides when the page (or a saved draft) loads.
+    const [direction, setDirection] = useState<"next" | "back" | null>(null);
     const [maxReachedStep, setMaxReachedStep] = useState(1);
     const [data, setData] = useState<QuotationData>(INITIAL_DATA);
 
@@ -103,6 +107,12 @@ const QuotationForm = () => {
         document.getElementById(RESULT_HEADING_ID)?.focus({ preventScroll: true });
     }, [resultScreen]);
 
+    /** Shows a step, sliding it in from the right when moving forward, from the left when going back. */
+    const showStep = (target: number) => {
+        if (target !== step) setDirection(target > step ? "next" : "back");
+        setStep(target);
+    };
+
     const updateData = (patch: Partial<QuotationData>) => setData((prev) => ({ ...prev, ...patch }));
 
     const detailsErrors = validateDetails(data);
@@ -121,7 +131,7 @@ const QuotationForm = () => {
     /** Shows the step 1 errors and focuses the first field with a problem. */
     const revealPropertyErrors = () => {
         setShowPropertyErrors(true);
-        setStep(PROPERTY_STEP);
+        showStep(PROPERTY_STEP);
         const firstInvalid = PROPERTY_FIELDS.find((field) => propertyErrors[field]);
         if (firstInvalid) {
             requestAnimationFrame(() => document.getElementById(PROPERTY_FIELD_IDS[firstInvalid])?.focus());
@@ -135,7 +145,7 @@ const QuotationForm = () => {
     /** Shows the step 2 errors and focuses the first unanswered question. */
     const revealServicesError = () => {
         setShowServicesError(true);
-        setStep(SERVICES_STEP);
+        showStep(SERVICES_STEP);
         const firstInvalid = hasServices ? 'input[name="contractType"]' : 'input[name="services"]';
         requestAnimationFrame(() => document.querySelector<HTMLInputElement>(firstInvalid)?.focus());
     };
@@ -143,7 +153,7 @@ const QuotationForm = () => {
     /** Shows every step 3 error and moves focus to the first invalid field. */
     const revealDetailsErrors = () => {
         setShowDetailsErrors(true);
-        setStep(DETAILS_STEP);
+        showStep(DETAILS_STEP);
         const firstInvalid = DETAILS_FIELDS.find((field) => detailsErrors[field]);
         if (firstInvalid) {
             // Wait a frame so step 3 is rendered if we just switched to it.
@@ -165,7 +175,7 @@ const QuotationForm = () => {
             revealDetailsErrors();
             return;
         }
-        setStep(target);
+        showStep(target);
         setMaxReachedStep((max) => Math.max(max, target));
     };
 
@@ -205,6 +215,7 @@ const QuotationForm = () => {
         setDraftRestored(false);
         setData(INITIAL_DATA);
         setStep(1);
+        setDirection(null);
         setMaxReachedStep(1);
         setShowPropertyErrors(false);
         setShowServicesError(false);
@@ -276,26 +287,29 @@ const QuotationForm = () => {
                 {draftRestored && !isReview && (
                     <DraftBanner onClear={startOver} onDismiss={() => setDraftRestored(false)} />
                 )}
-                {step === 1 && (
-                    <PropertyStep
-                        data={data}
-                        onChange={updateData}
-                        errors={propertyErrors}
-                        showAllErrors={showPropertyErrors}
-                    />
-                )}
-                {step === 2 && (
-                    <ServicesStep data={data} onChange={updateData} showError={showServicesError} />
-                )}
-                {step === 3 && (
-                    <DetailsStep
-                        data={data}
-                        onChange={updateData}
-                        errors={detailsErrors}
-                        showAllErrors={showDetailsErrors}
-                    />
-                )}
-                {step === 4 && <ReviewStep data={data} onEdit={setStep} />}
+                {/* Keyed by step, so each new step mounts and plays its slide. */}
+                <div key={step} data-step-enter={direction ?? undefined}>
+                    {step === 1 && (
+                        <PropertyStep
+                            data={data}
+                            onChange={updateData}
+                            errors={propertyErrors}
+                            showAllErrors={showPropertyErrors}
+                        />
+                    )}
+                    {step === 2 && (
+                        <ServicesStep data={data} onChange={updateData} showError={showServicesError} />
+                    )}
+                    {step === 3 && (
+                        <DetailsStep
+                            data={data}
+                            onChange={updateData}
+                            errors={detailsErrors}
+                            showAllErrors={showDetailsErrors}
+                        />
+                    )}
+                    {step === 4 && <ReviewStep data={data} onEdit={showStep} />}
+                </div>
             </div>
 
             <div className={`flex gap-2 ${SPACING[step].buttons}`}>
@@ -303,8 +317,8 @@ const QuotationForm = () => {
                     <button
                         type="button"
                         disabled={sending}
-                        onClick={() => setStep((current) => current - 1)}
-                        className="flex h-9 min-w-[89px] shrink-0 items-center justify-center gap-2 px-[15px] whitespace-nowrap xl:px-0 rounded-[2px] bg-white text-sm text-[#2565B3] xl:h-[52px] xl:w-[230px] xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)]"
+                        onClick={() => showStep(step - 1)}
+                        className="lift flex h-9 min-w-[89px] shrink-0 items-center justify-center gap-2 px-[15px] whitespace-nowrap xl:px-0 rounded-[2px] bg-white text-sm text-[#2565B3] xl:h-[52px] xl:w-[230px] xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1)]"
                     >
                         <ArrowLeftIcon className="size-5" />
                         <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">{t("form.back")}</span>
@@ -320,7 +334,7 @@ const QuotationForm = () => {
                               ? NEXT_ENABLED_BG_WITH_BACK
                               : NEXT_ENABLED_BG,
                     }}
-                    className="flex h-9 flex-1 items-center justify-center gap-2 rounded-[2px] text-sm text-white xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] disabled:cursor-not-allowed disabled:opacity-50 max-xl:disabled:bg-[#FBFBFB] max-xl:disabled:bg-none! max-xl:disabled:text-[#2565B3] xl:h-[52px]"
+                    className="lift flex h-9 flex-1 items-center justify-center gap-2 rounded-[2px] text-sm text-white xl:text-lg shadow-[0_1px_8px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.1),inset_0_0_0_1px_rgba(255,255,255,0.12)] disabled:cursor-not-allowed disabled:opacity-50 max-xl:disabled:bg-[#FBFBFB] max-xl:disabled:bg-none! max-xl:disabled:text-[#2565B3] xl:h-[52px]"
                 >
                     {isReview ? (sending ? t("form.sending") : t("form.sendRequest")) : t("form.next")}
                     {!sending && <ArrowRightIcon className="size-5" />}

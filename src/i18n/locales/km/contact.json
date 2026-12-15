@@ -15,9 +15,11 @@
     "siteVisitValue": "ក្រុមលក់ផ្នែកបច្ចេកទេសរបស់យើងនឹងចុះពិនិត្យទីតាំង។",
     "contractType": "ប្រភេទកិច្ចសន្យា",
     "contractTypeValue": "កិច្ចសន្យាសម្រាប់សេវាជាប្រចាំ ឬសេវាម្ដងម្កាលតាមតម្រូវការ។",
-    "requestQuote": "សាកសួរតម្លៃ",
+    "requestQuote": "សុំតម្លៃសេវាកម្ម",
     "call": "ទំនាក់ទំនងទៅ {{phone}}",
-    "imageAlt": "ច្រកចូលការិយាល័យ Win Clean Property Management"
+    "imageAlt": "ច្រកចូលការិយាល័យ Win Clean Property Management",
+    "pauseVideo": "ផ្អាកវីដេអូ",
+    "playVideo": "ចាក់វីដេអូ"
   },
   "form": {
     "stepOf": "ជំហានទី {{step}} នៃ {{total}}",

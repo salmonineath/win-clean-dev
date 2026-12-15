@@ -17,7 +17,9 @@
     "contractTypeValue": "Recurring contracts, and one-time jobs when needed.",
     "requestQuote": "Request a quote",
     "call": "Call {{phone}}",
-    "imageAlt": "Win Clean Property Management office entrance"
+    "imageAlt": "Win Clean Property Management office entrance",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video"
   },
   "form": {
     "stepOf": "Step {{step}} of {{total}}",

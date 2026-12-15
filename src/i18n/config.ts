@@ -21,6 +21,8 @@ import enWhyWinClean from "./locales/en/whyWinClean.json";
 import kmWhyWinClean from "./locales/km/whyWinClean.json";
 import enQuoteBanner from "./locales/en/quoteBanner.json";
 import kmQuoteBanner from "./locales/km/quoteBanner.json";
+import enLatestNews from "./locales/en/latestNews.json";
+import kmLatestNews from "./locales/km/latestNews.json";
 
 export const SUPPORTED_LANGUAGES = ["en", "km"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
@@ -29,8 +31,8 @@ export const DEFAULT_LANGUAGE: Language = "en";
 export const LANGUAGE_STORAGE_KEY = "winclean-language";
 
 export const resources = {
-  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip, about: enAbout, services: enServices, industries: enIndustries, whyWinClean: enWhyWinClean, quoteBanner: enQuoteBanner, contact: enContact },
-  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip, about: kmAbout, services: kmServices, industries: kmIndustries, whyWinClean: kmWhyWinClean, quoteBanner: kmQuoteBanner, contact: kmContact },
+  en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip, about: enAbout, services: enServices, industries: enIndustries, whyWinClean: enWhyWinClean, quoteBanner: enQuoteBanner, latestNews: enLatestNews, contact: enContact },
+  km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip, about: kmAbout, services: kmServices, industries: kmIndustries, whyWinClean: kmWhyWinClean, quoteBanner: kmQuoteBanner, latestNews: kmLatestNews, contact: kmContact },
 } as const;
 
 export const isSupportedLanguage = (value: unknown): value is Language =>
@@ -44,7 +46,7 @@ if (!i18n.isInitialized) {
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
-    ns: ["navbar", "footer", "hero", "propertyStrip", "about", "services", "industries", "whyWinClean", "quoteBanner", "contact"],
+    ns: ["navbar", "footer", "hero", "propertyStrip", "about", "services", "industries", "whyWinClean", "quoteBanner", "latestNews", "contact"],
     defaultNS: "navbar",
     // Resources are bundled, so initialise synchronously.
     initAsync: false,

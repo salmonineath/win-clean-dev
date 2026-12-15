@@ -12,5 +12,6 @@
   "requestQuote": "Request a quote",
   "language": "Language",
   "openMenu": "Open menu",
-  "closeMenu": "Close menu"
+  "closeMenu": "Close menu",
+  "call": "Call {{phone}}"
 }
