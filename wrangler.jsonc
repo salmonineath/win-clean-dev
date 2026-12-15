@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Cloudflare Images binding: used by next/image to resize photos on the fly.
+  "images": { "binding": "IMAGES" },
 
   // First deployment is reachable on workers.dev only. Preview URLs stay off so there is a
   // single public address. The custom domain is attached later in the Cloudflare dashboard.
