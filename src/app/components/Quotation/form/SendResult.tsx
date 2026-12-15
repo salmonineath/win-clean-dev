@@ -12,7 +12,7 @@ import {
     PrinterIcon,
 } from "./icons";
 import { useContactText } from "../useContactText";
-// import ReviewStep from "./steps/ReviewStep";
+import ReviewStep from "./steps/ReviewStep";
 
 export const PHONE_DISPLAY = "012 217 312";
 const PHONE_HREF = "tel:012217312";
@@ -77,7 +77,7 @@ const PrintSummary = ({ data }: { data: QuotationData }) => {
             <p className="mt-2 mb-6 text-sm leading-5 text-[#535862]">
                 {t("result.printText", { date, phone: PHONE_DISPLAY })}
             </p>
-            {/* <ReviewStep data={data} /> */}
+            <ReviewStep data={data} />
         </div>,
         document.body,
     );
