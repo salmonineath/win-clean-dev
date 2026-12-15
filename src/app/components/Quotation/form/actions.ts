@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import nodemailer, { type Transporter } from "nodemailer";
+import { isCloudflareWorker, sendMail } from "@/lib/mailer";
 import { buildQuotationEmail } from "../email/quotationEmail";
 import { parseQuotation } from "./parseQuotation";
 
@@ -29,26 +29,6 @@ const isRateLimited = (key: string) => {
     return false;
 };
 
-let transporter: Transporter | null = null;
-
-/** SMTP connection (e.g. Gmail), created once from the SMTP_* values in .env. */
-const getTransporter = () => {
-    const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASSWORD } = process.env;
-    if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD) {
-        throw new Error("SMTP settings are missing in .env");
-    }
-    transporter ??= nodemailer.createTransport({
-        host: SMTP_HOST,
-        port: Number(SMTP_PORT),
-        secure: SMTP_SECURE === "true",
-        connectionTimeout: 30_000,
-        greetingTimeout: 30_000,
-        socketTimeout: 60_000,
-        auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
-    });
-    return transporter;
-};
-
 /**
  * Emails a quotation request to the Win Clean team (QUOTE_TO_EMAIL).
  * `honeypot` carries the value of the hidden spam trap field.
@@ -64,7 +44,12 @@ export async function sendQuotationRequest(input: unknown, honeypot: string): Pr
     if (!data) return { ok: false, reason: "invalid" };
 
     const requestHeaders = await headers();
-    const visitor = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    // On Cloudflare the real visitor address is in cf-connecting-ip. Anywhere else that header can be
+    // set by the visitor, so it is only read there.
+    const visitor =
+        (isCloudflareWorker() ? requestHeaders.get("cf-connecting-ip") : null) ||
+        requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        "unknown";
     if (isRateLimited(visitor)) return { ok: false, reason: "rate-limited" };
 
     const { SMTP_FROM, QUOTE_TO_EMAIL } = process.env;
@@ -75,7 +60,7 @@ export async function sendQuotationRequest(input: unknown, honeypot: string): Pr
 
     try {
         const { subject, html, text } = buildQuotationEmail(data, new Date());
-        await getTransporter().sendMail({
+        await sendMail({
             from: SMTP_FROM,
             to: QUOTE_TO_EMAIL,
             replyTo: { name: data.fullName, address: data.email },
