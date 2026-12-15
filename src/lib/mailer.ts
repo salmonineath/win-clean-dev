@@ -100,7 +100,7 @@ const sendWithWorkerMailer = async (message: MailMessage) => {
     if (message.replyTo && !replyAddress) throw new Error("Invalid reply-to address");
     const replyName = message.replyTo?.name ? cleanHeaderText(message.replyTo.name) : "";
 
-    const { WorkerMailer } = await import("worker-mailer");
+    const { WorkerMailer } = await import("worker-mailer/dist/index.mjs");
     const mailer = await WorkerMailer.connect({
         host: settings.host,
         port: settings.port,
