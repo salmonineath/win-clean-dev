@@ -16,8 +16,10 @@ import {
 // Numbers stay in Inter in the Khmer design too (see globals.css).
 const NUMBER_FONT = "font-[family-name:var(--font-inter)]";
 
-// Link to the Fresh News article. Set it to show "Read the article" as a link.
-const ARTICLE_URL: string | null = null;
+// The Fresh News article (in Khmer), opened in a new tab by "Read the article".
+// Set to null to show that line as plain text instead.
+const ARTICLE_URL: string | null =
+  "https://m.freshnews.com.kh/localnews/447687-2026-11-14-18-03-56-401";
 
 const PHOTOS = [
   { key: "ribbon", src: "/images/latest-news/ribbon-cutting.png" },
@@ -264,7 +266,7 @@ export const LatestNewsSection = () => {
                   href={ARTICLE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-4 transition-opacity hover:opacity-80"
+                  className="group flex items-start gap-4 rounded-[2px] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {readMore}
                 </a>
