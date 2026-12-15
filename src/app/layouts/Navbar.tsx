@@ -424,14 +424,14 @@ const LanguageSwitch = ({
   useEffect(() => {
     if (!open) return;
     // Focus the current language, so the keyboard starts from there.
-    listRef.current?.querySelector<HTMLButtonElement>("[aria-current]")?.focus();
+    listRef.current?.querySelector<HTMLButtonElement>("[aria-current]")?.focus({ preventScroll: true });
     const onPointerDown = (event: globalThis.PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        buttonRef.current?.focus();
+        buttonRef.current?.focus({ preventScroll: true });
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -448,12 +448,12 @@ const LanguageSwitch = ({
     const items = [...(listRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
     const index = items.indexOf(document.activeElement as HTMLButtonElement);
     const step = event.key === "ArrowDown" ? 1 : -1;
-    items[(index + step + items.length) % items.length]?.focus();
+    items[(index + step + items.length) % items.length]?.focus({ preventScroll: true });
   };
 
   const choose = (value: Language) => {
     setOpen(false);
-    buttonRef.current?.focus();
+    buttonRef.current?.focus({ preventScroll: true });
     if (value !== language) onChange(value);
   };
 
@@ -527,10 +527,12 @@ const LanguageSwitch = ({
   );
 };
 
+// min-w: never narrower than the English (Figma) button, so a shorter
+// translation (Khmer) doesn't pull the language button and the links sideways.
 const QuoteButton = ({ label }: { label: string }) => (
   <Link
     href={REQUEST_QUOTE_HREF}
-    className="lift flex h-[calc(36*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-white"
+    className="lift flex h-[calc(36*var(--u))] min-w-[calc(137*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-white"
   >
     {label}
   </Link>

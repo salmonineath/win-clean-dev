@@ -44,7 +44,10 @@ const IndustryCard = ({ title, description, image, imageAlt, tinted, delay }: In
     data-reveal-group=""
     style={{ "--delay": `${delay + 0.2}s` } as CSSProperties}
     className="group lift [--lift:4px] flex h-[463px] w-full flex-col gap-6 overflow-hidden sm:w-[600px] sm:max-w-full sm:gap-8 sm:rounded-2xl">
-    <div className="relative min-h-0 w-full flex-1 overflow-hidden">
+    {/* From 640px the photo keeps its Figma height (327px) whatever the
+        language: a shorter translation leaves space under the text instead
+        of making the photo taller. It only gives way if a text runs longer. */}
+    <div className="relative min-h-0 w-full flex-1 overflow-hidden sm:flex-[0_1_327px]">
       <PhotoReveal plate="#0c1828" delay={delay}>
         <Image
           src={image}

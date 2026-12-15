@@ -114,7 +114,9 @@ export const HeroSection = () => {
               className="hero-rise flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[calc(24*var(--u))]">
               <Link
                 href={REQUEST_QUOTE_HREF}
-                className={`${BUTTON_BASE} group bg-white text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-[#eef4fb]`}
+                // Never narrower than the English (Figma) button, so a shorter
+                // translation doesn't move the button next to it.
+                className={`${BUTTON_BASE} group bg-white text-[#2565b3] sm:min-w-[calc(210*var(--u))] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-[#eef4fb]`}
               >
                 {t("requestQuote")}
                 <Image
@@ -126,7 +128,7 @@ export const HeroSection = () => {
                 />
               </Link>
 
-              <Link href={SERVICES_HREF} className={`${BUTTON_BASE} group text-white`}>
+              <Link href={SERVICES_HREF} className={`${BUTTON_BASE} group text-white sm:min-w-[calc(151*var(--u))]`}>
                 {/* Figma's glass fill is #171717 added (plus-lighter) to the blue
                     panel. The panel is a flat #1a5192, so the result is the
                     flat colour #3168a9 (#4077b8 for the #262626 hover). It is
