@@ -53,6 +53,8 @@ variables:
       files: [pnpm-lock.yaml]
     paths: [.pnpm-store/]
   before_script:
+    # pnpm 12 verifies HTTPS with the system CA store; the -slim image may not ship it (npm uses Node's bundled roots).
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates
     - npm install --global pnpm@$PNPM_VERSION
     - pnpm config set store-dir "$CI_PROJECT_DIR/.pnpm-store"
     - pnpm install --frozen-lockfile     # fails if package.json and pnpm-lock.yaml disagree
