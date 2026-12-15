@@ -168,16 +168,8 @@
   },
   "locationPrefix": "Phnom Penh, ",
   "result": {
-    "successTitle": "Thank you.",
-    "successText": "Your request has been recorded. A member of our technical sales team will contact you to arrange a site visit.",
-    "whatHappensNext": "What happens next",
-    "done": "Done: ",
-    "process": {
-      "1": "Request a quotation, online or by phone",
-      "2": "Site visit by our technical sales team",
-      "3": "Proposal with scope, schedule and price",
-      "4": "Start, with regular quality checks"
-    },
+    "successTitle": "Request a quotation, online or by phone",
+    "successText": "Thank you. Our team will contact you to arrange a site visit.",
     "newRequest": "New request",
     "printSummary": "Print summary",
     "call": "Call {{phone}}",
