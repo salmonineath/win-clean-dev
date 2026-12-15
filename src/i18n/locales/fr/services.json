@@ -1,0 +1,61 @@
+{
+  "number": "02",
+  "title": "Nos services",
+  "intro": "Cinq services réunis au sein d'une seule entreprise.",
+  "introSecondary": "Contrats réguliers et interventions ponctuelles selon vos besoins.",
+  "items": {
+    "cleaning": {
+      "title": "Nettoyage",
+      "description": "Nettoyage quotidien et périodique de toutes les surfaces : halls, couloirs, bureaux, chambres, parkings et espaces communs.",
+      "imageAlt": "Un hall d'hôtel propre avec un sol en marbre et des espaces d'assise",
+      "tags": [
+        "Halls",
+        "Couloirs",
+        "Bureaux et chambres",
+        "Parkings",
+        "Espaces communs"
+      ]
+    },
+    "windows": {
+      "title": "Nettoyage des vitres",
+      "description": "Vitres, portes vitrées et parois vitrées, à l'intérieur comme à l'extérieur.",
+      "imageAlt": "La façade vitrée d'une tour de bureaux sur fond de ciel bleu",
+      "tags": [
+        "Vitres",
+        "Portes vitrées",
+        "Parois vitrées",
+        "Intérieur et extérieur"
+      ]
+    },
+    "security": {
+      "title": "Sécurité et gardiennage",
+      "description": "Agents de sécurité formés pour surveiller les entrées, les halls et les parkings, et effectuer des rondes.",
+      "imageAlt": "Un hall d'entrée d'immeuble avec un comptoir d'accueil",
+      "tags": [
+        "Entrées",
+        "Halls",
+        "Parkings",
+        "Rondes"
+      ]
+    },
+    "maintenance": {
+      "title": "Travaux de maintenance",
+      "description": "Entretien quotidien et petites réparations pour assurer le bon fonctionnement de vos installations.",
+      "imageAlt": "Un hall d'ascenseurs bien entretenu avec des murs en marbre",
+      "tags": [
+        "Entretien quotidien",
+        "Petites réparations"
+      ]
+    },
+    "propertyManagement": {
+      "title": "Gestion immobilière",
+      "description": "Gestion des halls et des espaces d'accueil, avec des hôtesses, pour les immeubles résidentiels et de bureaux.",
+      "imageAlt": "Un salon et un espace d'accueil dans un immeuble résidentiel",
+      "tags": [
+        "Gestion des halls",
+        "Accueil",
+        "Hôtesses d'accueil"
+      ]
+    }
+  }
+}

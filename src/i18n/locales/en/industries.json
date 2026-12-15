@@ -1,0 +1,27 @@
+{
+  "number": "03",
+  "title": "Industries and properties served",
+  "intro": "We work with condominiums and residential buildings, offices, hotels and stadiums in Phnom Penh.",
+  "items": {
+    "residential": {
+      "title": "Condominiums and residential buildings",
+      "description": "Lobbies, corridors, lifts and shared areas, clean and secure every day.",
+      "imageAlt": "Residential towers lit up at night beside the river"
+    },
+    "offices": {
+      "title": "Offices",
+      "description": "Workspaces, meeting rooms and reception, ready for your team every morning.",
+      "imageAlt": "Aerial view of central Phnom Penh and its office buildings"
+    },
+    "hotels": {
+      "title": "Hotels",
+      "description": "Rooms, corridors and public areas, kept to your hotel's standards.",
+      "imageAlt": "A hotel pool lined with sun loungers and parasols at dusk"
+    },
+    "stadiums": {
+      "title": "Football stadiums",
+      "description": "Seats, stands, corridors and facilities, before and after each match.",
+      "imageAlt": "The entrance facade of a football stadium in Phnom Penh"
+    }
+  }
+}

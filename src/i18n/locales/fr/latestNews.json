@@ -1,0 +1,32 @@
+{
+  "number": "05",
+  "title": "Dernières actualités",
+  "subtitle": "Comme rapporté par Fresh News le 14 novembre 2026.",
+  "quote": "La première entreprise de gestion immobilière à la française à Phnom Penh.",
+  "quoteSource": "__Selon Fresh News, le 14 novembre 2026",
+  "article": {
+    "date": "11 novembre 2026",
+    "location": "Koh Pich, Phnom Penh",
+    "title": "Partenaire de gestion d'A-One Residences",
+    "body": "Le 11 novembre 2026, lors de l'inauguration officielle d'A-One Residences, un immeuble de 34 étages à Koh Pich, Win Clean Property Management a signé un protocole d'accord en tant que partenaire de gestion : gestion et maintenance du bâtiment, nettoyage professionnel et sécurité. Fresh News a présenté WCPM comme la première entreprise de gestion immobilière à la française à Phnom Penh.",
+    "facts": {
+      "building": {
+        "label": "Bâtiment",
+        "value": "A-One Residences, 34 étages"
+      },
+      "scope": {
+        "label": "Périmètre des prestations",
+        "value": "Gestion et maintenance du bâtiment, nettoyage professionnel et sécurité"
+      }
+    },
+    "readMore": "Lire l'article (Fresh News, en khmer)"
+  },
+  "caption": "__Inauguration officielle d'A-One Residences, Koh Pich, le 11 novembre 2026.",
+  "photos": {
+    "ribbon": "Cérémonie de coupure du ruban lors de l'inauguration officielle d'A-One Residences",
+    "guests": "Les invités lors de la cérémonie d'inauguration officielle d'A-One Residences"
+  },
+  "previousPhoto": "Photo précédente",
+  "nextPhoto": "Photo suivante",
+  "showPhoto": "Afficher la photo {{number}}"
+}

@@ -1,0 +1,189 @@
+{
+  "heading": {
+    "title": "Coordonnées",
+    "intro": "Nos bureaux se trouvent rue 154, à Daun Penh, au centre de Phnom Penh."
+  },
+  "office": {
+    "getInTouch": "CONTACTEZ-NOUS",
+    "preferToTalk": "Vous préférez nous parler ?",
+    "address": "Adresse",
+    "addressValue": "N° 90G, rue 154, village 10, Sangkat Boeung Raing, Khan Daun Penh, Phnom Penh",
+    "openInMaps": "Ouvrir dans Google Maps",
+    "email": "E-mail",
+    "emailValue": "contact@wincleanproperty.com",
+    "siteVisit": "Visite sur site",
+    "siteVisitValue": "Une visite sur site par notre équipe technico-commerciale.",
+    "contractType": "Type de contrat",
+    "contractTypeValue": "Contrats réguliers et interventions ponctuelles selon vos besoins.",
+    "requestQuote": "Demander un devis",
+    "call": "Appeler le {{phone}}",
+    "imageAlt": "Entrée des bureaux de Win Clean Property Management",
+    "pauseVideo": "Mettre la vidéo en pause",
+    "playVideo": "Lire la vidéo"
+  },
+  "form": {
+    "stepOf": "Étape {{step}} sur {{total}}",
+    "steps": {
+      "1": "Votre bien",
+      "2": "Services",
+      "3": "Vos coordonnées",
+      "4": "Vérification"
+    },
+    "stepsShort": {
+      "1": "Votre bien",
+      "2": "Services",
+      "3": "Vos coordonnées",
+      "4": "Vérification"
+    },
+    "back": "Retour",
+    "next": "Suivant",
+    "sendRequest": "Envoyer la demande",
+    "sending": "Envoi en cours…",
+    "property": {
+      "type": "Type de bien",
+      "location": "Emplacement du bien",
+      "locationPlaceholder": "Quartier, ville ou adresse",
+      "selectLocation": "Sélectionnez un emplacement",
+      "floors": "Nombre d'étages",
+      "floorsPlaceholder": "Ex. : 1, 2...",
+      "area": "Surface approximative (m²)",
+      "areaPlaceholder": "Ex. : 200"
+    },
+    "services": {
+      "required": "Services souhaités",
+      "contractType": "Type de contrat",
+      "desiredStart": "Date de démarrage souhaitée (facultatif)"
+    },
+    "details": {
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Ex. : Mekong Kia",
+      "company": "Entreprise",
+      "companyPlaceholder": "Ex. : Mekong Tower Management",
+      "email": "E-mail",
+      "emailPlaceholder": "nom@entreprise.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+855 00 000 000",
+      "preferredContact": "Moyen de contact préféré (facultatif)",
+      "additionalInfo": "Informations complémentaires (facultatif)",
+      "additionalInfoPlaceholder": "Indiquez la surface approximative, l'emplacement à Phnom Penh ou vos horaires préférés."
+    },
+    "review": {
+      "propertyTitle": "Votre bien",
+      "servicesTitle": "Services",
+      "detailsTitle": "Vos coordonnées",
+      "edit": "Modifier",
+      "editLabel": "Modifier : {{title}}",
+      "propertyType": "Type de bien",
+      "floors": "Nombre d'étages",
+      "location": "Emplacement du bien",
+      "area": "Surface approximative (m²)",
+      "requiredServices": "Services souhaités",
+      "desiredStart": "Démarrage souhaité",
+      "contractType": "Type de contrat",
+      "fullName": "Nom complet",
+      "email": "E-mail",
+      "preferredContact": "Moyen de contact préféré",
+      "companyName": "Nom de l'entreprise",
+      "phoneNumber": "Numéro de téléphone",
+      "additionalInfo": "Informations complémentaires"
+    },
+    "errors": {
+      "locationRequired": "Veuillez choisir l'emplacement du bien.",
+      "floorsInvalid": "Indiquez le nombre d'étages en chiffres, ex. : 3.",
+      "areaInvalid": "Indiquez la surface en m², en chiffres, ex. : 200.",
+      "servicesRequired": "Veuillez choisir au moins un service.",
+      "contractTypeRequired": "Veuillez choisir un type de contrat.",
+      "fullNameRequired": "Veuillez indiquer votre nom complet.",
+      "companyRequired": "Veuillez indiquer le nom de votre entreprise.",
+      "emailRequired": "Veuillez indiquer votre adresse e-mail.",
+      "emailInvalid": "Indiquez une adresse e-mail valide, ex. : nom@entreprise.com.",
+      "phoneRequired": "Veuillez indiquer votre numéro de téléphone.",
+      "phoneInvalid": "Indiquez un numéro de téléphone valide, ex. : +855 12 345 678."
+    },
+    "draft": {
+      "restored": "Votre brouillon a été restauré.",
+      "clear": "Effacer",
+      "dismiss": "Fermer"
+    }
+  },
+  "options": {
+    "propertyType": {
+      "residential": "Copropriété ou immeuble résidentiel",
+      "office": "Bureau",
+      "hotel": "Hôtel",
+      "football-stadium": "Stade de football",
+      "other": "Autre"
+    },
+    "services": {
+      "cleaning": {
+        "label": "Nettoyage",
+        "description": "Nettoyage quotidien et périodique de toutes les surfaces : halls, couloirs, bureaux, chambres, parkings et espaces communs."
+      },
+      "window-cleaning": {
+        "label": "Nettoyage des vitres",
+        "description": "Vitres, portes vitrées et parois vitrées, à l'intérieur comme à l'extérieur."
+      },
+      "security": {
+        "label": "Sécurité et gardiennage",
+        "description": "Agents de sécurité formés pour surveiller les entrées, les halls et les parkings, et effectuer des rondes."
+      },
+      "maintenance": {
+        "label": "Travaux de maintenance",
+        "description": "Entretien quotidien et petites réparations pour assurer le bon fonctionnement de vos installations."
+      },
+      "property-management": {
+        "label": "Gestion immobilière",
+        "description": "Gestion des halls et des espaces d'accueil, avec des hôtesses, pour les immeubles résidentiels et de bureaux."
+      }
+    },
+    "contractType": {
+      "recurring": "Contrat régulier",
+      "one-time": "Intervention ponctuelle"
+    },
+    "desiredStart": {
+      "asap": "Dès que possible",
+      "within-a-month": "Dans le mois",
+      "later": "Plus tard"
+    },
+    "preferredContact": {
+      "phone": "Appel téléphonique",
+      "email": "E-mail",
+      "telegram": "Telegram"
+    }
+  },
+  "locations": {
+    "chamkar-mon": "Phnom Penh, Chamkar Mon",
+    "daun-penh": "Phnom Penh, Daun Penh",
+    "prampir-makara": "Phnom Penh, Prampir Makara",
+    "tuol-kouk": "Phnom Penh, Tuol Kouk",
+    "boeng-keng-kang": "Phnom Penh, Boeng Keng Kang",
+    "chroy-changvar": "Phnom Penh, Chroy Changvar",
+    "sen-sok": "Phnom Penh, Sen Sok",
+    "mean-chey": "Phnom Penh, Mean Chey",
+    "chbar-ampov": "Phnom Penh, Chbar Ampov",
+    "russey-keo": "Phnom Penh, Russey Keo",
+    "por-sen-chey": "Phnom Penh, Por Sen Chey",
+    "dangkao": "Phnom Penh, Dangkao",
+    "prek-pnov": "Phnom Penh, Prek Pnov",
+    "kamboul": "Phnom Penh, Kamboul",
+    "outside": "Hors de Phnom Penh"
+  },
+  "locationPrefix": "Phnom Penh, ",
+  "result": {
+    "successTitle": "Demandez un devis, en ligne ou par téléphone",
+    "successText": "Merci. Notre équipe vous contactera pour organiser une visite sur site.",
+    "newRequest": "Nouvelle demande",
+    "printSummary": "Imprimer le récapitulatif",
+    "call": "Appeler le {{phone}}",
+    "errorTitle": "Nous n'avons pas pu envoyer votre demande.",
+    "backToReview": "Retour à la vérification",
+    "tryAgain": "Réessayer",
+    "errors": {
+      "failed": "Désolé, nous n'avons pas pu envoyer votre demande. Vérifiez votre connexion internet et réessayez, ou appelez-nous au {{phone}}.",
+      "rate-limited": "Vous avez envoyé plusieurs demandes en peu de temps. Patientez quelques minutes puis réessayez, ou appelez-nous au {{phone}}.",
+      "invalid": "Certaines réponses sont manquantes ou invalides. Vérifiez chaque étape puis réessayez."
+    },
+    "printTitle": "Récapitulatif de la demande de devis",
+    "printText": "Envoyée le {{date}}. Notre équipe technico-commerciale vous contactera pour organiser une visite sur site. Des questions ? Appelez le {{phone}}."
+  }
+}
