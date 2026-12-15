@@ -41,6 +41,9 @@ const getTransporter = () => {
         host: SMTP_HOST,
         port: Number(SMTP_PORT),
         secure: SMTP_SECURE === "true",
+        connectionTimeout: 30_000,
+        greetingTimeout: 30_000,
+        socketTimeout: 60_000,
         auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
     });
     return transporter;
@@ -48,11 +51,14 @@ const getTransporter = () => {
 
 /**
  * Emails a quotation request to the Win Clean team (QUOTE_TO_EMAIL).
- * `website` is a hidden "honeypot" field: people never see it, bots fill it in.
+ * `honeypot` carries the value of the hidden spam trap field.
  */
-export async function sendQuotationRequest(input: unknown, website: string): Promise<SendQuotationResult> {
+export async function sendQuotationRequest(input: unknown, honeypot: string): Promise<SendQuotationResult> {
     // Pretend it worked so bots don't learn they were caught.
-    if (website) return { ok: true };
+    if (honeypot) {
+        console.warn("[quotation] Submission skipped because the honeypot was filled");
+        return { ok: true };
+    }
 
     const data = parseQuotation(input);
     if (!data) return { ok: false, reason: "invalid" };

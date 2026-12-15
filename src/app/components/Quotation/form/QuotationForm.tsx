@@ -270,8 +270,8 @@ const QuotationForm = () => {
         >
             {/* Honeypot: hidden from people, but bots fill in every field. Leave it empty. */}
             <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor="quote-website">Website</label>
-                <input ref={honeypotRef} id="quote-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                <label htmlFor="quote-extra-check">Leave this field empty</label>
+                <input ref={honeypotRef} id="quote-extra-check" name="quote-extra-check" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             <p className="text-xs leading-[13px] font-medium text-[#181D27]">
