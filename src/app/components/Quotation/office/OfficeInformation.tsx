@@ -48,7 +48,7 @@ const OfficeInformation = () => {
         <div lang={language} className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
             <div className="px-4 xl:px-0 xl:pt-[23px]">
                 <p className="px-4 text-[11px] leading-4 font-semibold tracking-[0.04em] text-white uppercase">
-                    {t("office.whatToExpect")}
+                    {t("office.getInTouch")}
                 </p>
 
                 <ul className="mt-6 flex flex-col gap-3 px-4 xl:mt-[37px] xl:gap-[30px]">
