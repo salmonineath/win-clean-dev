@@ -1,0 +1,17 @@
+{
+  "homeLink": "Accueil WIN Clean",
+  "logoAlt": "WIN Clean Property Management",
+  "links": {
+    "about": "À propos",
+    "services": "Services",
+    "industries": "Secteurs",
+    "news": "Actualités",
+    "whyWinClean": "Pourquoi Win Clean ?",
+    "contact": "Contact"
+  },
+  "requestQuote": "Demander un devis",
+  "language": "Langue",
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu",
+  "call": "Appeler le {{phone}}"
+}

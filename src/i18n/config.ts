@@ -23,8 +23,20 @@ import enQuoteBanner from "./locales/en/quoteBanner.json";
 import kmQuoteBanner from "./locales/km/quoteBanner.json";
 import enLatestNews from "./locales/en/latestNews.json";
 import kmLatestNews from "./locales/km/latestNews.json";
+// French, from the client's EN-FR translation sheet.
+import frNavbar from "./locales/fr/navbar.json";
+import frFooter from "./locales/fr/footer.json";
+import frHero from "./locales/fr/hero.json";
+import frPropertyStrip from "./locales/fr/propertyStrip.json";
+import frContact from "./locales/fr/contact.json";
+import frAbout from "./locales/fr/about.json";
+import frServices from "./locales/fr/services.json";
+import frIndustries from "./locales/fr/industries.json";
+import frWhyWinClean from "./locales/fr/whyWinClean.json";
+import frQuoteBanner from "./locales/fr/quoteBanner.json";
+import frLatestNews from "./locales/fr/latestNews.json";
 
-export const SUPPORTED_LANGUAGES = ["en", "km"] as const;
+export const SUPPORTED_LANGUAGES = ["en", "fr", "km"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 export const DEFAULT_LANGUAGE: Language = "en";
@@ -32,6 +44,7 @@ export const LANGUAGE_STORAGE_KEY = "winclean-language";
 
 export const resources = {
   en: { navbar: enNavbar, footer: enFooter, hero: enHero, propertyStrip: enPropertyStrip, about: enAbout, services: enServices, industries: enIndustries, whyWinClean: enWhyWinClean, quoteBanner: enQuoteBanner, latestNews: enLatestNews, contact: enContact },
+  fr: { navbar: frNavbar, footer: frFooter, hero: frHero, propertyStrip: frPropertyStrip, about: frAbout, services: frServices, industries: frIndustries, whyWinClean: frWhyWinClean, quoteBanner: frQuoteBanner, latestNews: frLatestNews, contact: frContact },
   km: { navbar: kmNavbar, footer: kmFooter, hero: kmHero, propertyStrip: kmPropertyStrip, about: kmAbout, services: kmServices, industries: kmIndustries, whyWinClean: kmWhyWinClean, quoteBanner: kmQuoteBanner, latestNews: kmLatestNews, contact: kmContact },
 } as const;
 

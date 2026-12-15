@@ -1,0 +1,38 @@
+{
+  "number": "01",
+  "title": "À propos de l'entreprise",
+  "intro": "Une seule entreprise pour votre bâtiment à Phnom Penh, forte de 40 ans d'expérience en France.",
+  "heading": "À propos de WinClean",
+  "body": "Win Clean Property Management prend soin des bâtiments à Phnom Penh : nettoyage, sécurité, maintenance et gestion immobilière, auprès d'un seul prestataire.",
+  "bodySecondary": "Nous intervenons dans les copropriétés, les immeubles résidentiels, les bureaux, les hôtels et les stades. Notre équipe bénéficie de 40 ans d'expérience en France.",
+  "metrics": {
+    "years": "ans d'expérience",
+    "services": "services",
+    "sectors": "secteurs",
+    "contact": "interlocuteur"
+  },
+  "imageAlt": "Le bâtiment des bureaux de Win Clean, rue 154, Daun Penh",
+  "imageCaption": "__Nos bureaux, rue 154, Daun Penh.",
+  "heritage": {
+    "eyebrow": "Notre histoire",
+    "heading": "À propos de WinClean",
+    "body": "Notre équipe dirigeante a été propriétaire du Groupe Gestipro en France de 1987 à 2024. Cette expérience est aujourd'hui mise au service des bâtiments de Phnom Penh."
+  },
+  "timeline": {
+    "gestipro": {
+      "date": "1987 à 2024",
+      "name": "Groupe Gestipro",
+      "detail": "France"
+    },
+    "aOne": {
+      "date": "Novembre 2026",
+      "name": "Partenaire de gestion d'A-One Residences",
+      "detail": "Dernières actualités"
+    },
+    "today": {
+      "date": "Aujourd'hui",
+      "name": "Win Clean Property Management",
+      "detail": "Phnom Penh"
+    }
+  }
+}

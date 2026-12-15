@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent,
   type PointerEvent,
 } from "react";
@@ -118,6 +119,7 @@ export const Navbar = () => {
   // shrinks: the header keeps its height in the page, so nothing below moves
   // (the hero sits under it and in-page links leave room for it).
   const shrunk = scrolled && !menuOpen;
+  const compactNav = language === "fr";
 
   const background = menuOpen
     ? "bg-[#101f32]"
@@ -169,8 +171,18 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden flex-1 items-center justify-end gap-[calc(40*var(--u))] lg:flex">
-          <ul className="flex items-center gap-[calc(8*var(--u))]">
+        {/* French labels are longer: below 1280px the gaps get smaller so the
+            row still fits at 1024px (English and Khmer are unchanged). */}
+        <div
+          className={`hidden flex-1 items-center justify-end lg:flex ${
+            compactNav ? "gap-[calc(16*var(--u))] xl:gap-[calc(40*var(--u))]" : "gap-[calc(40*var(--u))]"
+          }`}
+        >
+          <ul
+            className={`flex items-center ${
+              compactNav ? "gap-[calc(4*var(--u))] xl:gap-[calc(8*var(--u))]" : "gap-[calc(8*var(--u))]"
+            }`}
+          >
             {NAV_LINKS.map((link) => (
               <li key={link.key}>
                 <Link
@@ -186,7 +198,11 @@ export const Navbar = () => {
             ))}
           </ul>
 
-          <div className="flex items-center gap-[calc(12*var(--u))]">
+          <div
+            className={`flex items-center ${
+              compactNav ? "gap-[calc(8*var(--u))] xl:gap-[calc(12*var(--u))]" : "gap-[calc(12*var(--u))]"
+            }`}
+          >
             <LanguageSwitch language={language} onChange={changeLanguage} label={t("language")} />
             <QuoteButton label={t("requestQuote")} />
           </div>
@@ -379,12 +395,17 @@ const MenuActions = ({
   );
 };
 
-// Each option is written in its own language, so these labels are not translated.
-const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
-  { value: "en", label: "EN" },
-  { value: "km", label: "ខ្មែរ" },
+// Each option is written in its own language, so these labels are not
+// translated. `short` is shown on the button, `name` in the list.
+const LANGUAGE_OPTIONS: { value: Language; short: string; name: string }[] = [
+  { value: "en", short: "EN", name: "English" },
+  { value: "fr", short: "FR", name: "Français" },
+  { value: "km", short: "ខ្មែរ", name: "ខ្មែរ" },
 ];
 
+// Language dropdown: a button with the current language and a chevron, and a
+// list of the languages under it. Closes on a choice, Escape, or a click
+// outside; the arrow keys move between the options.
 const LanguageSwitch = ({
   language,
   onChange,
@@ -394,29 +415,114 @@ const LanguageSwitch = ({
   onChange: (language: Language) => void;
   label: string;
 }) => {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const current = LANGUAGE_OPTIONS.find((option) => option.value === language) ?? LANGUAGE_OPTIONS[0];
+
+  useEffect(() => {
+    if (!open) return;
+    // Focus the current language, so the keyboard starts from there.
+    listRef.current?.querySelector<HTMLButtonElement>("[aria-current]")?.focus();
+    const onPointerDown = (event: globalThis.PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const moveFocus = (event: ReactKeyboardEvent<HTMLUListElement>) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const items = [...(listRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
+    const index = items.indexOf(document.activeElement as HTMLButtonElement);
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    items[(index + step + items.length) % items.length]?.focus();
+  };
+
+  const choose = (value: Language) => {
+    setOpen(false);
+    buttonRef.current?.focus();
+    if (value !== language) onChange(value);
+  };
+
   return (
-    <div className="flex items-center gap-1" role="group" aria-label={label}>
-      {LANGUAGE_OPTIONS.map((option, index) => {
-        const active = option.value === language;
-        return (
-          <div key={option.value} className="flex items-center gap-1">
-            {index > 0 && <span aria-hidden className="h-[calc(10*var(--u))] w-[0.5px] bg-[#d5d7da]" />}
-            <button
-              type="button"
-              lang={option.value}
-              aria-pressed={active}
-              onClick={() => onChange(option.value)}
-              className={`flex h-[calc(36*var(--u))] items-center justify-center border-b-2 px-[calc(4*var(--u))] text-[length:calc(16*var(--u))] leading-[calc(20*var(--u))] font-medium transition-colors ${
-                active
-                  ? "border-white text-white"
-                  : "border-transparent text-white/70 hover:text-white"
-              }`}
-            >
-              {option.label}
-            </button>
-          </div>
-        );
-      })}
+    <div ref={rootRef} className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-label={`${label}: ${current.name}`}
+        aria-expanded={open}
+        aria-controls="language-menu"
+        onClick={() => setOpen((value) => !value)}
+        className="flex h-[calc(36*var(--u))] items-center gap-[calc(4*var(--u))] px-[calc(4*var(--u))] text-[length:calc(16*var(--u))] leading-[calc(20*var(--u))] font-medium text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <span lang={current.value}>{current.short}</span>
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`size-[calc(16*var(--u))] transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+        >
+          <path d="m4 6 4 4 4-4" />
+        </svg>
+      </button>
+
+      {open && (
+        <ul
+          ref={listRef}
+          id="language-menu"
+          aria-label={label}
+          onKeyDown={moveFocus}
+          className="menu-in pointer-events-auto absolute top-[calc(100%+calc(8*var(--u)))] right-0 z-10 min-w-[160px] rounded-[4px] border-[0.5px] border-[#30445a] bg-[#101f32] p-1 shadow-[0px_8px_24px_0px_#00000040]"
+        >
+          {LANGUAGE_OPTIONS.map((option) => {
+            const active = option.value === language;
+            return (
+              <li key={option.value}>
+                <button
+                  type="button"
+                  lang={option.value}
+                  aria-current={active ? "true" : undefined}
+                  onClick={() => choose(option.value)}
+                  className="flex h-10 w-full items-center justify-between gap-3 rounded-[2px] px-3 text-left text-sm leading-4 font-medium text-white transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
+                >
+                  {option.name}
+                  {active && (
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="m3.5 8.5 3 3 6-7" />
+                    </svg>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 };

@@ -11,7 +11,7 @@ import { useEffect, useEffectEvent } from "react";
  * The values must match `PROPERTY_TYPES[].value` in
  * `src/app/components/Quotation/form/data.ts`.
  */
-export const QUOTE_PROPERTY_TYPES = ["residential", "office", "hotel"] as const;
+export const QUOTE_PROPERTY_TYPES = ["residential", "office", "hotel", "football-stadium"] as const;
 export type QuotePropertyType = (typeof QUOTE_PROPERTY_TYPES)[number];
 
 const EVENT_NAME = "winclean:quote-property-selected";

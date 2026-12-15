@@ -4,6 +4,7 @@
   "options": {
     "residential": "Condominium or residential building",
     "office": "Office",
-    "hotel": "Hotel"
+    "hotel": "Hotel",
+    "football-stadium": "Football stadiums"
   }
 }

@@ -70,7 +70,8 @@ const ResultLayout = ({ role, icon: Icon, iconClassName, title, description, act
 /** Shown on paper only: what the visitor sent, via the browser's print dialog. */
 const PrintSummary = ({ data }: { data: QuotationData }) => {
     const { t, language } = useContactText();
-    const date = new Date().toLocaleDateString(language === "km" ? "km-KH" : "en-GB", { dateStyle: "long" });
+    const locale = { en: "en-GB", fr: "fr-FR", km: "km-KH" }[language];
+    const date = new Date().toLocaleDateString(locale, { dateStyle: "long" });
     return createPortal(
         <div lang={language} className="print-area hidden bg-white p-8 text-[#181D27] print:block">
             <h1 className="text-2xl leading-8">{t("result.printTitle")}</h1>
