@@ -113,8 +113,8 @@ const OfficeInformation = () => {
                 <OfficeVideo
                     plate="#1a5192"
                     label={t("office.imageAlt")}
-                    pauseLabel={t("office.pauseVideo")}
-                    playLabel={t("office.playVideo")}
+                    pauseLabel={t("office.imageAlt", { defaultValue: "Pause video" })}
+                    playLabel={t("office.imageAlt", { defaultValue: "Play video" })}
                 />
                 <div className="pointer-events-none absolute inset-4 border-2 border-[#D5D7DA]" />
             </div>
