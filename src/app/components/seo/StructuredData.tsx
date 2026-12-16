@@ -1,4 +1,5 @@
 import { MAPS_HREF } from "@/app/layouts/navLinks";
+import { languagePath, type Language } from "@/i18n/config";
 import {
     CONTACT,
     HOW_WE_WORK,
@@ -6,6 +7,7 @@ import {
     PROPERTY_TYPES,
     SERVICES,
     SITE_DESCRIPTION,
+    SITE_META,
     SITE_NAME,
     SITE_SHORT_NAME,
     SITE_URL,
@@ -70,17 +72,6 @@ const graph = {
             inLanguage: ["en", "fr", "km"],
         },
         {
-            "@type": "WebPage",
-            "@id": `${SITE_URL}/#webpage`,
-            url: SITE_URL,
-            name: SITE_NAME,
-            description: SITE_DESCRIPTION,
-            isPartOf: { "@id": `${SITE_URL}/#website` },
-            about: { "@id": ORG_ID },
-            primaryImageOfPage: `${SITE_URL}/opengraph-image.jpg`,
-            inLanguage: "en",
-        },
-        {
             "@type": "HowTo",
             "@id": `${SITE_URL}/#how-we-work`,
             name: "How Win Clean works with you",
@@ -108,12 +99,29 @@ const graph = {
     ],
 };
 
-export function StructuredData() {
+// The page itself: one per language (/, /fr, /km), in that language.
+const webPage = (language: Language) => {
+    const url = SITE_URL + languagePath(language).replace(/^\/$/, "");
+    return {
+        "@type": "WebPage",
+        "@id": `${url}/#webpage`,
+        url,
+        name: SITE_META[language].title,
+        description: SITE_META[language].description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": ORG_ID },
+        primaryImageOfPage: `${SITE_URL}/opengraph-image.jpg`,
+        inLanguage: language,
+    };
+};
+
+export function StructuredData({ language }: { language: Language }) {
+    const data = { ...graph, "@graph": [...graph["@graph"], webPage(language)] };
     return (
         <script
             type="application/ld+json"
             // "<" is escaped so the text can never close the script tag.
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
         />
     );
 }

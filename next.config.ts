@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Keep the Workers mail library out of the Next bundle; Cloudflare bundles it itself.
   serverExternalPackages: ["worker-mailer"],
+  // Languages have their own URLs (src/app/[lang]): English is the plain "/",
+  // served by the /en page, and /en itself sends visitors back to "/" so each
+  // page has one address only (WC-10).
+  async redirects() {
+    return [{ source: "/en", destination: "/", permanent: true }];
+  },
+  async rewrites() {
+    return [{ source: "/", destination: "/en" }];
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -3,8 +3,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { PhotoReveal } from "@/app/components/motion/PhotoReveal";
 import { MAPS_HREF, PHONE_DISPLAY, PHONE_HREF, REQUEST_QUOTE_HREF, SECTION_IDS } from "@/app/layouts/navLinks";
+import { CONTACT } from "@/lib/site";
+import { OfficeMap } from "./OfficeMap";
 import { useContactText } from "./useContactText";
 
 // Figma's "glass" fills are #171717 added (plus-lighter) to what is under
@@ -14,8 +15,6 @@ import { useContactText } from "./useContactText";
 // what the blend gives, as for the office block's glass button.
 const GLASS_EDGE_NAVY =
     "shadow-[0_0_2px_0_#0000001a,0_1px_8px_0_#0000001a,inset_0_-1px_0_#33445b,inset_0_0_0_1px_#2f3f55,inset_0_0_6px_1px_#2b3a50]";
-const GLASS_EDGE_WHITE =
-    "shadow-[0_0_2px_0_#0000001a,0_1px_8px_0_#0000001a,inset_0_0_0_1px_#e3e3e3,inset_0_-1px_0_#d6d6d6]";
 
 // "07 Contact us" (Figma 37498:13135), the last section before the footer.
 // From 1280px: the heading row (number and title in 704px, the intro beside
@@ -77,7 +76,9 @@ export function ContactUsSection() {
                                 </a>
                             </ContactRow>
                             <ContactRow icon="/images/footer/envelope.svg" title={t("contactUs.email")}>
-                                {t("contactUs.emailValue")}
+                                <a href={`mailto:${CONTACT.email}`} className="link-underline -my-0.5 py-0.5">
+                                    {t("contactUs.emailValue")}
+                                </a>
                             </ContactRow>
                         </ul>
 
@@ -105,30 +106,16 @@ export function ContactUsSection() {
                         </div>
                     </div>
 
-                    {/* The map: a picture of the area around the office, with a
-                        button that opens the address in Google Maps. */}
-                    <div className="relative aspect-[361/480] w-full overflow-hidden rounded-lg border-[5px] sm:aspect-[629/454] xl:rounded-2xl border-white shadow-[0px_18px_25px_0px_#0000002e] xl:aspect-auto xl:min-h-[454px] xl:flex-1"
-                    >
-                        <PhotoReveal plate="#101f32" delay={0.15}>
-                            <Image
-                                src="/images/contact-us/map.png"
-                                alt={t("contactUs.mapAlt")}
-                                fill
-                                sizes="(min-width: 1280px) 629px, 100vw"
-                                className="object-cover"
-                            />
-                        </PhotoReveal>
-                        <a
-                            href={MAPS_HREF}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`lift absolute bottom-4 left-4 flex items-center gap-2 rounded-[4px] bg-white px-[14px] py-2 text-xs leading-[14px] font-medium whitespace-nowrap text-[#2565b3] sm:px-[21px] sm:py-3.5 sm:text-lg sm:leading-6 ${GLASS_EDGE_WHITE}`}
-                        >
-                            <Image src="/images/contact-us/google-maps.svg" alt="" width={20} height={24} className="h-5 w-[17px] sm:h-6 sm:w-5" />
-                            <span className="[text-shadow:0px_0.5px_4px_#0000001f]">{t("contactUs.openInMaps")}</span>
-                            <Image src="/images/contact-us/external-link-blue.svg" alt="" width={20} height={20} className="size-5" />
-                        </a>
-                    </div>
+                    {/* The office on a live Google Map (OfficeMap). */}
+                    <OfficeMap
+                        language={language}
+                        title={t("contactUs.mapAlt")}
+                        linkLabel={t("contactUs.mapLinkLabel")}
+                        buttonLabel={t("contactUs.openInMaps")}
+                        darkModeLabel={t("contactUs.mapDarkMode")}
+                        lightModeLabel={t("contactUs.mapLightMode")}
+                        className="aspect-[361/480] w-full rounded-lg border-[5px] border-white shadow-[0px_18px_25px_0px_#0000002e] sm:aspect-[629/454] xl:aspect-auto xl:min-h-[454px] xl:flex-1 xl:rounded-2xl"
+                    />
                 </div>
             </div>
         </section>

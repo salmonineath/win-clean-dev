@@ -10,10 +10,29 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.wincle
 export const SITE_NAME = "Win Clean Property Management";
 export const SITE_SHORT_NAME = "Win Clean";
 
-// About 155 characters: the text search engines show under the title.
-export const SITE_TITLE = "Win Clean Property Management | Cleaning, security and property management in Phnom Penh";
+// Google shows about 60 characters of a title and 160 of a description
+// (WC-11): keep them within that.
+export const SITE_TITLE = "Win Clean | Cleaning & Property Management, Phnom Penh";
 export const SITE_DESCRIPTION =
-    "Cleaning, window cleaning, security, maintenance and property management for condominiums, offices, hotels and stadiums in Phnom Penh, with 40 years of experience from France.";
+    "Cleaning, window cleaning, security, maintenance and property management for condos, offices, hotels and stadiums in Phnom Penh. 40 years of French experience.";
+
+// The same title and description for /fr and /km (WC-10), built from words
+// the site already uses in those languages.
+export const SITE_META = {
+    en: { title: SITE_TITLE, description: SITE_DESCRIPTION, ogLocale: "en_US" },
+    fr: {
+        title: "Win Clean | Nettoyage et gestion immobilière, Phnom Penh",
+        description:
+            "Nettoyage, vitres, sécurité, maintenance et gestion immobilière pour copropriétés, bureaux, hôtels et stades à Phnom Penh. 40 ans d'expérience française.",
+        ogLocale: "fr_FR",
+    },
+    km: {
+        title: "Win Clean | សេវាសម្អាត និងគ្រប់គ្រងអចលនទ្រព្យ ភ្នំពេញ",
+        description:
+            "សេវាសម្អាត សម្អាតកញ្ចក់ សន្តិសុខ ថែទាំ និងគ្រប់គ្រងអចលនទ្រព្យ សម្រាប់ខុនដូ ការិយាល័យ សណ្ឋាគារ និងកីឡដ្ឋាន នៅភ្នំពេញ។ បទពិសោធន៍ 40 ឆ្នាំពីប្រទេសបារាំង។",
+        ogLocale: "km_KH",
+    },
+} as const;
 
 export const CONTACT = {
     phone: "+855 12 217 312",

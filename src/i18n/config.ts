@@ -51,24 +51,44 @@ export const resources = {
 export const isSupportedLanguage = (value: unknown): value is Language =>
   SUPPORTED_LANGUAGES.includes(value as Language);
 
+// Each language has its own URL: / (English), /fr and /km (WC-10). The page
+// path of a language, and the language of a page path.
+export const languagePath = (language: Language) =>
+  language === DEFAULT_LANGUAGE ? "/" : `/${language}`;
+
+const OPTIONS = {
+  resources,
+  fallbackLng: DEFAULT_LANGUAGE,
+  supportedLngs: SUPPORTED_LANGUAGES,
+  ns: ["navbar", "footer", "hero", "propertyStrip", "about", "services", "industries", "whyWinClean", "quoteBanner", "latestNews", "contact"],
+  defaultNS: "navbar",
+  // Resources are bundled, so initialise synchronously.
+  initAsync: false,
+  interpolation: { escapeValue: false },
+  react: { useSuspense: false },
+} as const;
+
+// One i18next instance per language, given to the page by I18nProvider
+// (app/[lang]/layout.tsx). Never switched to another language, so the server
+// can render /fr and /km at the same time without mixing them up.
+const instances = new Map<Language, typeof i18n>();
+
+export const getI18n = (language: Language) => {
+  let instance = instances.get(language);
+  if (!instance) {
+    instance = i18n.createInstance();
+    void instance.init({ ...OPTIONS, lng: language });
+    instances.set(language, instance);
+  }
+  return instance;
+};
+
 if (!i18n.isInitialized) {
-  i18n.use(initReactI18next).init({
-    resources,
-    // Always start in English so the server HTML and the first client render
-    // match. The saved language is applied after hydration (see Navbar).
-    lng: DEFAULT_LANGUAGE,
-    fallbackLng: DEFAULT_LANGUAGE,
-    supportedLngs: SUPPORTED_LANGUAGES,
-    ns: ["navbar", "footer", "hero", "propertyStrip", "about", "services", "industries", "whyWinClean", "quoteBanner", "latestNews", "contact"],
-    defaultNS: "navbar",
-    // Resources are bundled, so initialise synchronously.
-    initAsync: false,
-    interpolation: { escapeValue: false },
-    react: { useSuspense: false },
-  });
+  // Default instance for code outside the provider: English.
+  i18n.use(initReactI18next).init({ ...OPTIONS, lng: DEFAULT_LANGUAGE });
 } else {
-  // i18next is a singleton that survives hot reloads in `next dev`, so the
-  // block above runs only once. Re-register the bundles so new or edited
+  // i18next survives hot reloads in `next dev`, so the block above runs only
+  // once. Re-register the bundles so new or edited
   // translation files are picked up without restarting the dev server.
   for (const [lng, namespaces] of Object.entries(resources)) {
     for (const [ns, bundle] of Object.entries(namespaces)) {

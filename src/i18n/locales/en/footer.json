@@ -1,8 +1,8 @@
 {
-  "logoAlt": "WIN Clean Property Management",
+  "logoAlt": "Win Clean Property Management",
   "tagline": "Win Clean Property Management. Cleaning, security, maintenance and property management in Phnom Penh.",
   "menuTitle": "Menu",
-  "requestQuotation": "Request a quotation",
+  "requestQuotation": "Request a quote",
   "contactTitle": "Contact",
   "phoneLabel": "Phone",
   "emailLabel": "Email",
@@ -10,7 +10,5 @@
   "addressLabel": "Office address",
   "address": "No. 90G, Street 154, Village 10, Sangkat Boeung Raing, Khan Daun Penh, Phnom Penh",
   "openInMaps": "Open in Google Maps",
-  "copyright": "© 2026 WinClean Property Management. Professional cleaning and security services in Cambodia.",
-  "prototypeLabel": "Prototype for review:",
-  "backToComparison": "Back to concept comparison"
+  "copyright": "© 2026 Win Clean Property Management. Professional cleaning and security services in Cambodia."
 }

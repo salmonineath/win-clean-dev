@@ -200,7 +200,7 @@ export const LatestNewsSection = () => {
           </p>
           <footer
             data-reveal-item=""
-            className="text-sm leading-4 text-white/70 sm:text-base sm:leading-6"
+            className="lead-line text-sm leading-4 text-white/70 sm:text-base sm:leading-6"
           >
             {t("quoteSource")}
           </footer>
@@ -283,7 +283,7 @@ export const LatestNewsSection = () => {
             <PhotoGallery />
             <figcaption
               data-reveal=""
-              className="text-xs leading-[14px] text-white/70 sm:text-sm sm:leading-4"
+              className="lead-line text-xs leading-[14px] text-white/70 sm:text-sm sm:leading-4"
             >
               {t("caption")}
             </figcaption>

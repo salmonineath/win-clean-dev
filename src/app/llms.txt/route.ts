@@ -60,6 +60,8 @@ ${HOW_WE_WORK.map((step, index) => `${index + 1}. ${step.name}: ${step.text}`).j
 ## Website
 
 - [Home](${SITE_URL}/): services, properties served, why Win Clean, latest news, quote request and contact.
+- [Accueil, en français](${SITE_URL}/fr): the same page in French.
+- [ទំព័រដើម ជាភាសាខ្មែរ](${SITE_URL}/km): the same page in Khmer.
 `;
     return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

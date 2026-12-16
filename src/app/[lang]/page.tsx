@@ -9,8 +9,8 @@ import { WhyWinCleanSection } from "@/app/components/WhyWinCleanSection";
 import { Footer } from "@/app/layouts/Footer";
 import { Navbar } from "@/app/layouts/Navbar";
 import { MotionRuntime } from "@/app/components/motion/MotionRuntime";
-import { ContactSection } from "./components/Quotation/ContactSection"
-import { ContactUsSection } from "./components/Quotation/ContactUsSection"
+import { ContactSection } from "@/app/components/Quotation/ContactSection";
+import { ContactUsSection } from "@/app/components/Quotation/ContactUsSection";
 
 export default function Home() {
   return (

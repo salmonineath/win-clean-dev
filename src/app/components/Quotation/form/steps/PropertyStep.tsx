@@ -49,7 +49,10 @@ const PropertyStep = ({ data, onChange, errors, showAllErrors }: PropertyStepPro
             id: PROPERTY_FIELD_IDS[field],
             value: data[field],
             onChange: (e: ChangeEvent<HTMLInputElement>) => onChange({ [field]: e.target.value }),
-            onBlur: () => setTouched((prev) => ({ ...prev, [field]: true })),
+            // Wait for the tap that moved focus to finish before showing the
+            // error: shown at once it pushes "Next" down under the finger and the
+            // tap is lost on phones and tablets (WC-02).
+            onBlur: () => window.setTimeout(() => setTouched((prev) => ({ ...prev, [field]: true }))),
             "aria-invalid": error ? true : undefined,
             "aria-describedby": error ? `${PROPERTY_FIELD_IDS[field]}-error` : undefined,
             className: `${inputClass} ${

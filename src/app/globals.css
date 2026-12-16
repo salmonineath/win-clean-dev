@@ -76,3 +76,15 @@ html {
     display: none !important;
   }
 }
+
+/* Short line before a caption or eyebrow ("__Our office" in Figma), drawn
+   here so the texts carry no "__" (WC-03). About as wide as the two
+   underscores were, on the same baseline, in the text colour. */
+.lead-line::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  margin-right: 0.08em;
+  border-bottom: 1px solid currentColor;
+  vertical-align: -0.12em;
+}
