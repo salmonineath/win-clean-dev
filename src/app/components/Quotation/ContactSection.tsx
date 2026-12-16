@@ -10,7 +10,7 @@ export function ContactSection() {
     return (
         <section
             aria-labelledby="contact-heading"
-            className={`${inter.className} bg-[#1A5192] px-4 pt-[70px] pb-16 xl:px-[100px] xl:pt-[120px] xl:pb-24`}
+            className={`${inter.className} bg-[#1A5192] px-4 pt-16 pb-16 xl:px-[100px] xl:pt-[120px] xl:pb-24`}
         >
             <div className="mx-auto max-w-[1240px]">
                 <SectionHeading />
@@ -18,7 +18,7 @@ export function ContactSection() {
                 <div id={SECTION_IDS.requestQuote} data-reveal="" className="mt-6 xl:mt-14">
                     <QuotationForm />
                 </div>
-                <div className="mt-[47px] xl:mt-16">
+                <div className="mt-6 xl:mt-16">
                     <OfficeInformation />
                 </div>
             </div>

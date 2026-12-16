@@ -32,7 +32,8 @@ body {
    window (capped at 1.5px) so wide screens keep the same proportions. */
 :root {
   --u: 1px;
-  /* Mobile header from the Figma mobile navbar; desktop is 72 design px. */
+  /* Mobile header from the Figma mobile navbar; desktop is 72 design px
+     (the navbar's scrolled size, kept at all times). */
   --header-h: 60.784px;
 }
 

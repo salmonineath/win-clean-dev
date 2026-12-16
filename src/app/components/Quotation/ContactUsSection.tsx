@@ -20,9 +20,9 @@ const GLASS_EDGE_WHITE =
 // "07 Contact us" (Figma 37498:13135), the last section before the footer.
 // From 1280px: the heading row (number and title in 704px, the intro beside
 // it), then the 587px contact column next to the map (629×454, 5px white
-// frame), 24px apart. Below 1280px everything stacks; there is no phone
-// version of this frame, so phones use the sizes of the rest of the mobile
-// page.
+// frame), 24px apart. Below 1280px everything stacks, with the sizes of the
+// Figma phone page (37053:14498): rows without padding, 36px buttons and a
+// 361×480 map on phones.
 export function ContactUsSection() {
     const { t, language } = useContactText();
 
@@ -34,12 +34,12 @@ export function ContactUsSection() {
             className="bg-[#101f32] px-4 py-16 font-[family-name:var(--font-inter)] text-white xl:px-[100px] xl:pt-16 xl:pb-24"
         >
             <div className="mx-auto flex max-w-[1240px] flex-col gap-10">
-                <div data-reveal-group="" className="flex flex-col gap-[19px] xl:flex-row xl:items-center xl:gap-10">
+                <div data-reveal-group="" className="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-10">
                     <div
                         data-reveal-heading=""
-                        className="flex items-center gap-[27px] font-medium xl:w-[704px] xl:shrink-0 xl:gap-10"
+                        className="flex items-center gap-6 font-medium xl:w-[704px] xl:shrink-0 xl:gap-10"
                     >
-                        <span className="text-5xl leading-none xl:w-[72px] xl:shrink-0 xl:text-6xl xl:leading-[72px] xl:tracking-[-1.2px]">
+                        <span className="text-5xl leading-[60px] tracking-[-0.96px] xl:w-[72px] xl:shrink-0 xl:text-6xl xl:leading-[72px] xl:tracking-[-1.2px]">
                             07
                         </span>
                         <h2
@@ -49,18 +49,18 @@ export function ContactUsSection() {
                             {t("contactUs.title")}
                         </h2>
                     </div>
-                    <p data-reveal-item="" className="text-lg leading-5 text-white/70 xl:flex-1 xl:text-xl xl:leading-[30px]">
+                    <p data-reveal-item="" className="text-base leading-5 text-white/70 xl:flex-1 xl:text-xl xl:leading-[30px]">
                         {t("heading.intro")}
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-6 xl:flex-row">
+                <div className="flex flex-col gap-10 xl:flex-row xl:gap-6">
                     <div className="flex flex-col gap-6 xl:w-[587px] xl:shrink-0">
-                        <p data-reveal="" className="px-4 text-sm leading-4 uppercase">
+                        <p data-reveal="" className="text-xs leading-[14px] uppercase xl:px-4 xl:text-sm xl:leading-4">
                             {t("contactUs.getInTouch")}
                         </p>
 
-                        <ul data-reveal-group="" className="flex flex-col">
+                        <ul data-reveal-group="" className="flex flex-col gap-4 xl:gap-0">
                             <ContactRow icon="/images/contact-us/phone-call.svg" title={t("contactUs.preferToTalk")}>
                                 {PHONE_DISPLAY}
                             </ContactRow>
@@ -84,7 +84,7 @@ export function ContactUsSection() {
                         <div data-reveal="" className="flex flex-col gap-2 sm:flex-row sm:gap-4">
                             <a
                                 href={REQUEST_QUOTE_HREF}
-                                className="group lift flex h-[52px] items-center justify-center gap-2 rounded-[2px] bg-white px-[14px] py-2 text-sm leading-4 font-medium whitespace-nowrap text-[#2565b3]"
+                                className="group lift flex h-9 items-center xl:h-[52px] justify-center gap-2 rounded-[2px] bg-white px-[14px] py-2 text-sm leading-4 font-medium whitespace-nowrap text-[#2565b3]"
                             >
                                 <span className="[text-shadow:0px_0.5px_4px_#0000001f]">{t("contactUs.requestQuote")}</span>
                                 <Image
@@ -97,7 +97,7 @@ export function ContactUsSection() {
                             </a>
                             <a
                                 href={PHONE_HREF}
-                                className={`lift flex h-[52px] items-center justify-center gap-2 rounded-[2px] bg-[#273649] px-[14px] py-2 text-sm leading-4 font-medium whitespace-nowrap transition-colors hover:bg-[#30415a] ${GLASS_EDGE_NAVY}`}
+                                className={`lift flex h-9 items-center xl:h-[52px] justify-center gap-2 rounded-[2px] bg-[#273649] px-[14px] py-2 text-sm leading-4 font-medium whitespace-nowrap transition-colors hover:bg-[#30415a] ${GLASS_EDGE_NAVY}`}
                             >
                                 <Image src="/images/navbar/phone.svg" alt="" width={20} height={20} className="size-5" />
                                 {t("contactUs.call", { phone: PHONE_DISPLAY })}
@@ -107,7 +107,7 @@ export function ContactUsSection() {
 
                     {/* The map: a picture of the area around the office, with a
                         button that opens the address in Google Maps. */}
-                    <div className="relative aspect-[629/454] w-full overflow-hidden rounded-2xl border-[5px] border-white shadow-[0px_18px_25px_0px_#0000002e] xl:aspect-auto xl:min-h-[454px] xl:flex-1"
+                    <div className="relative aspect-[361/480] w-full overflow-hidden rounded-lg border-[5px] sm:aspect-[629/454] xl:rounded-2xl border-white shadow-[0px_18px_25px_0px_#0000002e] xl:aspect-auto xl:min-h-[454px] xl:flex-1"
                     >
                         <PhotoReveal plate="#101f32" delay={0.15}>
                             <Image
@@ -122,9 +122,9 @@ export function ContactUsSection() {
                             href={MAPS_HREF}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`lift absolute bottom-4 left-4 flex items-center gap-2 rounded-[4px] bg-white px-4 py-2.5 text-base leading-6 font-medium whitespace-nowrap text-[#2565b3] sm:px-[21px] sm:py-3.5 sm:text-lg ${GLASS_EDGE_WHITE}`}
+                            className={`lift absolute bottom-4 left-4 flex items-center gap-2 rounded-[4px] bg-white px-[14px] py-2 text-xs leading-[14px] font-medium whitespace-nowrap text-[#2565b3] sm:px-[21px] sm:py-3.5 sm:text-lg sm:leading-6 ${GLASS_EDGE_WHITE}`}
                         >
-                            <Image src="/images/contact-us/google-maps.svg" alt="" width={20} height={24} className="h-6 w-5" />
+                            <Image src="/images/contact-us/google-maps.svg" alt="" width={20} height={24} className="h-5 w-[17px] sm:h-6 sm:w-5" />
                             <span className="[text-shadow:0px_0.5px_4px_#0000001f]">{t("contactUs.openInMaps")}</span>
                             <Image src="/images/contact-us/external-link-blue.svg" alt="" width={20} height={20} className="size-5" />
                         </a>
@@ -135,14 +135,15 @@ export function ContactUsSection() {
     );
 }
 
-// One contact detail: icon, title (18px) and value (18px, 70% white), 16px
-// padding all round, as Figma's "common/banner".
+// One contact detail: icon, title and value (70% white), as Figma's
+// "common/banner": 16/20 with no padding on phones, 18px with 16px padding
+// all round from 1280px.
 const ContactRow = ({ icon, title, children }: { icon: string; title: string; children: ReactNode }) => (
-    <li data-reveal-item="" className="flex gap-4 p-4">
+    <li data-reveal-item="" className="flex gap-4 xl:p-4">
         <Image src={icon} alt="" width={24} height={24} className="size-6 shrink-0" />
-        <div className="flex min-w-0 flex-1 flex-col gap-2 xl:gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
             <p className="text-base leading-5 font-medium xl:text-lg xl:leading-6">{title}</p>
-            <div className="text-sm leading-5 text-white/70 xl:text-lg xl:leading-[22px]">{children}</div>
+            <div className="text-base leading-5 text-white/70 xl:text-lg xl:leading-[22px]">{children}</div>
         </div>
     </li>
 );
