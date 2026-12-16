@@ -48,9 +48,19 @@ const pageLanguage = (lang: string): Language => {
   return lang;
 };
 
+// The preview shown when the link is shared (public/opengraph-image.jpg).
+// Kept in public/ rather than as app/opengraph-image.jpg so Next's own pages
+// (404, error) don't pick it up without the site address.
+const SHARE_IMAGE = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Win Clean Property Management: cleaning, security, maintenance and property management in Phnom Penh",
+};
+
 // Search and sharing (SEO): title, description, canonical address, language
-// versions, and the preview shown when the link is shared
-// (src/app/opengraph-image.jpg).
+// versions and the share preview.
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const language = pageLanguage((await params).lang);
   const { title, description, ogLocale } = SITE_META[language];
@@ -85,11 +95,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       description,
       locale: ogLocale,
       alternateLocale: SUPPORTED_LANGUAGES.filter((other) => other !== language).map((other) => SITE_META[other].ogLocale),
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [SHARE_IMAGE],
     },
     robots: {
       index: true,
