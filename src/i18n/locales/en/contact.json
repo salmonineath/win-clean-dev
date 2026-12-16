@@ -31,7 +31,8 @@
     "mapAlt": "Google Map of the Win Clean office on Street 154, Daun Penh, Phnom Penh",
     "mapLinkLabel": "Open the Win Clean office location in Google Maps (opens in a new tab)",
     "mapDarkMode": "Switch the map to dark mode",
-    "mapLightMode": "Switch the map to light mode"
+    "mapLightMode": "Switch the map to light mode",
+    "mapZoomIn": "Zoom in on the office"
   },
   "form": {
     "stepOf": "Step {{step}} of {{total}}",

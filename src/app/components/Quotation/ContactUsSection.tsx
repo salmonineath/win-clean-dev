@@ -114,6 +114,7 @@ export function ContactUsSection() {
                         buttonLabel={t("contactUs.openInMaps")}
                         darkModeLabel={t("contactUs.mapDarkMode")}
                         lightModeLabel={t("contactUs.mapLightMode")}
+                        zoomLabel={t("contactUs.mapZoomIn")}
                         className="aspect-[361/480] w-full rounded-lg border-[5px] border-white shadow-[0px_18px_25px_0px_#0000002e] sm:aspect-[629/454] xl:aspect-auto xl:min-h-[454px] xl:flex-1 xl:rounded-2xl"
                     />
                 </div>

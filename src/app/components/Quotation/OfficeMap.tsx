@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { PhotoReveal } from "@/app/components/motion/PhotoReveal";
 import { MAPS_HREF } from "@/app/layouts/navLinks";
@@ -24,10 +24,14 @@ const GLASS_EDGE_WHITE =
 // it between light and dark.
 const DARK_MAP =
   "[filter:invert(92%)_hue-rotate(180deg)_saturate(160%)_brightness(92%)]";
-const embedUrl = (language: Language) => {
+const embedUrl = (language: Language, zoom: number) => {
   const { latitude, longitude } = CONTACT.geo;
-  return `https://maps.google.com/maps?q=${latitude},${longitude}&z=17&hl=${language}&output=embed`;
+  return `https://maps.google.com/maps?q=${latitude},${longitude}&z=${zoom}&hl=${language}&output=embed`;
 };
+
+// Clicking the red pin zooms in on the office, one step per click: street
+// (17), block (19), building (20). Not 21: Google's map is almost empty there.
+const ZOOM_STEPS = [17, 19, 20];
 
 type OfficeMapProps = {
   language: Language;
@@ -36,6 +40,7 @@ type OfficeMapProps = {
   buttonLabel: string;
   darkModeLabel: string;
   lightModeLabel: string;
+  zoomLabel: string;
   className?: string;
 };
 
@@ -50,9 +55,29 @@ export const OfficeMap = ({
   buttonLabel,
   darkModeLabel,
   lightModeLabel,
+  zoomLabel,
   className = "",
 }: OfficeMapProps) => {
   const [dark, setDark] = useState(false);
+  const [zoomStep, setZoomStep] = useState(0);
+  const zoom = ZOOM_STEPS[zoomStep];
+  const mapRef = useRef<HTMLIFrameElement>(null);
+  // Which map (language and zoom) the visitor has dragged. A new language or
+  // zoom reloads the map with the pin back in the middle.
+  const mapKey = `${language}-${zoom}`;
+  const [movedMap, setMovedMap] = useState<string | null>(null);
+  const mapMoved = movedMap === mapKey;
+  const canZoom = zoomStep < ZOOM_STEPS.length - 1;
+
+  // The page can't see clicks inside Google's map, but it loses focus to it
+  // when the visitor starts using it (drag, zoom buttons, tap).
+  useEffect(() => {
+    const onBlur = () => {
+      if (document.activeElement === mapRef.current) setMovedMap(mapKey);
+    };
+    window.addEventListener("blur", onBlur);
+    return () => window.removeEventListener("blur", onBlur);
+  }, [mapKey]);
 
   return (
     <div
@@ -60,10 +85,11 @@ export const OfficeMap = ({
     >
       <PhotoReveal plate="#101f32" delay={0.15}>
         <iframe
-          // A new address when the language changes, so Google reloads
-          // the map with its labels in that language.
-          key={language}
-          src={embedUrl(language)}
+          // A new address when the language or zoom changes, so Google
+          // reloads the map with its labels in that language, at that zoom.
+          key={mapKey}
+          ref={mapRef}
+          src={embedUrl(language, zoom)}
           title={title}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
@@ -75,6 +101,21 @@ export const OfficeMap = ({
           className={`pointer-events-none absolute inset-0 bg-[#9fb6d6] mix-blend-multiply transition-opacity duration-500 ${dark ? "opacity-100" : "opacity-0"}`}
         />
       </PhotoReveal>
+
+      {/* Clicking the red pin zooms in on the office (ZOOM_STEPS). The pin is
+          drawn inside Google's map, where the page can't see clicks, so an
+          invisible button covers it: the pin's tip is on the office, in the
+          middle of the map. Once the visitor drags the map the pin moves away,
+          so the button goes too, until the map reloads. */}
+      {!mapMoved && canZoom && (
+        <button
+          type="button"
+          aria-label={zoomLabel}
+          title={zoomLabel}
+          onClick={() => setZoomStep((step) => Math.min(step + 1, ZOOM_STEPS.length - 1))}
+          className="absolute top-1/2 left-1/2 z-[5] h-11 w-8 -translate-x-1/2 -translate-y-full cursor-zoom-in rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2565b3]"
+        />
+      )}
 
       <a
         href={MAPS_HREF}
