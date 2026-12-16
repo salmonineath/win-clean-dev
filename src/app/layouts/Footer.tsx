@@ -7,13 +7,8 @@ import { useTranslation } from "react-i18next";
 import { DEFAULT_LANGUAGE, isSupportedLanguage, type Language } from "@/i18n/config";
 
 
-import { NAV_LINKS, REQUEST_QUOTE_HREF } from "./navLinks";
+import { MAPS_HREF, NAV_LINKS, PHONE_DISPLAY, PHONE_HREF, REQUEST_QUOTE_HREF } from "./navLinks";
 
-const PHONE_DISPLAY = "012 217 312";
-const PHONE_HREF = "tel:+85512217312";
-const MAPS_HREF =
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("No. 90G, Street 154, Sangkat Boeung Raing, Khan Daun Penh, Phnom Penh, Cambodia");
 
 // TODO: replace with the real concept comparison URL.
 const CONCEPT_COMPARISON_HREF = "#";

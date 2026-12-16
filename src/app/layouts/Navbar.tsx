@@ -70,7 +70,8 @@ export const Navbar = () => {
   }, []);
 
   // Active link: the section crossing a line just above the middle of the
-  // screen. The quotation form (#quote) counts as Contact.
+  // screen. The whole quotation section (the form at #quote and the office
+  // block under it) counts as Contact, like the Contact us section itself.
   useEffect(() => {
     const owners = new Map<Element, string>();
     for (const link of NAV_LINKS) {
@@ -79,7 +80,7 @@ export const Navbar = () => {
     }
     const contactHref = NAV_LINKS.find((link) => link.href === `#${SECTION_IDS.contact}`)?.href;
     const quote = document.getElementById(SECTION_IDS.requestQuote);
-    if (quote && contactHref) owners.set(quote, contactHref);
+    if (quote && contactHref) owners.set(quote.closest("section") ?? quote, contactHref);
 
     const crossing = new Set<Element>();
     const observer = new IntersectionObserver(

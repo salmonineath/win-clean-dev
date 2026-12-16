@@ -4,6 +4,21 @@
     "intro": "Our office is on Street 154, in Daun Penh, central Phnom Penh."
   },
   "office": {
+    "eyebrow": "__Our office",
+    "heading": "Visit us in Phnom Penh.",
+    "subtitle": "One company for your building in Phnom Penh, with 40 years of experience from France.",
+    "siteVisit": "Site visit",
+    "siteVisitValue": "A site visit by our technical sales team.",
+    "contractType": "Contract type",
+    "contractTypeValue": "Recurring contracts, and one-time jobs when needed.",
+    "city": "Phnom Penh",
+    "cityValue": "Buildings in Phnom Penh.",
+    "imageAlt": "Win Clean Property Management office entrance",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video"
+  },
+  "contactUs": {
+    "title": "Contact us",
     "getInTouch": "GET IN TOUCH",
     "preferToTalk": "Prefer to talk?",
     "address": "Address",
@@ -11,15 +26,9 @@
     "openInMaps": "Open in Google Maps",
     "email": "Email",
     "emailValue": "contact@wincleanproperty.com",
-    "siteVisit": "Site visit",
-    "siteVisitValue": "A site visit by our technical sales team.",
-    "contractType": "Contract type",
-    "contractTypeValue": "Recurring contracts, and one-time jobs when needed.",
     "requestQuote": "Request a quote",
     "call": "Call {{phone}}",
-    "imageAlt": "Win Clean Property Management office entrance",
-    "pauseVideo": "Pause video",
-    "playVideo": "Play video"
+    "mapAlt": "Map of central Phnom Penh around the Win Clean office"
   },
   "form": {
     "stepOf": "Step {{step}} of {{total}}",
