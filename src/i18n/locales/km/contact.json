@@ -31,7 +31,8 @@
     "mapAlt": "ផែនទី Google នៃការិយាល័យ Win Clean នៅផ្លូវ 154 ខណ្ឌដូនពេញ ភ្នំពេញ",
     "mapLinkLabel": "បើកទីតាំងការិយាល័យ Win Clean ក្នុង Google Maps (បើកក្នុងផ្ទាំងថ្មី)",
     "mapDarkMode": "ប្តូរផែនទីទៅរបៀបងងឹត",
-    "mapLightMode": "ប្តូរផែនទីទៅរបៀបភ្លឺ"
+    "mapLightMode": "ប្តូរផែនទីទៅរបៀបភ្លឺ",
+    "mapZoomIn": "ពង្រីកផែនទីទៅការិយាល័យ"
   },
   "form": {
     "stepOf": "ជំហានទី {{step}} នៃ {{total}}",
