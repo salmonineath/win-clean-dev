@@ -152,7 +152,7 @@ export const AboutSection = () => {
                 className="pointer-events-none absolute inset-4 border-[0.852px] border-[#d5d7da] sm:inset-[20.458px]"
               />
             </div>
-            <figcaption data-reveal="" className="text-sm leading-[25.573px] sm:text-base">
+            <figcaption data-reveal="" className="lead-line text-sm leading-[25.573px] sm:text-base">
               {t("imageCaption")}
             </figcaption>
           </figure>

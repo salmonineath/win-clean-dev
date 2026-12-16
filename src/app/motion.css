@@ -10,7 +10,8 @@
    - MotionRuntime watches the marked elements (data attributes below) and
      sets data-in once one comes into view, then data-done when its animation
      is over (the transition rules are dropped then, so hover transitions
-     work as before). Each element animates once.
+     work as before). Each element animates once, except photos, which play
+     again each time they come back into view.
    - Failsafe: if MotionRuntime hasn't started 3s after load, the head script
      adds "motion-off" and everything shows.
    - Reduced motion: nothing is hidden or moved; everything shows at once.
@@ -23,8 +24,9 @@
                         invisible line at the heading's bottom edge (a mask).
                         Wrap plain text in <span className="block">.
    data-reveal-photo    a photo box: a plate in the section colour (--plate)
-                        wipes off to the right while the photo settles from
-                        106% to 100%. See PhotoReveal.tsx.
+                        wipes off while the photo settles from 106% to 100%:
+                        to the right when scrolling down, to the left when
+                        scrolling up (data-from="top"). See PhotoReveal.tsx.
    data-reveal-draw     lines drawn with CSS that scale by var(--draw) grow
                         from 0 to full length.
    data-count           a number that counts up from 0 when it comes in.
@@ -97,6 +99,10 @@
   .js:not(.motion-off) [data-reveal-photo][data-in]:not([data-done])::after {
     clip-path: inset(0 0 0 100%);
     transition: clip-path 1.05s var(--ease-wipe) var(--delay, 0s);
+  }
+  /* Scrolling up: the plate wipes off to the left. */
+  .js:not(.motion-off) [data-reveal-photo][data-in][data-from="top"]:not([data-done])::after {
+    clip-path: inset(0 100% 0 0);
   }
   .js:not(.motion-off) [data-reveal-photo]:not([data-in]) > * {
     transform: scale(1.06);

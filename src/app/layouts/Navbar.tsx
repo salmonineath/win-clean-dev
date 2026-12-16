@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -16,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
+  languagePath,
   isSupportedLanguage,
   type Language,
 } from "@/i18n/config";
@@ -37,6 +39,7 @@ const MENU_BUTTON =
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation("navbar");
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // The nav link of the section in the middle of the screen (see below).
@@ -46,14 +49,20 @@ export const Navbar = () => {
     ? i18n.resolvedLanguage
     : DEFAULT_LANGUAGE;
 
-  // Apply the saved language after hydration, so the server HTML (English)
-  // and the first client render always match.
+  // The page's own language (<html lang>) follows the chosen one, for screen
+  // readers, browser translation and the Khmer font rules (WC-09).
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  // Each language has its own page (/, /fr, /km). A visitor who chose French
+  // or Khmer before and opens the English page is sent to their language.
   useEffect(() => {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (isSupportedLanguage(saved) && saved !== i18n.resolvedLanguage) {
-      void i18n.changeLanguage(saved);
+    if (language === DEFAULT_LANGUAGE && isSupportedLanguage(saved) && saved !== language) {
+      router.replace(languagePath(saved) + window.location.hash, { scroll: false });
     }
-  }, [i18n]);
+  }, [language, router]);
 
   // At the top of the page the navbar is see-through over the hero photo (as in
   // Figma). After 40px of scrolling it gets a solid background, so it stays
@@ -111,9 +120,10 @@ export const Navbar = () => {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Go to the page of that language, at the same place on the page.
   const changeLanguage = (next: Language) => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
-    void i18n.changeLanguage(next);
+    if (next !== language) router.push(languagePath(next) + window.location.hash, { scroll: false });
   };
 
   // Smaller after scrolling (not while the menu is open). Only what you see
@@ -157,7 +167,7 @@ export const Navbar = () => {
       >
         {/* Brand logo */}
         <Link
-          href="/"
+          href={languagePath(language)}
           className={`shrink-0 origin-left transition-[scale] duration-300 ease-(--ease) ${shrunk ? "scale-[0.88] lg:scale-100" : ""}`}
           aria-label={t("homeLink")}
           onClick={closeMenu}

@@ -26,7 +26,7 @@ const OfficeInformation = () => {
     return (
         <div lang={language} className="flex flex-col gap-10 xl:flex-row xl:items-stretch">
             <div className="flex min-w-0 flex-1 flex-col gap-6 xl:py-6">
-                <p data-reveal="" className="text-sm leading-4 text-white">
+                <p data-reveal="" className="lead-line text-sm leading-4 text-white">
                     {t("office.eyebrow")}
                 </p>
 

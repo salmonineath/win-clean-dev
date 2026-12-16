@@ -10,8 +10,11 @@ import { useEffect } from "react";
 //
 // 1. Scroll reveals: an IntersectionObserver sets data-in on each marked
 //    element the first time it comes into view, then stops watching it.
-//    Elements added later (e.g. a form step, translated tags) are picked up
-//    by a MutationObserver.
+//    Photos ([data-reveal-photo]) play again each time they come back: once
+//    one is fully off screen it is reset, and the next reveal wipes the way
+//    the page is scrolling (data-from="top" when it comes in from the top,
+//    i.e. scrolling up). Elements added later (e.g. a form step, translated
+//    tags) are picked up by a MutationObserver.
 // 2. Count-up: [data-count] numbers count from 0 when they come in.
 // 3. Hero parallax: [data-parallax] moves at 0.2x the scroll (desktop).
 
@@ -73,20 +76,27 @@ export const MotionRuntime = () => {
     // Tells the head script's failsafe that motion is running.
     root.classList.add("motion-ready");
 
-    const timers: number[] = [];
+    const timers = new Map<Element, number>();
 
     // 1. Scroll reveals --------------------------------------------------------
     const show = (element: Element) => {
       element.setAttribute("data-in", "");
       if (element instanceof HTMLElement && element.hasAttribute("data-count")) countUp(element);
-      timers.push(window.setTimeout(() => element.setAttribute("data-done", ""), DONE_AFTER_MS));
+      timers.set(
+        element,
+        window.setTimeout(() => element.setAttribute("data-done", ""), DONE_AFTER_MS),
+      );
     };
+
+    const isPhoto = (element: Element) => element.hasAttribute("data-reveal-photo");
 
     const reveals = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          reveals.unobserve(entry.target);
+          if (!entry.isIntersecting || entry.target.hasAttribute("data-in")) continue;
+          // Photos stay watched, to play again (data-from is set when one
+          // leaves the screen, below); the rest play once.
+          if (!isPhoto(entry.target)) reveals.unobserve(entry.target);
           show(entry.target);
         }
       },
@@ -94,12 +104,31 @@ export const MotionRuntime = () => {
       { rootMargin: "0px 0px -7% 0px", threshold: 0.04 },
     );
 
+    // Resets a photo once it is fully off screen (it can't be seen, so the
+    // plate comes back without a transition), ready to play again. A photo
+    // that left through the top of the screen can only come back from the
+    // top, i.e. while scrolling up: data-from="top" makes the plate wipe the
+    // other way. (Remembered here rather than measured on the way in, so a
+    // fast scroll that jumps over the edge still gets it right.)
+    const offScreen = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || !entry.target.hasAttribute("data-in")) continue;
+        const aboveScreen = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
+        entry.target.setAttribute("data-from", aboveScreen ? "top" : "bottom");
+        window.clearTimeout(timers.get(entry.target));
+        timers.delete(entry.target);
+        entry.target.removeAttribute("data-in");
+        entry.target.removeAttribute("data-done");
+      }
+    });
+
     const watched = new WeakSet<Element>();
     const watch = (element: Element) => {
       if (watched.has(element) || element.hasAttribute("data-in")) return;
       watched.add(element);
       if (element.hasAttribute("data-reveal-group")) indexGroup(element);
       reveals.observe(element);
+      if (isPhoto(element)) offScreen.observe(element);
     };
     const watchWithin = (node: Node) => {
       if (!(node instanceof Element)) return;
@@ -144,8 +173,9 @@ export const MotionRuntime = () => {
 
     return () => {
       reveals.disconnect();
+      offScreen.disconnect();
       added.disconnect();
-      timers.forEach(window.clearTimeout);
+      timers.forEach((timer) => window.clearTimeout(timer));
       window.removeEventListener("scroll", onScroll);
       parallaxQuery.removeEventListener("change", onScroll);
       cancelAnimationFrame(frame);
