@@ -4,6 +4,21 @@
     "intro": "Nos bureaux se trouvent rue 154, à Daun Penh, au centre de Phnom Penh."
   },
   "office": {
+    "eyebrow": "__Nos bureaux",
+    "heading": "Rendez-nous visite à Phnom Penh.",
+    "subtitle": "Une seule entreprise pour votre bâtiment à Phnom Penh, forte de 40 ans d'expérience en France.",
+    "siteVisit": "Visite sur site",
+    "siteVisitValue": "Une visite sur site par notre équipe technico-commerciale.",
+    "contractType": "Type de contrat",
+    "contractTypeValue": "Contrats réguliers et interventions ponctuelles selon vos besoins.",
+    "city": "Phnom Penh",
+    "cityValue": "Des bâtiments à Phnom Penh.",
+    "imageAlt": "Entrée des bureaux de Win Clean Property Management",
+    "pauseVideo": "Mettre la vidéo en pause",
+    "playVideo": "Lire la vidéo"
+  },
+  "contactUs": {
+    "title": "Contactez-nous",
     "getInTouch": "CONTACTEZ-NOUS",
     "preferToTalk": "Vous préférez nous parler ?",
     "address": "Adresse",
@@ -11,15 +26,9 @@
     "openInMaps": "Ouvrir dans Google Maps",
     "email": "E-mail",
     "emailValue": "contact@wincleanproperty.com",
-    "siteVisit": "Visite sur site",
-    "siteVisitValue": "Une visite sur site par notre équipe technico-commerciale.",
-    "contractType": "Type de contrat",
-    "contractTypeValue": "Contrats réguliers et interventions ponctuelles selon vos besoins.",
     "requestQuote": "Demander un devis",
     "call": "Appeler le {{phone}}",
-    "imageAlt": "Entrée des bureaux de Win Clean Property Management",
-    "pauseVideo": "Mettre la vidéo en pause",
-    "playVideo": "Lire la vidéo"
+    "mapAlt": "Plan du centre de Phnom Penh autour des bureaux de Win Clean"
   },
   "form": {
     "stepOf": "Étape {{step}} sur {{total}}",

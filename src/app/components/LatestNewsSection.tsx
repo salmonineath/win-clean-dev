@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { PhotoReveal } from "@/app/components/motion/PhotoReveal";
 
 import { SECTION_IDS } from "@/app/layouts/navLinks";
+import { NEWS_ARTICLE_URL } from "@/lib/site";
 import {
   DEFAULT_LANGUAGE,
   isSupportedLanguage,
@@ -18,8 +19,7 @@ const NUMBER_FONT = "font-[family-name:var(--font-inter)]";
 
 // The Fresh News article (in Khmer), opened in a new tab by "Read the article".
 // Set to null to show that line as plain text instead.
-const ARTICLE_URL: string | null =
-  "https://m.freshnews.com.kh/localnews/447687-2026-11-14-18-03-56-401";
+const ARTICLE_URL: string | null = NEWS_ARTICLE_URL;
 
 const PHOTOS = [
   { key: "ribbon", src: "/images/latest-news/ribbon-cutting.png" },
