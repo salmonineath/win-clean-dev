@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -16,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
+  languagePath,
   isSupportedLanguage,
   type Language,
 } from "@/i18n/config";
@@ -37,6 +39,7 @@ const MENU_BUTTON =
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation("navbar");
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // The nav link of the section in the middle of the screen (see below).
@@ -46,14 +49,20 @@ export const Navbar = () => {
     ? i18n.resolvedLanguage
     : DEFAULT_LANGUAGE;
 
-  // Apply the saved language after hydration, so the server HTML (English)
-  // and the first client render always match.
+  // The page's own language (<html lang>) follows the chosen one, for screen
+  // readers, browser translation and the Khmer font rules (WC-09).
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  // Each language has its own page (/, /fr, /km). A visitor who chose French
+  // or Khmer before and opens the English page is sent to their language.
   useEffect(() => {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (isSupportedLanguage(saved) && saved !== i18n.resolvedLanguage) {
-      void i18n.changeLanguage(saved);
+    if (language === DEFAULT_LANGUAGE && isSupportedLanguage(saved) && saved !== language) {
+      router.replace(languagePath(saved) + window.location.hash, { scroll: false });
     }
-  }, [i18n]);
+  }, [language, router]);
 
   // At the top of the page the navbar is see-through over the hero photo (as in
   // Figma). After 40px of scrolling it gets a solid background, so it stays
@@ -70,7 +79,8 @@ export const Navbar = () => {
   }, []);
 
   // Active link: the section crossing a line just above the middle of the
-  // screen. The quotation form (#quote) counts as Contact.
+  // screen. The whole quotation section (the form at #quote and the office
+  // block under it) counts as Contact, like the Contact us section itself.
   useEffect(() => {
     const owners = new Map<Element, string>();
     for (const link of NAV_LINKS) {
@@ -79,7 +89,7 @@ export const Navbar = () => {
     }
     const contactHref = NAV_LINKS.find((link) => link.href === `#${SECTION_IDS.contact}`)?.href;
     const quote = document.getElementById(SECTION_IDS.requestQuote);
-    if (quote && contactHref) owners.set(quote, contactHref);
+    if (quote && contactHref) owners.set(quote.closest("section") ?? quote, contactHref);
 
     const crossing = new Set<Element>();
     const observer = new IntersectionObserver(
@@ -110,9 +120,10 @@ export const Navbar = () => {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Go to the page of that language, at the same place on the page.
   const changeLanguage = (next: Language) => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
-    void i18n.changeLanguage(next);
+    if (next !== language) router.push(languagePath(next) + window.location.hash, { scroll: false });
   };
 
   // Smaller after scrolling (not while the menu is open). Only what you see
@@ -137,12 +148,13 @@ export const Navbar = () => {
       className="header-in pointer-events-none sticky top-0 z-50 w-full px-[18px] font-[family-name:var(--font-inter)] lg:px-[calc(64*var(--u))]"
     >
       {/* The bar's background, on its own layer so it can shrink from the
-          bottom (scale only: no layout change): 60.784px to 52px on phones,
-          72 to 60 design px on desktop. */}
+          bottom (scale only: no layout change): 60.784px to 52px on phones.
+          On desktop the bar is always 72 design px (its scrolled size), so it
+          doesn't change height when the page scrolls. */}
       <span
         aria-hidden
         className={`absolute inset-0 -z-10 origin-top transition-[background-color,scale] duration-300 ease-(--ease) ${background} ${
-          shrunk ? "scale-y-[0.855] lg:scale-y-[0.8333]" : ""
+          shrunk ? "scale-y-[0.855] lg:scale-y-100" : ""
         }`}
       />
       {/* Mobile: Figma puts the row 4px from the top and 16px from the bottom.
@@ -150,13 +162,13 @@ export const Navbar = () => {
           logo gets a little smaller. */}
       <nav
         className={`flex h-[var(--header-h)] w-full items-center justify-between gap-3 pt-1 pb-4 transition-[translate] duration-300 ease-(--ease) lg:py-0 [&_a]:pointer-events-auto [&_button]:pointer-events-auto ${
-          shrunk ? "-translate-y-1 lg:-translate-y-[calc(6*var(--u))]" : ""
+          shrunk ? "-translate-y-1 lg:translate-y-0" : ""
         }`}
       >
         {/* Brand logo */}
         <Link
-          href="/"
-          className={`shrink-0 origin-left transition-[scale] duration-300 ease-(--ease) ${shrunk ? "scale-[0.88]" : ""}`}
+          href={languagePath(language)}
+          className={`shrink-0 origin-left transition-[scale] duration-300 ease-(--ease) ${shrunk ? "scale-[0.88] lg:scale-100" : ""}`}
           aria-label={t("homeLink")}
           onClick={closeMenu}
         >
@@ -166,7 +178,9 @@ export const Navbar = () => {
             width={176}
             height={53}
             priority
-            className="h-auto w-[114.196px] lg:w-[calc(144*var(--u))]"
+            // Desktop: the size the logo had once the page scrolled (88% of
+            // Figma's 176 design px from 1280px, of 144 below), at all times.
+            className="h-auto w-[114.196px] lg:w-[calc(127*var(--u))] xl:w-[calc(155*var(--u))]"
           />
         </Link>
 
@@ -175,12 +189,12 @@ export const Navbar = () => {
             row still fits at 1024px (English and Khmer are unchanged). */}
         <div
           className={`hidden flex-1 items-center justify-end lg:flex ${
-            compactNav ? "gap-[calc(16*var(--u))] xl:gap-[calc(40*var(--u))]" : "gap-[calc(40*var(--u))]"
+            compactNav ? "gap-[calc(8*var(--u))] xl:gap-[calc(40*var(--u))]" : "gap-[calc(40*var(--u))]"
           }`}
         >
           <ul
             className={`flex items-center ${
-              compactNav ? "gap-[calc(4*var(--u))] xl:gap-[calc(8*var(--u))]" : "gap-[calc(8*var(--u))]"
+              compactNav ? "gap-[calc(2*var(--u))] xl:gap-[calc(8*var(--u))]" : "gap-[calc(8*var(--u))]"
             }`}
           >
             {NAV_LINKS.map((link) => (
@@ -395,17 +409,19 @@ const MenuActions = ({
   );
 };
 
-// Each option is written in its own language, so these labels are not
-// translated. `short` is shown on the button, `name` in the list.
-const LANGUAGE_OPTIONS: { value: Language; short: string; name: string }[] = [
-  { value: "en", short: "EN", name: "English" },
-  { value: "fr", short: "FR", name: "Français" },
-  { value: "km", short: "ខ្មែរ", name: "ខ្មែរ" },
+// The languages, with their flags, in the order and with the names of the
+// Figma menu.
+const LANGUAGE_OPTIONS: { value: Language; name: string; flag: string }[] = [
+  { value: "en", name: "English", flag: "/images/navbar/flags/gb.svg" },
+  { value: "km", name: "Khmer", flag: "/images/navbar/flags/kh.svg" },
+  { value: "fr", name: "French", flag: "/images/navbar/flags/fr.svg" },
 ];
 
-// Language dropdown: a button with the current language and a chevron, and a
-// list of the languages under it. Closes on a choice, Escape, or a click
-// outside; the arrow keys move between the options.
+// Language dropdown (Figma 37485:32650 and 37485:32831): a 64×36 glass button
+// with the current flag and a chevron, and a white menu under it, right
+// aligned, 4px below (flag, name, and a tick on the current language).
+// Closes on a choice, Escape, or a click outside; the arrow keys move between
+// the options.
 const LanguageSwitch = ({
   language,
   onChange,
@@ -424,14 +440,14 @@ const LanguageSwitch = ({
   useEffect(() => {
     if (!open) return;
     // Focus the current language, so the keyboard starts from there.
-    listRef.current?.querySelector<HTMLButtonElement>("[aria-current]")?.focus();
+    listRef.current?.querySelector<HTMLButtonElement>("[aria-current]")?.focus({ preventScroll: true });
     const onPointerDown = (event: globalThis.PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        buttonRef.current?.focus();
+        buttonRef.current?.focus({ preventScroll: true });
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -448,17 +464,19 @@ const LanguageSwitch = ({
     const items = [...(listRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
     const index = items.indexOf(document.activeElement as HTMLButtonElement);
     const step = event.key === "ArrowDown" ? 1 : -1;
-    items[(index + step + items.length) % items.length]?.focus();
+    items[(index + step + items.length) % items.length]?.focus({ preventScroll: true });
   };
 
   const choose = (value: Language) => {
     setOpen(false);
-    buttonRef.current?.focus();
+    buttonRef.current?.focus({ preventScroll: true });
     if (value !== language) onChange(value);
   };
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative shrink-0">
+      {/* Glass on dark: Figma adds #171717 (plus-lighter) over the bar, about
+          a 9% white veil; the edge is the flat version of its inner shadows. */}
       <button
         ref={buttonRef}
         type="button"
@@ -466,21 +484,17 @@ const LanguageSwitch = ({
         aria-expanded={open}
         aria-controls="language-menu"
         onClick={() => setOpen((value) => !value)}
-        className="flex h-[calc(36*var(--u))] items-center gap-[calc(4*var(--u))] px-[calc(4*var(--u))] text-[length:calc(16*var(--u))] leading-[calc(20*var(--u))] font-medium text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="flex h-[calc(36*var(--u))] shrink-0 items-center gap-[calc(8*var(--u))] rounded-[2px] bg-white/[0.09] p-[calc(8*var(--u))] shadow-[0px_0px_2px_0px_#0000001a,0px_1px_8px_0px_#0000001a,inset_0_0_0_0.6px_#ffffff40,inset_0_1px_0_#ffffff33] backdrop-blur-[6px] transition-colors hover:bg-white/[0.16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        <span lang={current.value}>{current.short}</span>
-        <svg
-          aria-hidden
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`size-[calc(16*var(--u))] transition-transform duration-300 ${open ? "rotate-180" : ""}`}
-        >
-          <path d="m4 6 4 4 4-4" />
-        </svg>
+        <Image src={current.flag} alt="" width={20} height={20} className="size-[calc(20*var(--u))]" />
+        {/* Figma's angle-up-small, shown pointing up while the menu is open. */}
+        <Image
+          src="/images/navbar/angle-up-small.svg"
+          alt=""
+          width={20}
+          height={20}
+          className={`size-[calc(20*var(--u))] transition-transform duration-300 ${open ? "" : "rotate-180"}`}
+        />
       </button>
 
       {open && (
@@ -489,7 +503,7 @@ const LanguageSwitch = ({
           id="language-menu"
           aria-label={label}
           onKeyDown={moveFocus}
-          className="menu-in pointer-events-auto absolute top-[calc(100%+calc(8*var(--u)))] right-0 z-10 min-w-[160px] rounded-[4px] border-[0.5px] border-[#30445a] bg-[#101f32] p-1 shadow-[0px_8px_24px_0px_#00000040]"
+          className="menu-in pointer-events-auto absolute top-[calc(100%+calc(4*var(--u)))] right-0 z-10 w-[calc(133*var(--u))] rounded-[4px] bg-white p-[calc(4*var(--u))] shadow-[0px_8px_24px_0px_#00000033]"
         >
           {LANGUAGE_OPTIONS.map((option) => {
             const active = option.value === language;
@@ -497,25 +511,20 @@ const LanguageSwitch = ({
               <li key={option.value}>
                 <button
                   type="button"
-                  lang={option.value}
                   aria-current={active ? "true" : undefined}
                   onClick={() => choose(option.value)}
-                  className="flex h-10 w-full items-center justify-between gap-3 rounded-[2px] px-3 text-left text-sm leading-4 font-medium text-white transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
+                  className="flex h-[calc(36*var(--u))] w-full items-center gap-[calc(8*var(--u))] p-[calc(8*var(--u))] text-left text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] transition-colors hover:bg-[#eef4fb] focus-visible:bg-[#eef4fb] focus-visible:outline-none"
                 >
-                  {option.name}
+                  <Image src={option.flag} alt="" width={20} height={20} className="size-[calc(20*var(--u))] shrink-0" />
+                  <span className="flex-1">{option.name}</span>
                   {active && (
-                    <svg
-                      aria-hidden
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="size-4 shrink-0"
-                    >
-                      <path d="m3.5 8.5 3 3 6-7" />
-                    </svg>
+                    <Image
+                      src="/images/navbar/check.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="size-[calc(20*var(--u))] shrink-0"
+                    />
                   )}
                 </button>
               </li>
@@ -530,7 +539,7 @@ const LanguageSwitch = ({
 const QuoteButton = ({ label }: { label: string }) => (
   <Link
     href={REQUEST_QUOTE_HREF}
-    className="lift flex h-[calc(36*var(--u))] items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-white"
+    className="lift flex h-[calc(36*var(--u))] min-w-[calc(137*var(--u))] shrink-0 items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-white"
   >
     {label}
   </Link>

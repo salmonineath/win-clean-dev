@@ -4,6 +4,21 @@
     "intro": "Nos bureaux se trouvent rue 154, à Daun Penh, au centre de Phnom Penh."
   },
   "office": {
+    "eyebrow": "Nos bureaux",
+    "heading": "Rendez-nous visite à Phnom Penh.",
+    "subtitle": "Une seule entreprise pour votre bâtiment à Phnom Penh, forte de 40 ans d'expérience en France.",
+    "siteVisit": "Visite sur site",
+    "siteVisitValue": "Une visite sur site par notre équipe technico-commerciale.",
+    "contractType": "Type de contrat",
+    "contractTypeValue": "Contrats réguliers et interventions ponctuelles selon vos besoins.",
+    "city": "Phnom Penh",
+    "cityValue": "Des bâtiments à Phnom Penh.",
+    "imageAlt": "Entrée des bureaux de Win Clean Property Management",
+    "pauseVideo": "Mettre la vidéo en pause",
+    "playVideo": "Lire la vidéo"
+  },
+  "contactUs": {
+    "title": "Contactez-nous",
     "getInTouch": "CONTACTEZ-NOUS",
     "preferToTalk": "Vous préférez nous parler ?",
     "address": "Adresse",
@@ -11,15 +26,12 @@
     "openInMaps": "Ouvrir dans Google Maps",
     "email": "E-mail",
     "emailValue": "contact@wincleanproperty.com",
-    "siteVisit": "Visite sur site",
-    "siteVisitValue": "Une visite sur site par notre équipe technico-commerciale.",
-    "contractType": "Type de contrat",
-    "contractTypeValue": "Contrats réguliers et interventions ponctuelles selon vos besoins.",
     "requestQuote": "Demander un devis",
     "call": "Appeler le {{phone}}",
-    "imageAlt": "Entrée des bureaux de Win Clean Property Management",
-    "pauseVideo": "Mettre la vidéo en pause",
-    "playVideo": "Lire la vidéo"
+    "mapAlt": "Carte Google des bureaux de Win Clean, rue 154, Daun Penh, Phnom Penh",
+    "mapLinkLabel": "Ouvrir l’emplacement des bureaux de Win Clean dans Google Maps (nouvel onglet)",
+    "mapDarkMode": "Passer la carte en mode sombre",
+    "mapLightMode": "Passer la carte en mode clair"
   },
   "form": {
     "stepOf": "Étape {{step}} sur {{total}}",
@@ -84,7 +96,7 @@
       "email": "E-mail",
       "preferredContact": "Moyen de contact préféré",
       "companyName": "Nom de l'entreprise",
-      "phoneNumber": "Numéro de téléphone",
+      "phoneNumber": "Téléphone",
       "additionalInfo": "Informations complémentaires"
     },
     "errors": {
@@ -170,7 +182,7 @@
   },
   "locationPrefix": "Phnom Penh, ",
   "result": {
-    "successTitle": "Demandez un devis, en ligne ou par téléphone",
+    "successTitle": "Merci, votre demande a bien été envoyée",
     "successText": "Merci. Notre équipe vous contactera pour organiser une visite sur site.",
     "newRequest": "Nouvelle demande",
     "printSummary": "Imprimer le récapitulatif",

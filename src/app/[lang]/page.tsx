@@ -9,7 +9,8 @@ import { WhyWinCleanSection } from "@/app/components/WhyWinCleanSection";
 import { Footer } from "@/app/layouts/Footer";
 import { Navbar } from "@/app/layouts/Navbar";
 import { MotionRuntime } from "@/app/components/motion/MotionRuntime";
-import { ContactSection } from "./components/Quotation/ContactSection"
+import { ContactSection } from "@/app/components/Quotation/ContactSection";
+import { ContactUsSection } from "@/app/components/Quotation/ContactUsSection";
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <LatestNewsSection />
 
         <ContactSection />
+        <ContactUsSection />
       </main>
       <Footer />
       {/* Last, so it starts after every section above has hydrated (it marks

@@ -62,7 +62,7 @@ const OfficeVideo = ({ plate, label, pauseLabel, playLabel }: OfficeVideoProps) 
                 <video
                     ref={videoRef}
                     src="/images/office-video.mp4"
-                    poster="/images/office-front.png"
+                    poster="/images/office-front.webp"
                     muted
                     loop
                     playsInline

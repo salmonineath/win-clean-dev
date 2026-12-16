@@ -32,7 +32,8 @@ body {
    window (capped at 1.5px) so wide screens keep the same proportions. */
 :root {
   --u: 1px;
-  /* Mobile header from the Figma mobile navbar; desktop is 72 design px. */
+  /* Mobile header from the Figma mobile navbar; desktop is 72 design px
+     (the navbar's scrolled size, kept at all times). */
   --header-h: 60.784px;
 }
 
@@ -74,4 +75,16 @@ html {
   body:has(> .print-area) > :not(.print-area) {
     display: none !important;
   }
+}
+
+/* Short line before a caption or eyebrow ("__Our office" in Figma), drawn
+   here so the texts carry no "__" (WC-03). About as wide as the two
+   underscores were, on the same baseline, in the text colour. */
+.lead-line::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  margin-right: 0.08em;
+  border-bottom: 1px solid currentColor;
+  vertical-align: -0.12em;
 }

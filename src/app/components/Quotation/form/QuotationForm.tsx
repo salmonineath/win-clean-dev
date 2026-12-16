@@ -22,6 +22,7 @@ import {
     validateDetails,
     validateProperty,
 } from "./validation";
+import { useQuotePropertySelection } from "@/lib/quotePropertySelection";
 
 /*
  * Next button fill, taken from the design's layers: a #2565B3 → #1A5192 gradient
@@ -124,6 +125,13 @@ const QuotationForm = () => {
     const PROPERTY_STEP = 1;
     const SERVICES_STEP = 2;
     const DETAILS_STEP = 3;
+
+    // A card chosen in "What kind of property?" (PropertyStrip) selects that
+    // property type here and shows step 1, also over a restored draft (WC-01).
+    useQuotePropertySelection((value) => {
+        updateData({ propertyType: value });
+        showStep(PROPERTY_STEP);
+    });
 
     const propertyErrors = validateProperty(data);
     const propertyValid = data.propertyType !== null && Object.keys(propertyErrors).length === 0;
@@ -324,9 +332,15 @@ const QuotationForm = () => {
                         <span className="[text-shadow:0_0.5px_4px_rgba(0,0,0,0.12)]">{t("form.back")}</span>
                     </button>
                 )}
+                {/* Pressing Next doesn't take focus from the field being typed
+                    in: that blur would show the field's error and push this
+                    button down mid-tap, and on touch screens the tap would then
+                    be lost (WC-02). The click still submits and shows every
+                    error; keyboard use is unchanged. */}
                 <button
                     type="submit"
                     disabled={!canContinue}
+                    onMouseDown={(event) => event.preventDefault()}
                     style={{
                         backgroundImage: !canContinue
                             ? NEXT_DISABLED_BG

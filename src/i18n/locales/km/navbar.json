@@ -1,6 +1,6 @@
 {
-  "homeLink": "ទំព័រដើម WIN Clean",
-  "logoAlt": "WIN Clean គ្រប់គ្រងអចលនទ្រព្យ",
+  "homeLink": "ទំព័រដើម Win Clean",
+  "logoAlt": "Win Clean គ្រប់គ្រងអចលនទ្រព្យ",
   "links": {
     "about": "អំពីយើង",
     "services": "សេវាកម្ម",
@@ -13,5 +13,5 @@
   "language": "ភាសា",
   "openMenu": "បើកម៉ឺនុយ",
   "closeMenu": "បិទម៉ឺនុយ",
-  "call": "ហៅទូរសព្ទ {{phone}}"
+  "call": "ហៅទូរស័ព្ទ {{phone}}"
 }
