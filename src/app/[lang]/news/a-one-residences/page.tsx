@@ -166,7 +166,7 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
               width={NEWS_PHOTOS[0].width}
               height={NEWS_PHOTOS[0].height}
               sizes="(min-width: 848px) 800px, 100vw"
-              priority
+              preload
               className="h-auto w-full rounded-lg"
             />
             <figcaption className="lead-line text-xs leading-4 text-white/70 sm:text-sm">{text.caption}</figcaption>

@@ -184,7 +184,7 @@ export const Navbar = () => {
             alt={t("logoAlt")}
             width={176}
             height={53}
-            priority
+            preload
             // Desktop: the size the logo had once the page scrolled (88% of
             // Figma's 176 design px from 1280px, of 144 below), at all times.
             className="h-auto w-[114.196px] lg:w-[calc(127*var(--u))] xl:w-[calc(155*var(--u))]"

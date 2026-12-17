@@ -20,7 +20,7 @@ const OfficeInformation = () => {
     const infoItems = [
         { icon: "/images/office/eye.svg", title: t("office.siteVisit"), description: t("office.siteVisitValue") },
         { icon: "/images/office/repeat.svg", title: t("office.contractType"), description: t("office.contractTypeValue") },
-        { icon: "/images/office/location-pin.svg", title: t("office.city"), description: t("office.cityValue") },
+        { icon: "/images/office/location-pin.svg", title: t("contactUs.address"), description: t("contactUs.addressValue") },
     ];
 
     return (
