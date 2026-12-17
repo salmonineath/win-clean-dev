@@ -28,5 +28,10 @@
   },
   "previousPhoto": "Photo précédente",
   "nextPhoto": "Photo suivante",
-  "showPhoto": "Afficher la photo {{number}}"
+  "showPhoto": "Afficher la photo {{number}}",
+  "articlePage": {
+    "home": "Accueil",
+    "backHome": "Retour à l'accueil",
+    "description": "Win Clean Property Management a signé un protocole d'accord comme partenaire de gestion d'A-One Residences, 34 étages, à Koh Pich, le 11 novembre 2026."
+  }
 }

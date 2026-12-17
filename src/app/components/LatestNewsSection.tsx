@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
 import { PhotoReveal } from "@/app/components/motion/PhotoReveal";
 
 import { SECTION_IDS } from "@/app/layouts/navLinks";
-import { NEWS_ARTICLE_URL } from "@/lib/site";
+import { NEWS_ARTICLE_URL, NEWS_PAGE_PATH } from "@/lib/site";
 import {
   DEFAULT_LANGUAGE,
   isSupportedLanguage,
@@ -234,8 +235,14 @@ export const LatestNewsSection = () => {
             </p>
 
             <div className="flex flex-col gap-4">
+              {/* The title opens the article's own page (/news/..., /fr/news/...). */}
               <h3 data-reveal-item="" className="text-[24px] leading-8 font-medium xl:w-[592px]">
-                {t("article.title")}
+                <Link
+                  href={(language === DEFAULT_LANGUAGE ? "" : `/${language}`) + NEWS_PAGE_PATH}
+                  className="rounded-[2px] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {t("article.title")}
+                </Link>
               </h3>
               <p
                 data-reveal-item=""

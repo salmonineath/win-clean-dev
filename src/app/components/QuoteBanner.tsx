@@ -24,7 +24,10 @@ const POINTS = [
 // - Below 640px: the Figma mobile page (16px sides, 64px top and bottom,
 //   24px gaps, smaller type, full-width frosted points card under the text).
 // - 640px to 1279px: the points card under the text, with larger type.
-// - From 1280px: 1440×484 frame, 1240px content.
+// - From 1280px: 1440×484 frame, 1240px content. The points card keeps its
+//   width (359px in Figma, or wider when its text needs it) and the text column
+//   takes the rest (849px at 1440px), so the card is never squeezed on
+//   1280-1439px laptop screens.
 export const QuoteBanner = () => {
   const { t, i18n } = useTranslation("quoteBanner");
 
@@ -64,7 +67,7 @@ export const QuoteBanner = () => {
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-16 sm:gap-8 sm:px-6 xl:min-h-[484px] xl:flex-row xl:items-center xl:px-[100px] xl:py-[96px]">
         <div
           data-reveal-group=""
-          className="flex flex-col items-start gap-6 sm:gap-8 xl:w-[849px] xl:shrink-0"
+          className="flex flex-col items-start gap-6 sm:gap-8 xl:min-w-0 xl:flex-1"
         >
           <p data-reveal-item="" className="text-sm leading-4 font-medium sm:text-2xl sm:leading-8">
             {t("eyebrow")}
@@ -104,7 +107,7 @@ export const QuoteBanner = () => {
         <ul
           data-reveal-group=""
           style={{ "--delay": "0.25s" } as CSSProperties}
-          className="flex w-full flex-col gap-3 rounded-2xl bg-black/40 px-8 py-6 max-sm:shadow-[inset_0_0_0_1px_#ffffff33] max-sm:backdrop-blur-[40px] sm:w-fit xl:w-auto xl:min-w-0 xl:flex-1">
+          className="flex w-full flex-col gap-3 rounded-2xl bg-black/40 px-8 py-6 max-sm:shadow-[inset_0_0_0_1px_#ffffff33] max-sm:backdrop-blur-[40px] sm:w-fit xl:w-max xl:min-w-[359px] xl:shrink-0">
           {POINTS.map((point) => (
             <li
               key={point.key}

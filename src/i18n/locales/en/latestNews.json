@@ -25,5 +25,10 @@
   },
   "previousPhoto": "Previous photo",
   "nextPhoto": "Next photo",
-  "showPhoto": "Show photo {{number}}"
+  "showPhoto": "Show photo {{number}}",
+  "articlePage": {
+    "home": "Home",
+    "backHome": "Back to the home page",
+    "description": "Win Clean Property Management signed an MoU as management partner of A-One Residences, a 34-storey building on Koh Pich, Phnom Penh, on 11 November 2026."
+  }
 }

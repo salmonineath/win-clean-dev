@@ -7,6 +7,11 @@
 // NEXT_PUBLIC_SITE_URL where the site is deployed if the domain is different.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.wincleanproperty.com").replace(/\/+$/, "");
 
+// The date the home page's content last changed (YYYY-MM-DD), shown to search
+// engines as <lastmod> in sitemap.xml. Change it when you change the texts
+// or photos, not on every build: Google ignores a date that always changes.
+export const CONTENT_UPDATED = "2026-12-16";
+
 export const SITE_NAME = "Win Clean Property Management";
 export const SITE_SHORT_NAME = "Win Clean";
 
@@ -19,18 +24,25 @@ export const SITE_DESCRIPTION =
 // The same title and description for /fr and /km (WC-10), built from words
 // the site already uses in those languages.
 export const SITE_META = {
-    en: { title: SITE_TITLE, description: SITE_DESCRIPTION, ogLocale: "en_US" },
+    en: {
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        ogLocale: "en_US",
+        shareImageAlt: "Win Clean Property Management: cleaning, security, maintenance and property management in Phnom Penh",
+    },
     fr: {
         title: "Win Clean | Nettoyage et gestion immobilière, Phnom Penh",
         description:
             "Nettoyage, vitres, sécurité, maintenance et gestion immobilière pour copropriétés, bureaux, hôtels et stades à Phnom Penh. 40 ans d'expérience française.",
         ogLocale: "fr_FR",
+        shareImageAlt: "Win Clean Property Management : nettoyage, sécurité, maintenance et gestion immobilière à Phnom Penh",
     },
     km: {
         title: "Win Clean | សេវាសម្អាត និងគ្រប់គ្រងអចលនទ្រព្យ ភ្នំពេញ",
         description:
             "សេវាសម្អាត សម្អាតកញ្ចក់ សន្តិសុខ ថែទាំ និងគ្រប់គ្រងអចលនទ្រព្យ សម្រាប់ខុនដូ ការិយាល័យ សណ្ឋាគារ និងកីឡដ្ឋាន នៅភ្នំពេញ។ បទពិសោធន៍ 40 ឆ្នាំពីប្រទេសបារាំង។",
         ogLocale: "km_KH",
+        shareImageAlt: "Win Clean Property Management៖ សេវាសម្អាត សន្តិសុខ ថែទាំ និងគ្រប់គ្រងអចលនទ្រព្យ នៅភ្នំពេញ",
     },
 } as const;
 
@@ -44,7 +56,7 @@ export const CONTACT = {
         addressCountry: "KH",
     },
     // The office pin on Google Maps (MAPS_HREF in src/app/layouts/navLinks.ts).
-    geo: { latitude: 11.5665266, longitude: 104.9206684 },
+    geo: { latitude: 11.566601, longitude: 104.9206825 },
 };
 
 // The five services and four kinds of property on the page.
@@ -76,4 +88,17 @@ export const HOW_WE_WORK = [
 ];
 
 // The Fresh News article (in Khmer) in the Latest news section.
+// The news article's own page on this site (/news/..., /fr/news/...,
+// /km/news/...), built from latestNews.json, and its photos.
+export const NEWS_PAGE_PATH = "/news/a-one-residences";
+export const NEWS_PUBLISHED = "2026-11-11";
+// The date the news article page's content last changed (YYYY-MM-DD), its
+// <lastmod> in sitemap.xml. Change it when you change the article's texts or
+// photos (latestNews.json, NEWS_PHOTOS).
+export const NEWS_UPDATED = "2026-12-16";
+export const NEWS_PHOTOS = [
+    { key: "ribbon", src: "/images/latest-news/ribbon-cutting.png", width: 1804, height: 872 },
+    { key: "guests", src: "/images/latest-news/guests.png", width: 1358, height: 1159 },
+] as const;
+
 export const NEWS_ARTICLE_URL = "https://m.freshnews.com.kh/localnews/447687-2026-11-14-18-03-56-401";

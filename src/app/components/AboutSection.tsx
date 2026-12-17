@@ -201,9 +201,11 @@ export const AboutSection = () => {
                     {t(`timeline.${item}.name`)}
                   </p>
                   {item === "aOne" ? (
+                    // -my/py: a 24px tall tap area (WCAG 2.5.8) that takes no
+                    // extra room, so the timeline doesn't move (WC-18).
                     <a
                       href={`#${SECTION_IDS.news}`}
-                      className="self-start text-sm leading-4 text-white/70 underline underline-offset-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base sm:leading-5"
+                      className="-my-1 self-start py-1 text-sm leading-4 text-white/70 underline sm:-my-0.5 sm:py-0.5 underline-offset-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base sm:leading-5"
                     >
                       {t(`timeline.${item}.detail`)}
                     </a>

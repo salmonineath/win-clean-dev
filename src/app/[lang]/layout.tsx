@@ -51,19 +51,20 @@ const pageLanguage = (lang: string): Language => {
 // The preview shown when the link is shared (public/opengraph-image.jpg).
 // Kept in public/ rather than as app/opengraph-image.jpg so Next's own pages
 // (404, error) don't pick it up without the site address.
+// Its description is in the page's language (SITE_META).
 const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
   type: "image/jpeg",
-  alt: "Win Clean Property Management: cleaning, security, maintenance and property management in Phnom Penh",
 };
 
 // Search and sharing (SEO): title, description, canonical address, language
 // versions and the share preview.
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const language = pageLanguage((await params).lang);
-  const { title, description, ogLocale } = SITE_META[language];
+  const { title, description, ogLocale, shareImageAlt } = SITE_META[language];
+  const shareImage = { ...SHARE_IMAGE, alt: shareImageAlt };
   const path = languagePath(language);
   return {
     metadataBase: new URL(SITE_URL),
@@ -95,13 +96,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       description,
       locale: ogLocale,
       alternateLocale: SUPPORTED_LANGUAGES.filter((other) => other !== language).map((other) => SITE_META[other].ogLocale),
-      images: [SHARE_IMAGE],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [SHARE_IMAGE],
+      images: [shareImage],
     },
     robots: {
       index: true,
@@ -133,7 +134,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_HEAD_SCRIPT }} />
-        <StructuredData language={language} />
+        <StructuredData />
       </head>
       <body className="min-h-full flex flex-col">
         <I18nProvider language={language}>{children}</I18nProvider>

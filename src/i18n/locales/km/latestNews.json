@@ -25,5 +25,10 @@
   },
   "previousPhoto": "រូបភាពមុន",
   "nextPhoto": "រូបភាពបន្ទាប់",
-  "showPhoto": "បង្ហាញរូបភាពទី {{number}}"
+  "showPhoto": "បង្ហាញរូបភាពទី {{number}}",
+  "articlePage": {
+    "home": "ទំព័រដើម",
+    "backHome": "ត្រឡប់ទៅទំព័រដើម",
+    "description": "Win Clean Property Management បានចុះហត្ថលេខាលើអនុស្សរណៈ ក្នុងនាមជាដៃគូគ្រប់គ្រង A-One Residences អគារ 34 ជាន់ នៅកោះពេជ្រ ថ្ងៃទី 11 ខែវិច្ឆិកា ឆ្នាំ 2026។"
+  }
 }

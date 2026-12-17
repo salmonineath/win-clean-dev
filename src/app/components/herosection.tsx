@@ -44,13 +44,13 @@ export const HeroSection = () => {
 
   return (
     // The negative margin pulls the photo up behind the sticky navbar, as in the
-    // design. It is at least 810 design pixels tall (the Figma frame) and always
-    // reaches the bottom of the window.
+    // design. On desktop it is 810px tall, as in the Figma frame (taller only
+    // when the content needs it); phones keep a full-screen hero.
     <section
       lang={language}
       aria-labelledby="hero-title"
       // overflow-hidden keeps the photo's zoom and parallax inside the section.
-      className="relative isolate -mt-[var(--header-h)] flex min-h-svh flex-col overflow-hidden font-[family-name:var(--font-inter)] lg:min-h-[max(100svh,calc(810*var(--u)))]"
+      className="relative isolate -mt-[var(--header-h)] flex min-h-svh flex-col overflow-hidden font-[family-name:var(--font-inter)] lg:min-h-[810px]"
     >
       {/* Phones: a photo strip at the top (object position matches the Figma
           crop), darkened 40%, and 50% behind the navbar. 640px and up: the
@@ -77,18 +77,19 @@ export const HeroSection = () => {
 
       {/* The panel is centred in the space below the header: 140px above and below
           it in the Figma frame, about 28% from the top. At 1440px it sits 100px
-          (7%) from the left and is 658px (45.7%) wide; both scale with --u. */}
+          from the left and is 658px wide (the content is at most 1440px wide and
+          centred on wider screens). */}
       {/* Phones (Figma mobile frame): the blue panel fills the screen under the
           photo strip, 16px side padding, content centred with at least 32px
           above and below. */}
-      <div className="flex flex-1 flex-col pt-[calc(var(--header-h)+232.216px)] sm:justify-center sm:px-6 sm:pt-[calc(var(--header-h)+48px)] sm:pb-12 lg:px-[calc(100*var(--u))] lg:pt-[calc(var(--header-h)+calc(48*var(--u)))] lg:pb-[calc(48*var(--u))]">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col pt-[calc(var(--header-h)+232.216px)] sm:justify-center sm:px-6 sm:pt-[calc(var(--header-h)+48px)] sm:pb-12 lg:px-[calc(100*var(--u))] lg:pt-[calc(var(--header-h)+calc(48*var(--u)))] lg:pb-[calc(48*var(--u))]">
         <div className="flex w-full flex-1 flex-col justify-center bg-[#1a5192] px-4 py-8 sm:w-fit sm:max-w-full sm:flex-none sm:px-[calc(64*var(--u))] sm:py-[calc(56*var(--u))]">
           {/* Entrance: eyebrow, title, subtitle and buttons rise in one after
               another when the page opens (--i is each one's place in line). */}
           <div className="flex w-full flex-col gap-8 sm:w-[calc(530*var(--u))] sm:gap-[calc(32*var(--u))]">
             <p
               style={rise(0)}
-              className="hero-rise text-xs leading-[14px] text-white sm:text-[length:calc(15*var(--u))] sm:leading-[calc(20*var(--u))] sm:font-semibold sm:tracking-[-0.23px]">
+              className="hero-rise text-xs leading-[14px] text-white sm:text-[length:calc(16*var(--u))] sm:leading-[calc(20*var(--u))]">
               {t("eyebrow")}
             </p>
 

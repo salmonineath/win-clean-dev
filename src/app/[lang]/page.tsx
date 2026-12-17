@@ -9,12 +9,17 @@ import { WhyWinCleanSection } from "@/app/components/WhyWinCleanSection";
 import { Footer } from "@/app/layouts/Footer";
 import { Navbar } from "@/app/layouts/Navbar";
 import { MotionRuntime } from "@/app/components/motion/MotionRuntime";
+import { homePage, JsonLd } from "@/app/components/seo/StructuredData";
+import { DEFAULT_LANGUAGE, isSupportedLanguage, type Language } from "@/i18n/config";
 import { ContactSection } from "@/app/components/Quotation/ContactSection";
 import { ContactUsSection } from "@/app/components/Quotation/ContactUsSection";
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  const language: Language = isSupportedLanguage(lang) ? lang : DEFAULT_LANGUAGE;
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={homePage(language)} />
       <Navbar />
       <main className="flex-1">
         <HeroSection />

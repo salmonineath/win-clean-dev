@@ -56,6 +56,15 @@ export const isSupportedLanguage = (value: unknown): value is Language =>
 export const languagePath = (language: Language) =>
   language === DEFAULT_LANGUAGE ? "/" : `/${language}`;
 
+// The same page in another language: "/news/x" (English) <-> "/fr/news/x".
+export const localizePath = (pathname: string, from: Language, to: Language) => {
+  const prefix = from === DEFAULT_LANGUAGE ? "" : `/${from}`;
+  let rest = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname;
+  if (rest === "/") rest = "";
+  const path = (to === DEFAULT_LANGUAGE ? "" : `/${to}`) + rest;
+  return path || "/";
+};
+
 const OPTIONS = {
   resources,
   fallbackLng: DEFAULT_LANGUAGE,

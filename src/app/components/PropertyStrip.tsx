@@ -19,8 +19,9 @@ const OPTIONS: { value: QuotePropertyType; icon: string }[] = [
 // Below 640px the Figma mobile page applies (16px sides, 64px top and bottom,
 // 20px title, 14px subtitle, 52px option rows with the arrow at the right
 // edge).
-// From 1024px sizes use var(--u) (one Figma pixel, see globals.css) so the
-// strip scales with the hero on wide screens.
+// From 1024px sizes use var(--u) (one Figma pixel, see globals.css). From
+// 1280px the strip is 130px tall (24px above and below the 82px row) and its
+// content at most 1240px wide, as in the Figma frame.
 export const PropertyStrip = () => {
   const { t, i18n } = useTranslation("propertyStrip");
 
@@ -32,7 +33,7 @@ export const PropertyStrip = () => {
     <section
       lang={language}
       aria-labelledby="property-strip-title"
-      className="bg-[#101f32] px-4 py-16 sm:px-6 sm:py-10 font-[family-name:var(--font-inter)] lg:px-[calc(100*var(--u))] lg:py-[calc(48*var(--u))]"
+      className="bg-[#101f32] px-4 py-16 sm:px-6 sm:py-10 font-[family-name:var(--font-inter)] lg:px-[calc(100*var(--u))] lg:py-[calc(48*var(--u))] xl:py-[24px]"
     >
       {/* One row from 1280px (as in Figma): the heading on the left, top-aligned
           in the 82px row, at its natural width up to 340px (the English title
@@ -42,7 +43,7 @@ export const PropertyStrip = () => {
           fit, as in the Figma desktop frame. */}
       {/* Phones: Figma's content box is 367px in a 361px space, so the
           arrows sit 10px from the right edge (-mr-1.5). */}
-      <div className="-mr-1.5 flex flex-col gap-6 sm:mr-0 lg:gap-[calc(16*var(--u))] xl:h-[calc(82*var(--u))] xl:flex-row xl:items-center xl:gap-[calc(24*var(--u))]">
+      <div className="-mr-1.5 flex flex-col gap-6 sm:mr-0 xl:mx-auto xl:max-w-[1240px] lg:gap-[calc(16*var(--u))] xl:h-[calc(82*var(--u))] xl:flex-row xl:items-center xl:gap-[calc(24*var(--u))]">
         <div
           data-reveal=""
           className="flex min-w-0 flex-col gap-1 lg:gap-[calc(4*var(--u))] xl:max-w-[calc(340*var(--u))] xl:shrink-0 xl:self-stretch"
