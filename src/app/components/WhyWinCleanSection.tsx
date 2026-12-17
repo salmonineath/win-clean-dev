@@ -78,12 +78,12 @@ const StepItem = ({ number, title, description, titleWeight }: StepItemProps) =>
   </li>
 );
 
-// Sizes are fixed Figma pixels and never scale: 1240px content (649px list +
-// 40px gap + 551px photo), 292px steps, Figma font sizes at every width. The
+// Sizes are fixed Figma pixels and never scale: 1240px content (600px list +
+// 40px gap + 600px team photo), 292px steps, Figma font sizes at every width. The
 // side padding, not the content, shrinks between 1440px and 1280px. Below
 // 1280px the photo drops under the list and the steps wrap. Below 640px the
 // Figma mobile page applies: 16px sides, 64px top and bottom, 24px gaps, the
-// 361×320 photo above the list and the steps in a vertical line.
+// team photo (whole, at its own shape) above the list and the steps in a vertical line.
 export const WhyWinCleanSection = () => {
   const { t, i18n } = useTranslation("whyWinClean");
 
@@ -125,11 +125,11 @@ export const WhyWinCleanSection = () => {
           </p>
         </div>
 
-        {/* Reasons list + photo. The photo stretches to the list's height. */}
+        {/* Reasons list + photo. */}
         <div className="flex flex-col gap-[40px] xl:w-[1240px] xl:flex-row xl:items-stretch">
           <ul
             data-reveal-group=""
-            className="flex w-full max-w-[649px] flex-col xl:w-[649px] xl:shrink-0"
+            className="flex w-full max-w-[600px] flex-col xl:w-[600px] xl:shrink-0"
           >
             {REASONS.map((reason) => (
               <ReasonItem
@@ -140,22 +140,21 @@ export const WhyWinCleanSection = () => {
               />
             ))}
           </ul>
-          <div className="relative order-first h-[320px] w-full max-w-[551px] overflow-hidden sm:order-none sm:h-[402px] sm:rounded-2xl xl:h-auto xl:w-[551px] xl:shrink-0">
+          {/* The photo's own shape (1200×803) at every size, so it is never
+              enlarged or cropped and the whole team shows; centred beside
+              the list on desktop. */}
+          <div className="relative order-first aspect-[1200/803] w-full max-w-[600px] overflow-hidden sm:order-none sm:rounded-2xl xl:w-[600px] xl:shrink-0 xl:self-center">
             <PhotoReveal plate="#101f32">
               <Image
-                src="/images/why-win-clean/independence-monument.png"
+                src="/images/why-win-clean/team-photo.png"
                 alt={t("imageAlt")}
                 fill
-                sizes="(min-width: 640px) 551px, 100vw"
+                sizes="(min-width: 640px) 600px, 100vw"
                 className="object-cover"
               />
             </PhotoReveal>
-            <div aria-hidden className="absolute inset-0 bg-black/30" />
-            {/* Phones: the Figma mobile photo has a 1px frame 16px inside. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-4 border border-[#d5d7da] sm:hidden"
-            />
+            {/* Figma: a 10% black wash over the photo. */}
+            <div aria-hidden className="absolute inset-0 bg-black/10" />
           </div>
         </div>
 

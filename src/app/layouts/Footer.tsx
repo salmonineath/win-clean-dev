@@ -9,9 +9,17 @@ import { DEFAULT_LANGUAGE, isSupportedLanguage, languagePath, type Language } fr
 
 import { CONTACT } from "@/lib/site";
 import { MAPS_HREF, NAV_LINKS, PHONE_DISPLAY, PHONE_HREF, REQUEST_QUOTE_HREF } from "./navLinks";
+import { useSectionHref } from "./useSectionHref";
 
+// The footer menu in the Figma footer's order: News before Why Win Clean (the
+// navbar keeps its own order).
+const FOOTER_ORDER = ["links.about", "links.services", "links.industries", "links.news", "links.whyWinClean", "links.contact"];
+const FOOTER_LINKS = [...NAV_LINKS].sort((a, b) => FOOTER_ORDER.indexOf(a.key) - FOOTER_ORDER.indexOf(b.key));
 
-// TODO: replace with the real concept comparison URL.
+// "Back to concept comparison" (Figma footer). TODO: replace with the real
+// concept comparison URL.
+const CONCEPT_COMPARISON_HREF = "#";
+
 
 // link-underline: a 1px line grows from the left on hover (src/app/motion.css).
 // py-0.5 -my-0.5: a 24px tall tap target (WCAG 2.5.8) without moving
@@ -25,6 +33,7 @@ export const Footer = () => {
   const language: Language = isSupportedLanguage(i18n.resolvedLanguage)
     ? i18n.resolvedLanguage
     : DEFAULT_LANGUAGE;
+  const sectionHref = useSectionHref(language);
 
   return (
     // Below 640px the Figma mobile footer applies: 16px sides, 64px top and
@@ -55,15 +64,15 @@ export const Footer = () => {
               {t("menuTitle")}
             </h2>
             <ul className="flex flex-col gap-2">
-              {NAV_LINKS.map((link) => (
+              {FOOTER_LINKS.map((link) => (
                 <li key={link.key} className="flex min-h-8 items-center">
-                  <Link href={link.href} className={linkClass}>
+                  <Link href={sectionHref(link.href)} className={linkClass}>
                     {t(link.key, { ns: "navbar" })}
                   </Link>
                 </li>
               ))}
               <li className="flex min-h-8 items-center">
-                <Link href={REQUEST_QUOTE_HREF} className={linkClass}>
+                <Link href={sectionHref(REQUEST_QUOTE_HREF)} className={linkClass}>
                   {t("requestQuotation")}
                 </Link>
               </li>
@@ -96,9 +105,17 @@ export const Footer = () => {
                   href={MAPS_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="-my-1 rounded-[4px] py-1 text-sm leading-4 font-medium text-white transition-colors hover:text-[#52b9ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#52b9ff]"
+                  className="group -my-1 flex items-center gap-2 rounded-[4px] py-1 text-sm leading-4 font-medium text-white transition-colors hover:text-[#52b9ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#52b9ff]"
                 >
                   {t("openInMaps")}
+                  {/* Figma's arrow-export icon: the link opens in a new tab. */}
+                  <Image
+                    src="/images/footer/arrow-export.svg"
+                    alt=""
+                    width={24}
+                    height={24}
+                    className="shrink-0 transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
                 </a>
               </li>
             </ul>
@@ -111,6 +128,17 @@ export const Footer = () => {
           data-reveal-item=""
           className="flex max-w-[354px] flex-col gap-5 sm:max-w-none sm:gap-3 lg:flex-row lg:items-center lg:gap-5">
           <p className="text-sm leading-4 lg:flex-1">{t("copyright")}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="flex min-h-8 items-center text-xs leading-[14px]">
+              {t("prototypeLabel")}
+            </span>
+            <Link
+              href={CONCEPT_COMPARISON_HREF}
+              className="-my-1 rounded-[4px] py-1 text-xs leading-4 text-[#52b9ff] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#52b9ff]"
+            >
+              {t("backToComparison")}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

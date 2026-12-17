@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -18,6 +18,7 @@ import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
   languagePath,
+  localizePath,
   isSupportedLanguage,
   type Language,
 } from "@/i18n/config";
@@ -29,6 +30,7 @@ import {
   REQUEST_QUOTE_HREF,
   SECTION_IDS,
 } from "./navLinks";
+import { useSectionHref } from "./useSectionHref";
 
 // The Figma "Button" component used by both mobile menu buttons. The Figma
 // export also lists inner shadows, but they do not show in the design (the
@@ -40,6 +42,7 @@ const MENU_BUTTON =
 export const Navbar = () => {
   const { t, i18n } = useTranslation("navbar");
   const router = useRouter();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // The nav link of the section in the middle of the screen (see below).
@@ -48,6 +51,7 @@ export const Navbar = () => {
   const language: Language = isSupportedLanguage(i18n.resolvedLanguage)
     ? i18n.resolvedLanguage
     : DEFAULT_LANGUAGE;
+  const sectionHref = useSectionHref(language);
 
   // The page's own language (<html lang>) follows the chosen one, for screen
   // readers, browser translation and the Khmer font rules (WC-09).
@@ -55,14 +59,15 @@ export const Navbar = () => {
     document.documentElement.lang = language;
   }, [language]);
 
-  // Each language has its own page (/, /fr, /km). A visitor who chose French
-  // or Khmer before and opens the English page is sent to their language.
+  // Each language has its own pages (/, /fr, /km, /news/... and /fr/news/...).
+  // A visitor who chose French or Khmer before and opens an English page is
+  // sent to the same page in their language.
   useEffect(() => {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (language === DEFAULT_LANGUAGE && isSupportedLanguage(saved) && saved !== language) {
-      router.replace(languagePath(saved) + window.location.hash, { scroll: false });
+      router.replace(localizePath(pathname, language, saved) + window.location.hash, { scroll: false });
     }
-  }, [language, router]);
+  }, [language, pathname, router]);
 
   // At the top of the page the navbar is see-through over the hero photo (as in
   // Figma). After 40px of scrolling it gets a solid background, so it stays
@@ -120,10 +125,12 @@ export const Navbar = () => {
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Go to the page of that language, at the same place on the page.
+  // Go to the same page in that language, at the same place on the page.
   const changeLanguage = (next: Language) => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
-    if (next !== language) router.push(languagePath(next) + window.location.hash, { scroll: false });
+    if (next !== language) {
+      router.push(localizePath(pathname, language, next) + window.location.hash, { scroll: false });
+    }
   };
 
   // Smaller after scrolling (not while the menu is open). Only what you see
@@ -161,7 +168,7 @@ export const Navbar = () => {
           Shrunk: the row moves up to stay centred in the smaller bar, and the
           logo gets a little smaller. */}
       <nav
-        className={`flex h-[var(--header-h)] w-full items-center justify-between gap-3 pt-1 pb-4 transition-[translate] duration-300 ease-(--ease) lg:py-0 [&_a]:pointer-events-auto [&_button]:pointer-events-auto ${
+        className={`mx-auto flex h-[var(--header-h)] w-full items-center justify-between gap-3 pt-1 pb-4 lg:max-w-[1312px] transition-[translate] duration-300 ease-(--ease) lg:py-0 [&_a]:pointer-events-auto [&_button]:pointer-events-auto ${
           shrunk ? "-translate-y-1 lg:translate-y-0" : ""
         }`}
       >
@@ -177,7 +184,7 @@ export const Navbar = () => {
             alt={t("logoAlt")}
             width={176}
             height={53}
-            priority
+            preload
             // Desktop: the size the logo had once the page scrolled (88% of
             // Figma's 176 design px from 1280px, of 144 below), at all times.
             className="h-auto w-[114.196px] lg:w-[calc(127*var(--u))] xl:w-[calc(155*var(--u))]"
@@ -200,7 +207,7 @@ export const Navbar = () => {
             {NAV_LINKS.map((link) => (
               <li key={link.key}>
                 <Link
-                  href={link.href}
+                  href={sectionHref(link.href)}
                   aria-current={activeHref === link.href ? "true" : undefined}
                   // Hover, and the section in view (aria-current): a 1px
                   // underline draws in from the left (::after, takes no space).
@@ -218,7 +225,7 @@ export const Navbar = () => {
             }`}
           >
             <LanguageSwitch language={language} onChange={changeLanguage} label={t("language")} />
-            <QuoteButton label={t("requestQuote")} />
+            <QuoteButton href={sectionHref(REQUEST_QUOTE_HREF)} label={t("requestQuote")} />
           </div>
         </div>
 
@@ -267,7 +274,7 @@ export const Navbar = () => {
                   style={{ "--i": index } as CSSProperties}
                 >
                   <MenuRow
-                    href={link.href}
+                    href={sectionHref(link.href)}
                     label={t(link.key)}
                     current={activeHref === link.href}
                     onSelect={closeMenu}
@@ -277,6 +284,7 @@ export const Navbar = () => {
             </ul>
 
             <MenuActions
+              quoteHref={sectionHref(REQUEST_QUOTE_HREF)}
               quoteLabel={t("requestQuote")}
               callLabel={t("call", { phone: PHONE_DISPLAY })}
               onSelect={closeMenu}
@@ -366,10 +374,12 @@ const MenuRow = ({
 
 // "Request a quote" and "Call", under the links.
 const MenuActions = ({
+  quoteHref,
   quoteLabel,
   callLabel,
   onSelect,
 }: {
+  quoteHref: string;
   quoteLabel: string;
   callLabel: string;
   onSelect: () => void;
@@ -379,7 +389,7 @@ const MenuActions = ({
   return (
     <div className="mt-6 flex flex-col gap-2.5">
       <Link
-        href={REQUEST_QUOTE_HREF}
+        href={quoteHref}
         onClick={onSelect}
         {...quotePress}
         className={`${MENU_BUTTON} ${PRESSABLE} bg-white text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] data-hovered:bg-[#eef4fb] data-pressed:bg-[#d6e4f5]`}
@@ -536,9 +546,9 @@ const LanguageSwitch = ({
   );
 };
 
-const QuoteButton = ({ label }: { label: string }) => (
+const QuoteButton = ({ href, label }: { href: string; label: string }) => (
   <Link
-    href={REQUEST_QUOTE_HREF}
+    href={href}
     className="lift flex h-[calc(36*var(--u))] min-w-[calc(137*var(--u))] shrink-0 items-center justify-center rounded-[2px] bg-[#fbfbfb] px-[calc(14*var(--u))] py-[calc(8*var(--u))] text-[length:calc(14*var(--u))] leading-[calc(16*var(--u))] font-medium whitespace-nowrap text-[#2565b3] [text-shadow:0px_0.5px_4px_#0000001f] hover:bg-white"
   >
     {label}

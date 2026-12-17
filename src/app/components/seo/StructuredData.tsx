@@ -3,7 +3,6 @@ import { languagePath, type Language } from "@/i18n/config";
 import {
     CONTACT,
     HOW_WE_WORK,
-    NEWS_ARTICLE_URL,
     PROPERTY_TYPES,
     SERVICES,
     SITE_DESCRIPTION,
@@ -14,8 +13,9 @@ import {
 } from "@/lib/site";
 
 // Structured data (JSON-LD, schema.org) for search engines and AI assistants:
-// who the company is, where it is, how to reach it, what it does, how it
-// works, and the latest news. Everything here is also shown on the page.
+// who the company is, where it is, how to reach it, what it does and how it
+// works. Everything here is also shown on the page. The news article
+// describes itself on its own page.
 const ORG_ID = `${SITE_URL}/#organization`;
 
 const graph = {
@@ -82,27 +82,15 @@ const graph = {
                 text: step.text,
             })),
         },
-        {
-            "@type": "NewsArticle",
-            "@id": `${SITE_URL}/#news-a-one-residences`,
-            headline: "Win Clean Property Management, management partner of A-One Residences",
-            description:
-                "On 11 November 2026, at the official opening of A-One Residences, a 34-storey building on Koh Pich, Win Clean Property Management signed a memorandum of understanding as management partner: building management and maintenance, professional cleaning and security.",
-            datePublished: "2026-11-14",
-            image: `${SITE_URL}/images/latest-news/ribbon-cutting.png`,
-            publisher: { "@type": "Organization", name: "Fresh News" },
-            author: { "@type": "Organization", name: "Fresh News" },
-            url: NEWS_ARTICLE_URL,
-            about: { "@id": ORG_ID },
-            contentLocation: { "@type": "Place", name: "Koh Pich, Phnom Penh" },
-        },
     ],
 };
 
-// The page itself: one per language (/, /fr, /km), in that language.
-const webPage = (language: Language) => {
+// The home page itself, one per language (/, /fr, /km), in that language.
+// Rendered by the home page, not the layout: other pages describe themselves.
+export const homePage = (language: Language) => {
     const url = SITE_URL + languagePath(language).replace(/^\/$/, "");
     return {
+        "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": `${url}/#webpage`,
         url,
@@ -115,13 +103,17 @@ const webPage = (language: Language) => {
     };
 };
 
-export function StructuredData({ language }: { language: Language }) {
-    const data = { ...graph, "@graph": [...graph["@graph"], webPage(language)] };
-    return (
-        <script
-            type="application/ld+json"
-            // "<" is escaped so the text can never close the script tag.
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-        />
-    );
+export { ORG_ID };
+
+// A JSON-LD script. "<" is escaped so the text can never close the tag.
+export const JsonLd = ({ data }: { data: object }) => (
+    <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+);
+
+// Company, website, how we work and the latest news: the same on every page.
+export function StructuredData() {
+    return <JsonLd data={graph} />;
 }

@@ -27,9 +27,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Design scale for the header and hero. The Figma frame is 1440px wide, so
-   one design pixel is var(--u): 1px up to 1440px, then it grows with the
-   window (capped at 1.5px) so wide screens keep the same proportions. */
+/* One design pixel for the header, hero and property strip: always 1px, so
+   they keep the Figma sizes on every screen (no scaling on wide screens; the
+   content stays 1440px wide and centred, like the other sections). */
 :root {
   --u: 1px;
   /* Mobile header from the Figma mobile navbar; desktop is 72 design px
@@ -40,12 +40,6 @@ body {
 @media (min-width: 1024px) {
   :root {
     --header-h: calc(72 * var(--u));
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    --u: min(calc(100vw / 1440), 1.5px);
   }
 }
 

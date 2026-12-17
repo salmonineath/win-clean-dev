@@ -3,6 +3,7 @@ import {
     CONTACT,
     HOW_WE_WORK,
     NEWS_ARTICLE_URL,
+    NEWS_PAGE_PATH,
     PROPERTY_TYPES,
     SERVICES,
     SITE_DESCRIPTION,
@@ -62,6 +63,7 @@ ${HOW_WE_WORK.map((step, index) => `${index + 1}. ${step.name}: ${step.text}`).j
 - [Home](${SITE_URL}/): services, properties served, why Win Clean, latest news, quote request and contact.
 - [Accueil, en français](${SITE_URL}/fr): the same page in French.
 - [ទំព័រដើម ជាភាសាខ្មែរ](${SITE_URL}/km): the same page in Khmer.
+- [News: management partner of A-One Residences](${SITE_URL}${NEWS_PAGE_PATH}): the A-One Residences news (11 November 2026), also in [French](${SITE_URL}/fr${NEWS_PAGE_PATH}) and [Khmer](${SITE_URL}/km${NEWS_PAGE_PATH}).
 `;
     return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

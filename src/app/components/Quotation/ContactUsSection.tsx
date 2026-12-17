@@ -76,7 +76,10 @@ export function ContactUsSection() {
                                 </a>
                             </ContactRow>
                             <ContactRow icon="/images/footer/envelope.svg" title={t("contactUs.email")}>
-                                <a href={`mailto:${CONTACT.email}`} className="link-underline -my-0.5 py-0.5">
+                                {/* 3px above and below: a tap target of at least 24px in
+                                    every language (the Khmer font's line is shorter, WC-18),
+                                    with no change to the layout. */}
+                                <a href={`mailto:${CONTACT.email}`} className="link-underline -my-[3px] py-[3px]">
                                     {t("contactUs.emailValue")}
                                 </a>
                             </ContactRow>
