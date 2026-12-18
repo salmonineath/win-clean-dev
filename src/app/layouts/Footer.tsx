@@ -105,13 +105,14 @@ export const Footer = () => {
                   className="group -my-1 flex items-center gap-2 rounded-[4px] py-1 text-sm leading-4 font-medium text-white transition-colors hover:text-[#52b9ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#52b9ff]"
                 >
                   {t("openInMaps")}
-                  {/* Figma's arrow-export icon: the link opens in a new tab. */}
+                  {/* Figma's arrow-export icon: the link opens in a new tab.
+                      Not in the Figma mobile footer (below 640px). */}
                   <Image
                     src="/images/footer/arrow-export.svg"
                     alt=""
                     width={24}
                     height={24}
-                    className="shrink-0 transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    className="hidden shrink-0 sm:block transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                   />
                 </a>
               </li>
@@ -124,7 +125,11 @@ export const Footer = () => {
         <div
           data-reveal-item=""
           className="flex max-w-[354px] flex-col gap-5 sm:max-w-none sm:gap-3 lg:flex-row lg:items-center lg:gap-5">
-          <p className="text-sm leading-4 lg:flex-1">{t("copyright")}</p>
+          {/* Figma mobile footer: two lines, 12px text, 8px apart. From 640px
+              one line in 14px text, as before. */}
+          <p className="flex flex-col gap-2 text-xs leading-[14px] sm:block sm:text-sm sm:leading-4 lg:flex-1">
+            <span>{t("copyright")}</span> <span>{t("copyrightServices")}</span>
+          </p>
         </div>
       </div>
     </footer>
