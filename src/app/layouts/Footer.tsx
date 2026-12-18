@@ -16,9 +16,6 @@ import { useSectionHref } from "./useSectionHref";
 const FOOTER_ORDER = ["links.about", "links.services", "links.industries", "links.news", "links.whyWinClean", "links.contact"];
 const FOOTER_LINKS = [...NAV_LINKS].sort((a, b) => FOOTER_ORDER.indexOf(a.key) - FOOTER_ORDER.indexOf(b.key));
 
-// "Back to concept comparison" (Figma footer). TODO: replace with the real
-// concept comparison URL.
-const CONCEPT_COMPARISON_HREF = "#";
 
 
 // link-underline: a 1px line grows from the left on hover (src/app/motion.css).
@@ -128,17 +125,6 @@ export const Footer = () => {
           data-reveal-item=""
           className="flex max-w-[354px] flex-col gap-5 sm:max-w-none sm:gap-3 lg:flex-row lg:items-center lg:gap-5">
           <p className="text-sm leading-4 lg:flex-1">{t("copyright")}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="flex min-h-8 items-center text-xs leading-[14px]">
-              {t("prototypeLabel")}
-            </span>
-            <Link
-              href={CONCEPT_COMPARISON_HREF}
-              className="-my-1 rounded-[4px] py-1 text-xs leading-4 text-[#52b9ff] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#52b9ff]"
-            >
-              {t("backToComparison")}
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

@@ -1,0 +1,19 @@
+# Cloudflare Workers static assets headers. Pages and routes get their headers
+# from next.config.ts (SECURITY_HEADERS); these rules cover the files Cloudflare
+# serves directly (/_next/static, /images, fonts, video...).
+
+# Security headers (ZAP security report 2026-12-17).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# The site images are resized by the Worker (/_next/image). OpenNext only lets
+# browsers keep a resized image when the original is marked immutable, so
+# without this rule every visit resized every image again (1-2 s each, and
+# 503 errors under load: QA report 2026-12-17, BUG-01).
+# Images are kept for a year: when you change an image, give it a NEW file
+# name (e.g. team-photo-2.png), otherwise visitors keep seeing the old one.
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
